@@ -3,4 +3,39 @@
     border-radius: var(--point-facade-radius, 8px) !important;
     overflow: hidden;
   }
+
+  #rec6583351001.point-residents {
+    min-height: calc(var(--point-residents-height) + var(--point-residents-distance));
+  }
+
+  #rec6583351001.point-residents > .t396 {
+    position: sticky;
+    top: 0;
+    height: var(--point-residents-height);
+    overflow: clip;
+  }
+
+  #rec6583351001.point-residents .t396__artboard {
+    min-height: var(--point-residents-height);
+  }
+
+  #rec6583351001.point-residents .point-residents-photo {
+    top: 0 !important;
+    height: var(--point-residents-height) !important;
+    z-index: 8 !important;
+    clip-path: var(--point-residents-clip);
+    opacity: var(--point-residents-opacity, 0);
+    pointer-events: none;
+  }
+
+  #rec6583351001.point-residents .point-residents-photo .tn-atom,
+  #rec6583351001.point-residents .point-residents-photo img {
+    height: 100%;
+  }
+
+  #rec6583351001.point-residents .point-residents-photo img {
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
 }

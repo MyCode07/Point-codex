@@ -26,8 +26,62 @@
     };
   }
 
+  function residentsEffect() {
+    const section = document.getElementById('rec6583351001');
+    const board = section?.querySelector(':scope > .t396 > .t396__artboard');
+    const photo = board?.querySelector('[data-elem-id="1796567313837"]');
+    const pin = board?.querySelector('[data-elem-id="1796567318129"]');
+    if (!photo || !pin) return null;
+
+    // Corresponding points on the outside of the Figma pin and the full image.
+    const pinShape = [[.5, 0], [.75, .07], [.93, .23], [1, .42], [.91, .64], [.74, .85],
+      [.5, 1], [.26, .85], [.09, .64], [0, .42], [.07, .23], [.25, .07]];
+    const fullShape = [[.5, 0], [.75, 0], [1, 0], [1, .4], [1, .7], [1, 1],
+      [.5, 1], [0, 1], [0, .7], [0, .4], [0, 0], [.25, 0]];
+    let geometry;
+    photo.classList.add('point-residents-photo');
+
+    function measure(height) {
+      section.classList.remove('point-residents');
+      const pinBox = pin.getBoundingClientRect();
+      const photoBox = photo.getBoundingClientRect();
+      const boardBox = board.getBoundingClientRect();
+      if (!pinBox.width || !photoBox.width || !photoBox.height) return null;
+
+      const imageHeight = Math.max(photoBox.height, height);
+      const distance = Math.round(Math.max(300, height * .72));
+      const startPoints = pinShape.map(([x, y]) => [
+        (pinBox.left - photoBox.left + x * pinBox.width) / photoBox.width,
+        (pinBox.top - boardBox.top + (y + .35) * pinBox.height) / imageHeight,
+      ]);
+      section.style.setProperty('--point-residents-height', Math.round(imageHeight) + 'px');
+      section.style.setProperty('--point-residents-distance', distance + 'px');
+      section.classList.add('point-residents');
+      return { width: window.innerWidth, height, distance, startPoints };
+    }
+
+    return {
+      update(height) {
+        if (!geometry || geometry.width !== window.innerWidth || geometry.height !== height) {
+          geometry = measure(height);
+        }
+        if (!geometry) return;
+
+        const progress = clamp(-section.getBoundingClientRect().top / geometry.distance);
+        const eased = 1 - (1 - progress) ** 2;
+        const points = geometry.startPoints.map(([x, y], index) => {
+          const [endX, endY] = fullShape[index];
+          return [(x + (endX - x) * eased) * 100, (y + (endY - y) * eased) * 100]
+            .map((value) => value.toFixed(2) + '%').join(' ');
+        });
+        photo.style.setProperty('--point-residents-clip', 'polygon(' + points.join(', ') + ')');
+        photo.style.setProperty('--point-residents-opacity', clamp(progress / .08));
+      },
+    };
+  }
+
   function init() {
-    const effects = [facadeEffect()].filter(Boolean);
+    const effects = [facadeEffect(), residentsEffect()].filter(Boolean);
     if (!effects.length) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
