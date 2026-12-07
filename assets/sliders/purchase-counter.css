@@ -1,0 +1,55 @@
+#rec6588058701 .t-zero-slider__dots-container,
+#rec6588058701 .t-zero-slider__dot {
+  visibility: hidden !important;
+  pointer-events: none;
+}
+
+#rec6588058701 [data-group-organism-role-value="slider-arrows-container"]::after {
+  content: var(--point-purchase-position, "1") var(--point-purchase-total, "/6");
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #1b1229;
+  font: 500 18px/1 var(--t-text-font, Arial);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#rec6588058701:has(.t-zero-slider__dot_active[aria-label="2"]) {
+  --point-purchase-position: "2";
+}
+
+#rec6588058701:has(.t-zero-slider__dot_active[aria-label="3"]) {
+  --point-purchase-position: "3";
+}
+
+#rec6588058701:has(.t-zero-slider__dot_active[aria-label="4"]) {
+  --point-purchase-position: "4";
+}
+
+#rec6588058701:has(.t-zero-slider__dot_active[aria-label="5"]) {
+  --point-purchase-position: "5";
+}
+
+#rec6588058701:has(.t-zero-slider__dot_active[aria-label="6"]) {
+  --point-purchase-position: "6";
+}
+
+@media (min-width: 960px) {
+  #rec6588058701 {
+    --point-purchase-total: "/5";
+  }
+
+  /* The last two cards share the same end position in the wider layouts. */
+  #rec6588058701:has(.t-zero-slider__dot_active[aria-label="6"]) {
+    --point-purchase-position: "5";
+  }
+}
+
+@media (max-width: 639px) {
+  #rec6588058701 [data-group-organism-role-value="slider-arrows-container"]::after {
+    font-size: 14px;
+  }
+}
