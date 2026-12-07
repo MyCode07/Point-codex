@@ -1,0 +1,6 @@
+@media (prefers-reduced-motion: no-preference) {
+  #rec6581733201 .point-facade-photo {
+    border-radius: var(--point-facade-radius, 8px) !important;
+    overflow: hidden;
+  }
+}
