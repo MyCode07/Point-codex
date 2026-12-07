@@ -68,12 +68,12 @@
     });
 
     close.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
+    window.addEventListener('keydown', (event) => {
+      if (!dialog.open || event.key !== 'Escape') return;
       event.preventDefault();
       event.stopPropagation();
       dialog.close();
-    });
+    }, true);
     dialog.addEventListener('close', () => {
       document.documentElement.classList.remove('point-map-open');
       window.scrollTo(scrollPosition.left, scrollPosition.top);
