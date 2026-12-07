@@ -1,0 +1,154 @@
+(() => {
+  const copyIds = ['1796552122275', '1796552165992', '1796552261280', '1796552295091', '1796552344879'];
+  const cardIds = [
+    ['1796560323734', '1796560375235', '1796560420945', '1796560429949'],
+    ['1796560449582', '1796560450796', '1796560452686', '1796560454317'],
+    ['1796560454650', '1796560455314', '1796560456952', '1796560458778'],
+    ['1796560459426', '1796560460160', '1796560461843', '1796560463412', '1796560463731'],
+  ];
+  const clamp = (number) => Math.min(1, Math.max(0, number));
+
+  function init() {
+    const hero = document.getElementById('rec6576645801');
+    const advantages = document.getElementById('rec6580571501');
+    const form = document.getElementById('rec6580812501');
+    if (!hero || !advantages || !form || hero.nextElementSibling !== advantages || advantages.nextElementSibling !== form) return;
+
+    const artboard = (record) => record.querySelector(':scope > .t396 > .t396__artboard');
+    const heroBoard = artboard(hero);
+    const cardBoard = artboard(advantages);
+    const formBoard = artboard(form);
+    const carrier = heroBoard?.querySelector('.t396__carrier');
+    const filter = heroBoard?.querySelector('.t396__filter');
+    if (!carrier || !filter || !cardBoard || !formBoard) return;
+
+    const getLayers = (board, ids) => ids.map((id) => board.querySelector(`[data-elem-id="${id}"]`));
+    const copy = getLayers(heroBoard, copyIds);
+    const cards = cardIds.map((ids) => getLayers(cardBoard, ids));
+    if (copy.some((node) => !node) || cards.some((layers) => layers.some((node) => !node))) return;
+
+    const scene = document.createElement('div');
+    scene.className = 'point-intro';
+    const backdrop = document.createElement('div');
+    backdrop.className = 'point-intro__backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    hero.before(scene);
+    scene.append(backdrop, hero, advantages, form);
+
+    const birdSource = document.querySelector('#rec6581628901 [data-elem-id="1796562887899"] img');
+    const birdUrl = birdSource?.getAttribute('data-original') || birdSource?.getAttribute('src');
+    if (birdUrl) {
+      const bird = document.createElement('img');
+      bird.className = 'point-intro__bird';
+      bird.alt = '';
+      bird.setAttribute('aria-hidden', 'true');
+      bird.width = 300;
+      bird.height = 308;
+      bird.src = birdUrl;
+      form.append(bird);
+    }
+
+    for (const layer of copy) layer.classList.add('point-intro__hero-layer');
+    cards.forEach((layers, index) => {
+      for (const layer of layers) {
+        layer.classList.add('point-intro__card-layer');
+        layer.style.setProperty('--point-card-angle', `${index % 2 ? 2 : -2}deg`);
+        layer.style.setProperty('--point-card-delay', `${120 * index}ms`);
+      }
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let needsMeasure = true;
+    let viewportHeight = 0;
+    let maxRadius = 0;
+
+    function hidePresentation(hidden) {
+      if (scene.classList.contains('point-intro--hide-presentation') === hidden) return;
+      scene.classList.toggle('point-intro--hide-presentation', hidden);
+      document.dispatchEvent(new Event('point:intro-visibility'));
+    }
+
+    function measure() {
+      const imageStyle = getComputedStyle(carrier);
+      const active = !reducedMotion.matches && imageStyle.backgroundImage !== 'none';
+      scene.classList.toggle('point-intro--active', active);
+      if (!active) return;
+
+      const filterImage = getComputedStyle(filter).backgroundImage;
+      backdrop.style.backgroundImage = filterImage === 'none'
+        ? imageStyle.backgroundImage
+        : `${filterImage}, ${imageStyle.backgroundImage}`;
+      backdrop.style.backgroundPosition = imageStyle.backgroundPosition;
+      viewportHeight = Math.min(window.innerHeight, backdrop.getBoundingClientRect().height);
+      maxRadius = Math.min(500, scene.clientWidth * (500 / 1920));
+      scene.style.setProperty('--point-card-top', `${Math.min(0, viewportHeight - advantages.offsetHeight)}px`);
+
+      // Every layer rotates around the center of its own card background.
+      scene.classList.add('point-intro--measuring');
+      const pivots = cards.flatMap((layers) => {
+        const cover = layers[0].getBoundingClientRect();
+        return layers.filter((layer) => layer.offsetWidth > 0).map((layer) => {
+          const rect = layer.getBoundingClientRect();
+          const scale = rect.width / layer.offsetWidth || 1;
+          const x = (cover.left + cover.width / 2 - rect.left) / scale;
+          const y = (cover.top + cover.height / 2 - rect.top) / scale;
+          return [layer, `${x}px ${y}px`];
+        });
+      });
+      for (const [layer, pivot] of pivots) layer.style.transformOrigin = pivot;
+      scene.classList.remove('point-intro--measuring');
+    }
+
+    function update() {
+      frame = 0;
+      if (needsMeasure) {
+        needsMeasure = false;
+        measure();
+      }
+      if (!scene.classList.contains('point-intro--active') || !viewportHeight) {
+        hidePresentation(false);
+        return;
+      }
+
+      const heroTop = hero.getBoundingClientRect().top;
+      const formTop = form.getBoundingClientRect().top;
+      const copyProgress = clamp(-heroTop / Math.min(350, viewportHeight * 0.39));
+      const formProgress = clamp(1 - formTop / viewportHeight);
+      const radius = maxRadius * clamp(formTop / (viewportHeight * (520 / 960)));
+      const birdOpacity = Math.min(clamp(formProgress / 0.08), clamp((1 - formProgress) / 0.17));
+      scene.style.setProperty('--point-hero-opacity', `${1 - copyProgress}`);
+      scene.style.setProperty('--point-hero-rise', `${-58 * copyProgress}px`);
+      scene.style.setProperty('--point-form-radius', `${radius}px`);
+      scene.style.setProperty('--point-bird-opacity', `${birdOpacity}`);
+      scene.classList.toggle('point-intro--copy-out', copyProgress === 1);
+      scene.classList.toggle('point-intro--cards-raised', copyProgress === 1);
+      scene.classList.toggle('point-intro--form-in', formProgress > 0);
+      hidePresentation(copyProgress >= 0.15 && formTop > 0);
+    }
+
+    function queue() {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    }
+
+    function resize() {
+      needsMeasure = true;
+      queue();
+    }
+
+    const observer = new ResizeObserver(resize);
+    for (const board of [heroBoard, cardBoard, formBoard]) observer.observe(board);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pageshow', resize);
+    window.addEventListener('load', resize, { once: true });
+    reducedMotion.addEventListener('change', resize);
+    resize();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();

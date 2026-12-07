@@ -51,6 +51,10 @@
         return [track.artboard, Math.max(0, Math.min(track.distance, offset))];
       });
       const hidden = hideSections.some((section) => {
+        if (section.id === 'rec6580571501') {
+          const intro = section.closest('.point-intro--active');
+          if (intro) return intro.classList.contains('point-intro--hide-presentation');
+        }
         const { top, bottom } = section.getBoundingClientRect();
         return top <= 0 && bottom > 0;
       });
@@ -114,6 +118,7 @@
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('load', resize, { once: true });
     window.addEventListener('pageshow', resize);
+    document.addEventListener('point:intro-visibility', queue);
     reducedMotion.addEventListener('change', resize);
     resize();
   }
