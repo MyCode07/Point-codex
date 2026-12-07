@@ -1,0 +1,95 @@
+#rec6582012001 .point-complex-highlight,
+#rec6582012001 .point-complex-tower {
+  overflow: visible !important;
+  pointer-events: none;
+}
+
+#rec6582012001 .point-complex-highlight > img,
+#rec6582012001 .point-complex-marker img {
+  visibility: hidden;
+}
+
+#rec6582012001 .point-complex-tower {
+  position: absolute;
+}
+
+#rec6582012001 .point-complex-tower path {
+  fill: transparent;
+  pointer-events: visibleFill;
+  cursor: pointer;
+}
+
+#rec6582012001[data-point-section="01"] [data-point-tower="01"] path,
+#rec6582012001[data-point-section="02"] [data-point-tower="02"] path {
+  fill: #a8b2eb;
+}
+
+#rec6582012001 .point-complex-marker-button {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#rec6582012001 .point-complex-marker-button::before {
+  position: absolute;
+  inset: 0;
+  mask: var(--point-complex-marker-image) center / 100% 100% no-repeat;
+  background: #1b1229;
+  content: "";
+}
+
+#rec6582012001 .point-complex-active .point-complex-marker-button::before {
+  background: #a8b2eb;
+}
+
+#rec6582012001 .point-complex-marker-button:focus-visible {
+  outline: 2px solid #f7f5f0;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+#rec6582012001 .point-complex-marker-label,
+#rec6582012001 .point-complex-marker-label .tn-atom {
+  pointer-events: none;
+}
+
+#rec6582012001 .point-complex-marker-label .tn-atom {
+  color: #f7f5f0 !important;
+}
+
+#rec6582012001 .point-complex-active.point-complex-marker-label .tn-atom {
+  color: #1b1229 !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .point-complex-scene {
+    min-height: calc(var(--point-complex-height, 0px) + var(--point-complex-distance, 0px));
+  }
+
+  .point-complex-stage {
+    position: sticky;
+    top: var(--point-complex-top, 0px);
+    overflow: clip;
+  }
+
+  .point-complex-stage > #rec6581883801 {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    translate: 0 var(--point-complex-reveal, 0%);
+  }
+
+  .point-complex-revealed > #rec6581883801 {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  #rec6581883801 .point-complex-title {
+    translate: 0 var(--point-complex-title-rise, 0px);
+    opacity: var(--point-complex-title-opacity, 1);
+  }
+}
