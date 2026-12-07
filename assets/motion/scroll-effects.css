@@ -53,4 +53,35 @@
   #rec6587461801.point-scroll-overlay .t396__artboard {
     border-radius: var(--point-construction-radius, 0px);
   }
+
+  #rec6585118001 .point-finishing-control {
+    opacity: var(--point-finishing-controls, 1);
+  }
+
+  #rec6585118001.point-finishing-controls-hidden .point-finishing-control {
+    visibility: hidden;
+  }
+
+  #rec6585458701.point-scroll-overlay .t396__artboard {
+    background-color: transparent !important;
+  }
+
+  #rec6585458701.point-scroll-overlay {
+    pointer-events: none;
+  }
+
+  #rec6585458701.point-scroll-overlay :is(a[href], button, input) {
+    pointer-events: auto;
+  }
+
+  #rec6585458701 .point-finishing-photo {
+    background-image: var(--point-finishing-image);
+    background-position: center;
+    background-size: cover;
+    opacity: var(--point-finishing-photo-opacity, 0);
+  }
+
+  #rec6585458701 .point-finishing-photo img {
+    visibility: hidden;
+  }
 }

@@ -17,6 +17,11 @@
 
 #rec6581157301 .t396__artboard {
   transition: opacity 220ms ease, visibility 0s;
+  pointer-events: none;
+}
+
+#rec6581157301:not(.point-presentation-hidden) a[href="#point-presentation"] {
+  pointer-events: auto;
 }
 
 #rec6581157301.point-presentation-hidden .t396__artboard {

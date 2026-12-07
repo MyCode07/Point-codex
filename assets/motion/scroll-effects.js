@@ -114,8 +114,77 @@
     };
   }
 
+  function finishingEffect() {
+    const gallery = document.getElementById('rec6585118001');
+    const card = document.getElementById('rec6585458701');
+    if (!gallery || !card) return null;
+
+    const carousel = gallery.querySelector('[data-group-organism-role-value="slider"]');
+    const board = carousel?.closest('.t396__artboard');
+    const slides = [...gallery.querySelectorAll('[data-group-organism-role-value="slider-slide"]')];
+    const photo = card.querySelector('[data-elem-id="1796572907164"] .tn-atom');
+    if (!board || !slides.length || !photo) return null;
+    const scene = overlapScene(gallery.id, card.id);
+    if (!scene) return null;
+
+    // Tilda's Zero Block and slider files load asynchronously and may arrive in either order.
+    window.t_onFuncLoad?.('t_zeroSlider__init', () => {
+      if (carousel.querySelector('.t-zero-slider__viewport')) return;
+      window.t_zeroSlider__init(carousel.id || carousel.dataset.groupId, board);
+    });
+
+    const controls = [...gallery.querySelectorAll('[data-group-organism-role-value="slider-arrows-container"]')];
+    for (const slide of slides) {
+      const children = slide.querySelector(':scope > .tn-molecule')?.children ?? [];
+      controls.push(...Array.from(children).filter((node) =>
+        node.matches('.t396__elem, .t396__group') && node.dataset.elemType !== 'image'));
+    }
+    for (const element of controls) element.classList.add('point-finishing-control');
+    const initialInert = gallery.inert;
+    let currentImage;
+
+    function syncPhoto() {
+      const track = (carousel.querySelector('.t-zero-slider__viewport') || carousel).getBoundingClientRect();
+      const center = (track.left + track.right) / 2;
+      let distance = Infinity;
+      let active;
+      for (const slide of slides) {
+        const box = slide.getBoundingClientRect();
+        if (!box.width) continue;
+        const offset = Math.abs((box.left + box.right) / 2 - center);
+        if (offset < distance) {
+          active = slide;
+          distance = offset;
+        }
+      }
+      const img = active?.querySelector('[data-elem-type="image"] img');
+      const source = img?.getAttribute('data-original') || img?.currentSrc;
+      if (!source || source === currentImage) return;
+
+      currentImage = source;
+      photo.style.setProperty('--point-finishing-image', 'url(' + JSON.stringify(source) + ')');
+      photo.classList.add('point-finishing-photo');
+    }
+
+    return {
+      update(height) {
+        const progress = scene.progress(height);
+        const opacity = 1 - clamp(progress / .5);
+        gallery.style.setProperty('--point-finishing-controls', opacity);
+        gallery.classList.toggle('point-finishing-controls-hidden', opacity === 0);
+        gallery.inert = initialInert || progress >= .5;
+        if (progress) syncPhoto();
+        const backgroundOpacity = window.innerWidth < 640 ? clamp(progress / .25) : clamp((progress - .62) / .34);
+        photo.style.setProperty('--point-finishing-photo-opacity', backgroundOpacity);
+      },
+      disable() {
+        gallery.inert = initialInert;
+      },
+    };
+  }
+
   function init() {
-    const effects = [facadeEffect(), residentsEffect(), constructionEffect()].filter(Boolean);
+    const effects = [facadeEffect(), residentsEffect(), constructionEffect(), finishingEffect()].filter(Boolean);
     if (!effects.length) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -123,7 +192,10 @@
 
     function update() {
       frame = 0;
-      if (reducedMotion.matches) return;
+      if (reducedMotion.matches) {
+        for (const effect of effects) effect.disable?.();
+        return;
+      }
 
       const height = window.visualViewport?.height ?? window.innerHeight;
       for (const effect of effects) effect.update(height);
