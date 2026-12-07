@@ -1,0 +1,33 @@
+.point-scroll-section {
+  min-height: var(--point-scroll-height);
+  background-color: var(--point-scroll-background);
+}
+
+.point-scroll-section > .t396 {
+  position: sticky;
+  top: var(--point-scroll-top);
+}
+
+.point-scroll-section > .t396 > .t396__artboard {
+  overflow: hidden !important;
+  scroll-behavior: auto !important;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+#rec6581157301 .t396__artboard {
+  transition: opacity 220ms ease, visibility 0s;
+}
+
+#rec6581157301.point-presentation-hidden .t396__artboard {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rec6581157301 .t396__artboard {
+    transition: none;
+  }
+}
