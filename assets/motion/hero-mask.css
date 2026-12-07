@@ -33,6 +33,20 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  #rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) {
+    animation: point-hero-mask-fallback 750ms 2400ms ease-in-out forwards;
+  }
+}
+
+/* Let the page through even if Tilda's step animation is delayed. */
+@keyframes point-hero-mask-fallback {
+  to {
+    translate: 0 -100%;
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) {
     visibility: hidden;
