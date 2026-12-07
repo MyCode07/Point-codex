@@ -38,4 +38,19 @@
     object-fit: cover;
     object-position: center;
   }
+
+  .point-scroll-underlay {
+    position: sticky;
+    top: var(--point-scene-top, 0px);
+    z-index: 0;
+  }
+
+  .point-scroll-overlay {
+    position: relative;
+    z-index: 1;
+  }
+
+  #rec6587461801.point-scroll-overlay .t396__artboard {
+    border-radius: var(--point-construction-radius, 0px);
+  }
 }

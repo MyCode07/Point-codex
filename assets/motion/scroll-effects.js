@@ -80,8 +80,42 @@
     };
   }
 
+  function overlapScene(beforeId, afterId) {
+    const before = document.getElementById(beforeId);
+    const after = document.getElementById(afterId);
+    if (!before || !after || before.nextElementSibling !== after) return null;
+
+    const scene = document.createElement('div');
+    before.before(scene);
+    scene.append(before, after);
+    before.classList.add('point-scroll-underlay');
+    after.classList.add('point-scroll-overlay');
+    return {
+      before,
+      after,
+      progress(height) {
+        scene.style.setProperty('--point-scene-top', Math.min(0, height - before.offsetHeight) + 'px');
+        return clamp(1 - after.getBoundingClientRect().top / height);
+      },
+    };
+  }
+
+  function constructionEffect() {
+    const scene = overlapScene('rec6586161101', 'rec6587461801');
+    if (!scene) return null;
+
+    return {
+      update(height) {
+        const progress = scene.progress(height);
+        const radius = scene.after.clientWidth * (500 / 1920);
+        const remaining = clamp((1 - progress) / .55);
+        scene.after.style.setProperty('--point-construction-radius', Math.min(500, radius) * remaining + 'px');
+      },
+    };
+  }
+
   function init() {
-    const effects = [facadeEffect(), residentsEffect()].filter(Boolean);
+    const effects = [facadeEffect(), residentsEffect(), constructionEffect()].filter(Boolean);
     if (!effects.length) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
