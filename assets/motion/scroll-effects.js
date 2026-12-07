@@ -127,12 +127,6 @@
     const scene = overlapScene(gallery.id, card.id);
     if (!scene) return null;
 
-    // Tilda's Zero Block and slider files load asynchronously and may arrive in either order.
-    window.t_onFuncLoad?.('t_zeroSlider__init', () => {
-      if (carousel.querySelector('.t-zero-slider__viewport')) return;
-      window.t_zeroSlider__init(carousel.id || carousel.dataset.groupId, board);
-    });
-
     const controls = [...gallery.querySelectorAll('[data-group-organism-role-value="slider-arrows-container"]')];
     for (const slide of slides) {
       const children = slide.querySelector(':scope > .tn-molecule')?.children ?? [];
@@ -142,6 +136,12 @@
     for (const element of controls) element.classList.add('point-finishing-control');
     const initialInert = gallery.inert;
     let currentImage;
+
+    function setGalleryInert(inert) {
+      if (gallery.inert === inert) return;
+      gallery.inert = inert;
+      gallery.dispatchEvent(new Event('point:slider-visibility', { bubbles: true }));
+    }
 
     function syncPhoto() {
       const track = (carousel.querySelector('.t-zero-slider__viewport') || carousel).getBoundingClientRect();
@@ -172,13 +172,13 @@
         const opacity = 1 - clamp(progress / .5);
         gallery.style.setProperty('--point-finishing-controls', opacity);
         gallery.classList.toggle('point-finishing-controls-hidden', opacity === 0);
-        gallery.inert = initialInert || progress >= .5;
+        setGalleryInert(initialInert || progress >= .5);
         if (progress) syncPhoto();
         const backgroundOpacity = window.innerWidth < 640 ? clamp(progress / .25) : clamp((progress - .62) / .34);
         photo.style.setProperty('--point-finishing-photo-opacity', backgroundOpacity);
       },
       disable() {
-        gallery.inert = initialInert;
+        setGalleryInert(initialInert);
       },
     };
   }

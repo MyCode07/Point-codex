@@ -7,9 +7,28 @@
     'rec6588865901',
   ];
 
+  function initializeSliders() {
+    const sliders = document.querySelectorAll('#allrecords [data-group-organism-role-value="slider"]');
+    // Tilda loads the Zero Block and slider libraries asynchronously.
+    window.t_onFuncLoad?.('t_zeroSlider__init', () => {
+      for (const slider of sliders) {
+        const board = slider.closest('.t396__artboard');
+        if (!board || slider.querySelector('.t-zero-slider__viewport')) continue;
+        window.t_zeroSlider__init(slider.id || slider.dataset.groupId, board);
+      }
+    });
+  }
+
   function init() {
+    initializeSliders();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const presentation = document.getElementById('rec6581157301');
+    const presentationParts = presentation?.querySelectorAll(
+      'a[href="#point-presentation"], [data-elem-id="1796562271597"]',
+    );
+    const sliderArrows = [...document.querySelectorAll(
+      '[data-group-organism-role-value="slider-arrow-prev"], [data-group-organism-role-value="slider-arrow-next"]',
+    )];
     const hideSections = hidePresentationIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -39,6 +58,24 @@
       }
     }
 
+    function coversSliderArrows() {
+      if (!presentationParts?.length) return false;
+      const boxes = [...presentationParts].map((part) => part.getBoundingClientRect())
+        .filter((box) => box.width > 0 && box.height > 0);
+      const height = window.visualViewport?.height ?? window.innerHeight;
+      const width = window.visualViewport?.width ?? window.innerWidth;
+      return sliderArrows.some((arrow) => {
+        if (arrow.closest('[inert]')) return false;
+        const box = arrow.getBoundingClientRect();
+        if (!box.width || !box.height || box.bottom <= 0 || box.top >= height
+            || box.right <= 0 || box.left >= width) return false;
+
+        return boxes.some((panel) => panel.left < box.right && panel.right > box.left
+          && panel.top < box.bottom && panel.bottom > box.top)
+          && getComputedStyle(arrow).visibility !== 'hidden';
+      });
+    }
+
     function update() {
       frame = 0;
       if (needsMeasure) {
@@ -57,7 +94,7 @@
         }
         const { top, bottom } = section.getBoundingClientRect();
         return top <= 0 && bottom > 0;
-      });
+      }) || coversSliderArrows();
 
       for (const [artboard, left] of positions) {
         if (Math.abs(artboard.scrollLeft - left) >= 0.5) artboard.scrollLeft = left;
@@ -116,9 +153,11 @@
     }
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', resize, { passive: true });
+    window.visualViewport?.addEventListener('resize', queue, { passive: true });
     window.addEventListener('load', resize, { once: true });
     window.addEventListener('pageshow', resize);
     document.addEventListener('point:intro-visibility', queue);
+    document.addEventListener('point:slider-visibility', queue);
     reducedMotion.addEventListener('change', resize);
     resize();
   }
