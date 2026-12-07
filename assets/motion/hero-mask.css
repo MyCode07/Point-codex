@@ -1,0 +1,40 @@
+#rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 120 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  pointer-events: none;
+}
+
+#rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) .tn-atom {
+  background-color: #fff;
+}
+
+/* Crop the mock iOS status bar from the 360 × 640 Figma asset. */
+#rec6576645801 [data-elem-id="1796643079077"] .tn-atom {
+  background-size: auto max(177.78vw, 110%) !important;
+  background-position: center bottom !important;
+}
+
+#rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]).t-sbs-anim_started > .tn-atom__sbs-anim-wrapper {
+  animation-name: point-hero-mask-exit !important;
+}
+
+@keyframes point-hero-mask-exit {
+  0%, 19.35% {
+    transform: translateY(0);
+    animation-timing-function: ease-in-out;
+  }
+
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) {
+    visibility: hidden;
+  }
+}
