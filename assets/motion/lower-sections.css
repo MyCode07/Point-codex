@@ -1,0 +1,49 @@
+#rec6585458701 [data-elem-id="1796572912161"] img {
+  translate: 0 var(--point-finishing-bird-offset, 0px);
+}
+
+#rec6588865901 :is([data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) img {
+  transform-origin: center bottom;
+}
+
+#rec6588865901 [data-elem-id="1796582897305"] img {
+  scale: .9049;
+}
+
+#rec6588865901 [data-elem-id="1796582937547"] img {
+  scale: .94;
+}
+
+#rec6588865901 .point-apartment-benefits {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#rec6588865901 .point-apartment-benefits li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  max-width: 100%;
+  text-align: start;
+}
+
+#rec6588865901 .point-apartment-benefits li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: .2em;
+  border-radius: 50%;
+  background: #1b1229;
+}
+
+@media (max-width: 639px) {
+  #rec6588865901 .point-apartment-benefits li::before {
+    width: 8px;
+    height: 8px;
+  }
+}
