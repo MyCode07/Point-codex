@@ -70,6 +70,11 @@
     const architecture = document.getElementById('rec6581628901');
     let historyScene;
     if (history && history.section.nextElementSibling === architecture) {
+      // The shared scroll scene owns Architecture's motion at every breakpoint.
+      for (const layer of architecture.querySelectorAll('[data-animate-sbs-event]')) {
+        layer.removeAttribute('data-animate-sbs-event');
+        layer.classList.remove('t396__elem--anim-hidden');
+      }
       historyScene = document.createElement('div');
       historyScene.className = 'point-history-scene';
       history.section.before(historyScene);
