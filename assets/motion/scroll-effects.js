@@ -33,10 +33,12 @@
     const board = section?.querySelector(':scope > .t396 > .t396__artboard');
     const photo = board?.querySelector('[data-elem-id="1796567313837"]');
     const pin = board?.querySelector('[data-elem-id="1796567318129"]');
+    const pinImage = pin?.querySelector('img');
+    const pinSource = pinImage?.dataset.original || pinImage?.getAttribute('src');
     const atom = photo?.querySelector('.tn-atom');
     const original = atom?.querySelector('img');
     const source = original?.dataset.original || original?.getAttribute('src');
-    if (!source || !pin) return null;
+    if (!source || !pinSource) return null;
 
     // The closed outer path from residents-pin.svg, without the icon's inner hole.
     const pinStart = [16.7871, .00195312];
@@ -65,6 +67,7 @@
     const clip = document.createElementNS(svgNamespace, 'clipPath');
     const outline = document.createElementNS(svgNamespace, 'path');
     const image = document.createElementNS(svgNamespace, 'image');
+    const icon = document.createElementNS(svgNamespace, 'image');
     svg.classList.add('point-residents-mask');
     svg.setAttribute('aria-hidden', 'true');
     clip.id = 'point-residents-outline';
@@ -74,7 +77,9 @@
     image.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', source);
     image.setAttribute('preserveAspectRatio', 'xMidYMid slice');
     image.setAttribute('clip-path', 'url(#point-residents-outline)');
-    svg.append(clip, image);
+    icon.setAttribute('href', pinSource);
+    icon.setAttribute('preserveAspectRatio', 'none');
+    svg.append(clip, image, icon);
     atom.append(svg);
     let geometry;
     photo.classList.add('point-residents-photo');
@@ -88,9 +93,10 @@
 
       const imageHeight = Math.max(photoBox.height, height);
       const distance = Math.round(Math.max(300, height * .72));
+      const iconBounds = [pinBox.left - photoBox.left, pinBox.top - boardBox.top, pinBox.width, pinBox.height];
       const normalize = (value, index) => index % 2
-        ? (pinBox.bottom - boardBox.top + 6 + value / 40 * pinBox.height) / imageHeight
-        : (pinBox.left - photoBox.left + value / 33.666 * pinBox.width) / photoBox.width;
+        ? (iconBounds[1] + value / 40 * pinBox.height) / imageHeight
+        : (iconBounds[0] + value / 33.666 * pinBox.width) / photoBox.width;
       const start = pinStart.map(normalize);
       const curves = pinCurves.map((curve) => curve.map(normalize));
       const silhouetteScale = Math.min(photoBox.width * .64 / 33.666, height * .8 / 40);
@@ -107,7 +113,8 @@
       section.style.setProperty('--point-residents-height', Math.round(imageHeight) + 'px');
       section.style.setProperty('--point-residents-distance', distance + 'px');
       section.classList.add('point-residents');
-      return { width: window.innerWidth, height, distance, start, curves, expandedStart, expandedCurves };
+      const expandedBounds = [silhouetteLeft, silhouetteTop, 33.666 * silhouetteScale, 40 * silhouetteScale];
+      return { width: window.innerWidth, height, distance, start, curves, expandedStart, expandedCurves, iconBounds, expandedBounds };
     }
 
     return {
@@ -131,7 +138,21 @@
         const path = `M ${blend(start, end)} ${curves.map((curve, index) =>
           `C ${blend(curve, ends[index])}`).join(' ')} Z`;
         outline.setAttribute('d', path);
-        photo.style.setProperty('--point-residents-opacity', clamp(progress / .08));
+        const photoOpacity = clamp(progress / .08);
+        const iconBounds = isExpanding
+          ? geometry.iconBounds.map((value, index) => value + (geometry.expandedBounds[index] - value) * eased)
+          : geometry.expandedBounds;
+        ['x', 'y', 'width', 'height'].forEach((name, index) => icon.setAttribute(name, iconBounds[index]));
+        image.setAttribute('opacity', photoOpacity);
+        icon.setAttribute('opacity', 1 - photoOpacity);
+        section.classList.toggle('point-residents--expanding', progress > 0);
+      },
+      resize() {
+        geometry = null;
+      },
+      disable() {
+        section.classList.remove('point-residents', 'point-residents--expanding');
+        geometry = null;
       },
     };
   }
@@ -174,7 +195,8 @@
     const mask = document.getElementById('rec6581883801');
     const complex = document.getElementById('rec6582012001');
     const board = complex?.querySelector(':scope > .t396');
-    if (!mask || !board || mask.nextElementSibling !== complex) return null;
+    const render = board?.querySelector('[data-elem-id="1796563760618"]');
+    if (!mask || !render || mask.nextElementSibling !== complex) return null;
 
     const scene = document.createElement('div');
     const curtain = document.createElement('div');
@@ -188,12 +210,16 @@
 
     return {
       update(height) {
-        const top = Math.min(0, height - board.offsetHeight);
         const distance = Math.max(240, Math.min(height, board.offsetHeight) * .72);
-        const progress = clamp((top - scene.getBoundingClientRect().top) / distance);
-        scene.style.setProperty('--point-curtain-top', top + 'px');
+        const progress = clamp(-scene.getBoundingClientRect().top / distance);
+        const photo = render.getBoundingClientRect();
+        const photoTop = photo.top - board.getBoundingClientRect().top;
+        const edge = (photoTop + photo.height) * (1 - progress);
         scene.style.setProperty('--point-curtain-travel', distance + 'px');
-        mask.style.setProperty('--point-curtain-shift', -100 * progress + '%');
+        scene.style.setProperty('--point-curtain-edge', edge + 'px');
+        scene.style.setProperty('--point-curtain-cover', 100 * clamp((edge - photoTop) / Math.max(1, photo.height)) + '%');
+        scene.style.setProperty('--point-curtain-title-shift', -board.offsetHeight * progress + 'px');
+        scene.classList.toggle('point-complex-revealing', progress < 1);
         const covered = initialInert || progress < 1;
         if (board.inert !== covered) board.inert = covered;
       },
@@ -273,10 +299,16 @@
       if (!frame) frame = window.requestAnimationFrame(update);
     }
 
+    function resize() {
+      for (const effect of effects) effect.resize?.();
+      queue();
+    }
+
     window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue, { passive: true });
-    window.visualViewport?.addEventListener('resize', queue, { passive: true });
-    window.addEventListener('load', queue, { once: true });
+    window.addEventListener('resize', resize, { passive: true });
+    window.visualViewport?.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('load', resize, { once: true });
+    document.fonts?.ready.then(resize);
     window.addEventListener('pageshow', queue);
     reducedMotion.addEventListener('change', queue);
     queue();

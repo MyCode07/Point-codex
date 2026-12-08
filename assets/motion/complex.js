@@ -87,19 +87,20 @@
     const numbers = ['1796563873423', '1796563877130'].map((id) => item(id)?.querySelector('.tn-atom'));
     const floors = item('1796563875048')?.querySelector('.tn-atom');
     const apartments = item('1796563876462')?.querySelector('.tn-atom');
-    const figures = { '01': ['22', '16'], '02': ['27', '21'] };
+    const figures = { '01': ['22', '16'], '02': ['22', '16'] };
     const anchors = towerVariants.map(({ anchor }) => item(anchor)?.querySelector('.tn-atom'));
     if (markers.some(({ marker, label }) => !marker?.querySelector('img') || !label)
         || numbers.some((number) => !number) || anchors.some((anchor) => !anchor)) return;
 
-    function select(section) {
-      if (complex.dataset.pointSection === section) return;
+    let selected = '02';
+
+    function show(section) {
       complex.dataset.pointSection = section;
       for (const marker of markers) {
         const active = marker.section === section;
         marker.marker.classList.toggle('point-complex-active', active);
         marker.label.classList.toggle('point-complex-active', active);
-        marker.button.setAttribute('aria-pressed', String(active));
+        marker.button.setAttribute('aria-pressed', String(marker.section === selected));
       }
       for (const number of numbers) number.textContent = section;
       const [floorCount, apartmentCount] = figures[section];
@@ -109,9 +110,15 @@
 
     function bind(node, section) {
       node.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'mouse') select(section);
+        if (event.pointerType === 'mouse') show(section);
       });
-      node.addEventListener('click', () => select(section));
+      node.addEventListener('pointerleave', (event) => {
+        if (event.pointerType === 'mouse') show(selected);
+      });
+      node.addEventListener('click', () => {
+        selected = section;
+        show(selected);
+      });
     }
 
     for (const [index, { shapes }] of towerVariants.entries()) {
@@ -153,7 +160,7 @@
       number.setAttribute('aria-live', 'polite');
       number.setAttribute('aria-atomic', 'true');
     }
-    select('02');
+    show(selected);
 
   }
 
