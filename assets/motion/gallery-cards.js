@@ -151,6 +151,7 @@
   }
 
   function connectPhotoFrame(frame, viewport, firstImage, slides, urls, motion, updateCaption) {
+    viewport.inert = true;
     const images = slides.map((slide, index) => {
       const image = slide.querySelector('[data-elem-type="image"] img');
       return urls[index] || image?.dataset.original || image?.src;
@@ -188,7 +189,6 @@
         frame.append(photo);
         active = photo;
         viewport.classList.add('point-gallery-native-hidden');
-        viewport.inert = true;
         prepare(1).catch(() => {});
       }).catch(() => { initial = undefined; });
       return initial;
