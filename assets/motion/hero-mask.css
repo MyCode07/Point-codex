@@ -18,7 +18,8 @@
     animation: point-hero-reveal 950ms 80ms ease-in-out both;
   }
 
-  html.point-hero-static {
+  html.point-hero-ready {
+    animation: none;
     --point-hero-covered: 0%;
   }
 
@@ -43,19 +44,9 @@
   html:not(.point-hero-ready) :is(#rec6581015701, #rec6581157301,
     #rec6576645801 :is([data-elem-id="1796552122275"], [data-elem-id="1796552165992"],
       [data-elem-id="1796552261280"], [data-elem-id="1796552295091"], [data-elem-id="1796552344879"])) {
-    visibility: hidden;
-  }
-
-  .point-hero-ready :is(#rec6581015701, #rec6581157301) {
-    animation: point-hero-ui 400ms cubic-bezier(.25, .1, .25, 1) backwards;
-  }
-
-  .point-hero-ready:not(.point-hero-copy-ready) .point-intro__hero-layer {
-    visibility: hidden;
-  }
-
-  .point-hero-copy-ready .point-intro__hero-layer {
-    animation: point-hero-content 520ms cubic-bezier(.2, .65, .3, 1) backwards;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 
   .point-intro__hero-layer .tn-atom__sbs-anim-wrapper {
@@ -73,21 +64,6 @@
 
 @keyframes point-hero-reveal {
   to { --point-hero-covered: 0%; }
-}
-
-@keyframes point-hero-ui {
-  from {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes point-hero-content {
-  from {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(26px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
