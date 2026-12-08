@@ -27,6 +27,131 @@
   user-select: none;
 }
 
+.point-stationary-slider [data-group-organism-role-value="slider-slide"] [data-elem-type="text"],
+.point-stationary-slider [data-group-organism-role-value="slider-arrows-container"] {
+  visibility: hidden !important;
+}
+
+.point-stationary-caption {
+  position: absolute;
+  z-index: 4;
+  top: var(--point-stationary-photo-bottom);
+  left: 50%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 28px;
+  box-sizing: border-box;
+  width: min(800px, calc(100% - 32px));
+  height: 150px;
+  padding: 24px 40px;
+  translate: -50% calc(-100% - 30px);
+  border-radius: 8px;
+  background: #fff;
+  color: #1b1229;
+}
+
+.point-stationary-copy h3 {
+  margin: 0;
+  font: 400 clamp(20px, 2.1vw, 32px)/1.1 var(--t-headline-font, "Cooper Lt BT", Georgia, serif);
+}
+
+.point-stationary-copy p {
+  margin: 8px 0 0;
+  font: 500 16px/1.2 var(--t-text-font, Geist, sans-serif);
+}
+
+.point-stationary-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font: 500 18px/1 var(--t-text-font, Geist, sans-serif);
+}
+
+.point-stationary-controls output {
+  min-width: 3ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.point-stationary-arrow {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: #1b1229;
+  background: #fff;
+  cursor: pointer;
+}
+
+.point-stationary-arrow img {
+  width: 16px;
+  height: 16px;
+  rotate: -90deg;
+}
+
+.point-stationary-arrow--prev img { rotate: 90deg; }
+.point-stationary-arrow:disabled { opacity: .5; cursor: default; }
+
+#rec6583464201 .point-stationary-caption {
+  grid-template-columns: 1fr;
+  gap: 0;
+  height: auto;
+  padding: 0;
+  translate: -50% 34px;
+  background: transparent;
+  text-align: center;
+}
+
+#rec6583464201 .point-stationary-controls {
+  position: absolute;
+  inset: auto 0 calc(100% + 63px);
+  color: #fff;
+}
+
+#rec6583464201 .point-comfort-deck img {
+  transition: transform 420ms cubic-bezier(.2,.65,.3,1);
+}
+
+#rec6583464201 [data-elem-id="1796567671820"] {
+  inset: auto auto 0 -105px !important;
+  width: 406px !important;
+  height: 500px !important;
+}
+
+#rec6583464201 :is([data-elem-id="1796567670918"], [data-elem-id="1796567672551"]) {
+  left: auto !important;
+  right: -89px !important;
+}
+
+@media (max-width: 639px) {
+  .point-stationary-caption {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) 40px;
+    gap: 12px;
+    height: 148px;
+    padding: 16px;
+    translate: -50% calc(-100% - 16px);
+    text-align: center;
+  }
+  .point-stationary-controls { font-size: 16px; }
+  .point-stationary-arrow { width: 40px; }
+  #rec6583464201 .point-stationary-caption {
+    grid-template-rows: auto;
+    translate: -50% 22px;
+  }
+  #rec6583464201 .point-stationary-controls { bottom: calc(100% + 44px); }
+  #rec6583464201 [data-elem-id="1796567672551"] { right: -39px !important; }
+  #rec6583464201 [data-elem-id="1796567673392"] { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rec6583464201 .point-comfort-deck img { transition: none; }
+}
+
 @media (min-width: 1440px) {
   #rec6583464201 {
     --point-comfort-column-offset: calc((100vw - 1200px) / 4);

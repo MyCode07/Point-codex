@@ -4,6 +4,156 @@
   const temporaryLobbyPhoto = 'https://www.figma.com/api/mcp/asset/0405d7c4-976b-4cc9-af55-69908b991483/40b43.png';
   const originalLobbyPhoto = 'https://raw.githubusercontent.com/MyCode07/Point-codex/c3383906d6cb55ec3722c0f2c3aad8bc81489b0d/assets/comfort/lobby-side-a.jpg';
 
+  const slideRole = '[data-group-organism-role-value="slider-slide"]';
+  const fullScreenImages = {
+    rec6582701801: [
+      null,
+      'https://static.tildacdn.com/tila6564-6433-4938-b561-643665313565/yard-area-2.png',
+    ],
+    rec6585118001: [
+      'https://static.tildacdn.com/tila3531-3936-4937-b331-623762646166/finish-stage-1.jpg',
+      'https://static.tildacdn.com/tila3439-3762-4936-b931-336561353730/finish-stage-2.jpg',
+      'https://static.tildacdn.com/tila3565-3139-4134-b431-656639363962/finish-stage-3.png',
+      null,
+      'https://static.tildacdn.com/tila6366-6338-4062-b264-326137653138/finish-stage-5.jpg',
+    ],
+  };
+
+  function applySlideImages(carousel, urls) {
+    const slides = carousel.querySelectorAll(slideRole);
+    urls.forEach((url, index) => {
+      const image = slides[index]?.querySelector('[data-elem-type="image"] img');
+      if (!url || !image) return;
+      image.dataset.original = url;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.src = url;
+    });
+  }
+
+  function renderStationaryCaption(carousel, comfort = false) {
+    const slides = [...carousel.querySelectorAll(slideRole)];
+    const directions = ['prev', 'next'];
+    const original = directions.map((direction) => carousel.querySelector(
+      `[data-group-organism-role-value="slider-arrow-${direction}"]`,
+    ));
+    const viewport = carousel.querySelector('.t-zero-slider__viewport');
+    if (!slides.length || !viewport || original.some((arrow) => !arrow)) return;
+
+    const copies = slides.map((slide) => [...slide.querySelectorAll('[data-elem-type="text"] .tn-atom')]
+      .filter((atom) => atom.textContent.trim() && !/^\d+\s*\/\s*\d+$/.test(atom.textContent.trim())));
+    if (copies.some((copy) => !copy.length)) return;
+    const firstImage = slides[0].querySelector('[data-elem-type="image"]');
+    if (!firstImage) return;
+
+    const caption = document.createElement('div');
+    caption.className = 'point-stationary-caption';
+    if (carousel.closest('#rec6585118001')) caption.classList.add('point-finishing-control');
+    const copy = document.createElement('div');
+    copy.className = 'point-stationary-copy';
+    copy.setAttribute('aria-live', 'polite');
+    const controls = document.createElement('div');
+    controls.className = 'point-stationary-controls';
+    const counter = document.createElement('output');
+    const buttons = directions.map((direction, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `point-stationary-arrow point-stationary-arrow--${direction}`;
+      button.setAttribute('aria-label', index ? 'Следующий слайд' : 'Предыдущий слайд');
+      const source = original[index].querySelector('img');
+      if (source) {
+        const icon = document.createElement('img');
+        icon.alt = '';
+        icon.src = source.dataset.original || source.src;
+        button.append(icon);
+      } else {
+        button.textContent = index ? '→' : '←';
+      }
+      button.addEventListener('click', () => go(current + (index ? 1 : -1)));
+      return button;
+    });
+    controls.append(buttons[0], counter, buttons[1]);
+    caption.append(copy, controls);
+    carousel.append(caption);
+    carousel.classList.add('point-stationary-slider');
+
+    const align = () => {
+      const parent = carousel.getBoundingClientRect();
+      const photo = firstImage.getBoundingClientRect();
+      const ratio = parent.width / carousel.offsetWidth || 1;
+      caption.style.setProperty('--point-stationary-photo-bottom', `${(photo.bottom - parent.top) / ratio}px`);
+    };
+    new ResizeObserver(align).observe(carousel);
+    new ResizeObserver(align).observe(viewport);
+    align();
+
+    let current = -1;
+    let settle;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    function render(index) {
+      if (index === current) return;
+      const hadSlide = current !== -1;
+      current = index;
+      carousel.dataset.pointSlide = String(index);
+      const parts = copies[index].map((source, part) => {
+        const node = document.createElement(part ? 'p' : 'h3');
+        node.innerHTML = source.innerHTML;
+        return node;
+      });
+      copy.replaceChildren(...parts);
+      counter.value = `${index + 1}/${slides.length}`;
+      buttons[0].disabled = index === 0;
+      buttons[1].disabled = index === slides.length - 1;
+      if (comfort && hadSlide) copy.animate(
+        [{ clipPath: 'inset(100% 0 0)' }, { clipPath: 'inset(0)' }],
+        { duration: motion.matches ? 0 : 420, easing: 'cubic-bezier(.2,.65,.3,1)' },
+      );
+    }
+
+    function slideStart(index) {
+      return slides[index].offsetLeft - slides[0].offsetLeft;
+    }
+
+    function go(requested) {
+      const index = Math.max(0, Math.min(slides.length - 1, requested));
+      const left = slideStart(index);
+      window.clearTimeout(settle);
+      render(index);
+      const instant = comfort || motion.matches;
+      viewport.scrollTo({ left, behavior: instant ? 'instant' : 'smooth' });
+      settle = window.setTimeout(() => {
+        if (Math.abs(viewport.scrollLeft - left) > 2) viewport.scrollTo({ left, behavior: 'instant' });
+        settle = undefined;
+      }, instant ? 80 : 550);
+    }
+
+    viewport.addEventListener('scroll', () => {
+      if (settle !== undefined) return;
+      const closest = slides.reduce((best, _, index) =>
+        Math.abs(slideStart(index) - viewport.scrollLeft) < Math.abs(slideStart(best) - viewport.scrollLeft) ? index : best, 0);
+      render(closest);
+    }, { passive: true });
+    caption.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      go(current + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    render(0);
+  }
+
+  function connectSlider(carousel, attach) {
+    if (!carousel) return;
+    const watcher = new MutationObserver(connect);
+    function connect() {
+      const viewport = carousel.querySelector('.t-zero-slider__viewport');
+      if (!viewport) return;
+      watcher.disconnect();
+      attach(viewport);
+    }
+    watcher.observe(carousel, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+    connect();
+  }
+
   function renderComfortDeck() {
     const carousel = document.querySelector(`#rec6583464201 ${selector}`);
     if (!carousel) return;
@@ -51,6 +201,7 @@
       for (const photo of photos) photo.classList.add('point-comfort-source');
       viewport.classList.add('point-comfort-viewport');
       viewport.parentElement.classList.add('point-comfort-slides');
+      renderStationaryCaption(carousel, true);
 
       let frame = 0;
       let scale = 1;
@@ -60,23 +211,27 @@
       let leftLimit = -Infinity;
       let rightLimit = Infinity;
       let swipe;
+      let displayed;
       function position() {
-        const current = Math.max(0, Math.min(cards.length - 1, viewport.scrollLeft * scale / step));
+        const current = Number(carousel.dataset.pointSlide) || 0;
+        if (current !== displayed && displayed !== undefined && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          cards[current]?.animate([{ opacity: .58 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+        }
+        displayed = current;
         for (const [index, card] of cards.entries()) {
           const offset = index - current;
           const depth = Math.min(1, Math.abs(offset));
-          const shift = Math.sign(offset) * depth * (offset < 0 ? 16 : 2.4);
           const angle = (index % 2 ? -5 : 5) * depth;
           const size = 1 - .025 * depth;
           const radians = Math.abs(angle) * Math.PI / 180;
-          const extent = size * (deckWidth * Math.cos(radians) + deckHeight * Math.sin(radians)) / 2;
-          const minShift = (leftLimit + extent - deckWidth / 2) * 100 / deckWidth;
-          const maxShift = (rightLimit - extent - deckWidth / 2) * 100 / deckWidth;
-          const shiftWithinColumn = Math.max(minShift, Math.min(maxShift, shift));
-          card.style.transform = `translateX(${shiftWithinColumn}%) rotate(${angle}deg) scale(${size})`;
+          const extent = (deckWidth * Math.cos(radians) + deckHeight * Math.sin(radians)) / 2;
+          const room = Math.min(deckWidth / 2 - leftLimit, rightLimit - deckWidth / 2);
+          const fit = Math.max(0, Math.min(size, room / extent));
+          card.style.transform = `rotate(${angle}deg) scale(${fit})`;
           card.style.zIndex = String(50 - Math.round(Math.abs(offset) * 10));
         }
       }
+      new MutationObserver(position).observe(carousel, { attributes: true, attributeFilter: ['data-point-slide'] });
 
       function measure() {
         const rail = carousel.getBoundingClientRect();
@@ -141,16 +296,7 @@
       measure();
     }
 
-    function connect() {
-      const viewport = carousel.querySelector('.t-zero-slider__viewport');
-      if (!viewport) return;
-      watcher.disconnect();
-      attach(viewport);
-    }
-
-    const watcher = new MutationObserver(connect);
-    watcher.observe(carousel, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
-    connect();
+    connectSlider(carousel, attach);
   }
 
   function renderAmenityGallery(layer, name, arrowUrl) {
@@ -227,6 +373,13 @@
 
   function init() {
     renderComfortDeck();
+    for (const [id, urls] of Object.entries(fullScreenImages)) {
+      const carousel = document.getElementById(id)?.querySelector(selector);
+      connectSlider(carousel, () => {
+        applySlideImages(carousel, urls);
+        renderStationaryCaption(carousel);
+      });
+    }
     const arrow = document.querySelector('#rec6582701801 [data-group-organism-role-value="slider-arrow-next"] img');
     const arrowUrl = arrow?.dataset.original || arrow?.getAttribute('src');
     const amenities = document.getElementById('rec6586161101');
