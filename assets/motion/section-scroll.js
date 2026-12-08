@@ -67,6 +67,10 @@
     });
     const history = tracks.find(({ section }) => section.id === 'rec6581430401');
     const placeHistoryArtwork = historyArtwork(history?.artboard);
+    const headerLayers = [...document.querySelectorAll('#rec6581015701 .t396__elem')];
+    const historyHeadings = history ? [...history.artboard.querySelectorAll(
+      '[data-elem-id="1796562493114"], [data-elem-id="1796562494093"], [data-elem-id="1796562498416"]',
+    )] : [];
     const architecture = document.getElementById('rec6581628901');
     let historyScene;
     if (history && history.section.nextElementSibling === architecture) {
@@ -84,6 +88,22 @@
     let needsMeasure = true;
     let presentationHidden = false;
     let priorInert = false;
+
+    function fitHistoryHeadings() {
+      if (!history || !historyHeadings.length) return;
+      history.section.style.setProperty('--point-history-clearance', '0px');
+      if (!history.distance) return;
+      const headerBottom = Math.max(0, ...headerLayers.filter((layer) => layer.offsetWidth)
+        .map((layer) => layer.getBoundingClientRect().bottom));
+      const boardTop = history.artboard.getBoundingClientRect().top;
+      const headingTop = Math.min(...historyHeadings.filter((layer) => layer.offsetWidth)
+        .map((layer) => layer.getBoundingClientRect().top - boardTop));
+      const gap = window.innerWidth >= 960
+        ? Math.min(86, Math.max(18, (window.innerHeight - 640) / 3))
+        : 16;
+      const shift = Math.max(0, headerBottom + gap - history.top - headingTop);
+      history.section.style.setProperty('--point-history-clearance', `${shift}px`);
+    }
 
     function measure() {
       placeHistoryArtwork();
@@ -103,6 +123,7 @@
           section.style.setProperty('--point-scroll-background', getComputedStyle(artboard).backgroundColor);
         }
       }
+      fitHistoryHeadings();
     }
 
     function updateHistoryOverlay() {
@@ -177,6 +198,8 @@
       needsMeasure = true;
       queue();
     }
+
+    document.fonts?.ready.then(resize);
 
     function revealFocus(track, element) {
       if (!track.distance || document.activeElement !== element) return;

@@ -20,6 +20,10 @@
   overflow: clip;
 }
 
+#rec6581430401.point-scroll-section :is([data-elem-id="1796562493114"], [data-elem-id="1796562494093"], [data-elem-id="1796562498416"]) {
+  margin-top: var(--point-history-clearance, 0px);
+}
+
 .point-history-scene > #rec6581628901 {
   --point-architecture-start-offset: -280px;
 }
