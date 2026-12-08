@@ -19,6 +19,33 @@
     });
   }
 
+  function historyArtwork(artboard) {
+    const panel = artboard?.querySelector('[data-elem-id="1796562490061"]');
+    const layer = artboard?.querySelector('[data-elem-id="1796562492316"]');
+    const image = layer?.querySelector('img');
+    if (!panel || !image) return () => {};
+
+    const original = 'https://raw.githubusercontent.com/MyCode07/Point-codex/c3383906d6cb55ec3722c0f2c3aad8bc81489b0d/assets/history/history-illustration.gif';
+    image.src = original;
+    image.dataset.original = original;
+    layer.classList.add('point-history-artwork');
+
+    return () => {
+      const board = artboard.getBoundingClientRect();
+      const orange = panel.getBoundingClientRect();
+      const zoom = board.width / artboard.offsetWidth || 1;
+      const desktop = window.innerWidth >= 960;
+      const scale = desktop ? Math.min(board.width / 1920, board.height / 960) : Math.min(board.width / 360, 1.35);
+      const [x, y, width, height] = desktop ? [-139, 278, 545, 707] : [-51, 163, 200, 260];
+      const left = (orange.left - board.left) / zoom + artboard.scrollLeft + x * scale;
+      const top = y * board.height / (desktop ? 960 : 586);
+      artboard.parentElement.style.setProperty('--point-artwork-left', left + 'px');
+      artboard.parentElement.style.setProperty('--point-artwork-top', top + 'px');
+      artboard.parentElement.style.setProperty('--point-artwork-width', width * scale + 'px');
+      artboard.parentElement.style.setProperty('--point-artwork-height', height * scale + 'px');
+    };
+  }
+
   function init() {
     initializeSliders();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -39,6 +66,7 @@
       return artboard ? [{ section, artboard, distance: 0, top: 0 }] : [];
     });
     const history = tracks.find(({ section }) => section.id === 'rec6581430401');
+    const placeHistoryArtwork = historyArtwork(history?.artboard);
     const architecture = document.getElementById('rec6581628901');
     let historyScene;
     if (history && history.section.nextElementSibling === architecture) {
@@ -53,6 +81,7 @@
     let priorInert = false;
 
     function measure() {
+      placeHistoryArtwork();
       for (const track of tracks) {
         const { section, artboard } = track;
         const height = artboard.getBoundingClientRect().height;

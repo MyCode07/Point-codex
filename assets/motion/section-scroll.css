@@ -20,6 +20,10 @@
   overflow: clip;
 }
 
+.point-history-scene > #rec6581628901 {
+  --point-architecture-start-offset: -280px;
+}
+
 .point-history-scene--active > #rec6581628901 {
   position: absolute;
   inset: var(--point-architecture-offset, 0px) 0 auto;
@@ -27,6 +31,32 @@
   visibility: hidden;
   transform: translateY(var(--point-architecture-rise, 100vh));
   pointer-events: none;
+}
+
+.point-history-scene > #rec6581628901 .t396__elem {
+  translate: 0 var(--point-architecture-start-offset);
+  opacity: 1 !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (max-width: 1199px) {
+  .point-history-scene > #rec6581628901 { --point-architecture-start-offset: -220px; }
+}
+
+@media (max-width: 959px) {
+  .point-history-scene > #rec6581628901 { --point-architecture-start-offset: -180px; }
+}
+
+@media (max-width: 639px) {
+  .point-history-scene > #rec6581628901 { --point-architecture-start-offset: -140px; }
+}
+
+.point-history-artwork {
+  top: var(--point-artwork-top) !important;
+  left: var(--point-artwork-left) !important;
+  width: var(--point-artwork-width) !important;
+  height: var(--point-artwork-height) !important;
 }
 
 .point-history-card-in > #rec6581628901 {
