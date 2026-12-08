@@ -70,8 +70,8 @@
   opacity: 0 !important;
   translate: 0 clamp(32px, 5vw, 96px);
   rotate: var(--point-card-angle);
-  transition: opacity 420ms ease-out, translate 420ms ease-out;
-  transition-delay: calc(360ms - var(--point-card-delay)) !important;
+  transition: opacity 520ms ease-out, translate 520ms ease-out;
+  transition-delay: calc(435ms - var(--point-card-delay)) !important;
 }
 
 .point-intro--active.point-intro--cards-raised .point-intro__card-layer {
@@ -110,24 +110,4 @@
   opacity: var(--point-bird-opacity, 0);
   transform: translate(-50%, -70.13%);
   pointer-events: none;
-}
-
-.point-intro--active #rec6580812501 :is(
-  [data-elem-id="1796561109751"], [data-elem-id="1796561110043"],
-  [data-elem-id="1796561110395"], [data-elem-id="1796561110658"]
-) .tn-atom {
-  transform-origin: 0 100%;
-  animation: point-form-branch 5.4s ease-in-out infinite alternate;
-}
-
-.point-intro--active #rec6580812501 :is(
-  [data-elem-id="1796561110043"], [data-elem-id="1796561110658"]
-) .tn-atom {
-  transform-origin: 100% 0;
-  animation-delay: -2.7s;
-}
-
-@keyframes point-form-branch {
-  from { rotate: -1deg; }
-  to { rotate: 1deg; }
 }

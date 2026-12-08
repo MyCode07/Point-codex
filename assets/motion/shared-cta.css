@@ -17,6 +17,8 @@ html.point-contact-open body {
   padding: 30px clamp(16px, 9vw, 120px) 25px;
   overflow: auto;
   overscroll-behavior: contain;
+  scrollbar-color: #1b1229 #f7f5f0;
+  scrollbar-width: thin;
   border: 0;
   background: #fff;
   color: #1b1229;
@@ -25,6 +27,23 @@ html.point-contact-open body {
 
 #point-contact-dialog::backdrop {
   background: rgb(27 18 41 / 48%);
+}
+
+#point-contact-dialog::-webkit-scrollbar { width: 8px; }
+#point-contact-dialog::-webkit-scrollbar-track { background: #f7f5f0; }
+#point-contact-dialog::-webkit-scrollbar-thumb { background: #1b1229; border-radius: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-tooltip-hook="#point-menu"].t-popup_show .t-popup__container,
+  :is(#point-contact-dialog, #point-infrastructure-map)[open],
+  :is(#point-contact-dialog, #point-infrastructure-map)[open]::backdrop {
+    animation: point-overlay-enter 220ms ease-out both;
+  }
+
+  @keyframes point-overlay-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 
 #point-contact-dialog .point-contact-close {
@@ -66,6 +85,15 @@ html.point-contact-open body {
   width: min(58%, 235px);
   height: auto;
   margin: clamp(38px, 9vh, 90px) auto 0;
+}
+
+@media (min-width: 960px) {
+  #point-contact-dialog h2 { margin-block: clamp(30px, 4.5vh, 48px); }
+  #point-contact-dialog .point-contact-illustration img {
+    max-height: min(34vh, 320px);
+    margin-top: clamp(28px, 5.5vh, 60px);
+    object-fit: contain;
+  }
 }
 
 #rec6581157301 [data-elem-type="image"],

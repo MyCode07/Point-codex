@@ -53,7 +53,7 @@
       for (const layer of layers) {
         layer.classList.add('point-intro__card-layer');
         layer.style.setProperty('--point-card-angle', `${index % 2 ? 2 : -2}deg`);
-        layer.style.setProperty('--point-card-delay', `${120 * index}ms`);
+        layer.style.setProperty('--point-card-delay', `${145 * index}ms`);
       }
     });
 
@@ -83,7 +83,7 @@
     function play(target) {
       const start = window.scrollY;
       const startTime = performance.now();
-      const duration = 580;
+      const duration = 680;
       function tick(now) {
         const progress = reducedMotion.matches ? 1 : clamp((now - startTime) / duration);
         const eased = progress * progress * (3 - 2 * progress);
