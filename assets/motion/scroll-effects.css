@@ -96,7 +96,12 @@
     background-color: #a8b2eb !important;
   }
 
-  .point-complex-curtain-scene { padding-bottom: var(--point-curtain-travel, 0px); }
+  /* Keep the curtain's scroll distance inside the sticky scene's content box. */
+  .point-complex-curtain-scene::after {
+    content: "";
+    display: block;
+    height: var(--point-curtain-travel, 0px);
+  }
 
   .point-complex-curtain-scene > #rec6582012001 {
     position: sticky;

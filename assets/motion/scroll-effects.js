@@ -194,7 +194,7 @@
         scene.style.setProperty('--point-curtain-top', top + 'px');
         scene.style.setProperty('--point-curtain-travel', distance + 'px');
         mask.style.setProperty('--point-curtain-shift', -100 * progress + '%');
-        const covered = initialInert || progress < .98;
+        const covered = initialInert || progress < 1;
         if (board.inert !== covered) board.inert = covered;
       },
       disable() {
