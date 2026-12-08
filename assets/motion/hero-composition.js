@@ -67,6 +67,17 @@
       function revealInterface() {
         window.clearTimeout(interfaceFallback);
         root.removeEventListener('animationend', onRevealEnd);
+        const header = document.getElementById('rec6581015701');
+        const showCopy = () => {
+          window.clearTimeout(copyFallback);
+          header?.removeEventListener('animationend', onHeaderEnd);
+          root.classList.add('point-hero-copy-ready');
+        };
+        function onHeaderEnd(event) {
+          if (event.target === header && event.animationName === 'point-hero-ui') showCopy();
+        }
+        const copyFallback = window.setTimeout(showCopy, 500);
+        header?.addEventListener('animationend', onHeaderEnd);
         root.classList.add('point-hero-ready');
       }
 

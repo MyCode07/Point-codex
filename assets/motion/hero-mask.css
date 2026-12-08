@@ -46,8 +46,12 @@
     animation: point-hero-ui 400ms cubic-bezier(.25, .1, .25, 1) backwards;
   }
 
-  .point-hero-ready .point-intro__hero-layer {
-    animation: point-hero-content 520ms cubic-bezier(.2, .65, .3, 1) 400ms backwards;
+  .point-hero-ready:not(.point-hero-copy-ready) .point-intro__hero-layer {
+    visibility: hidden;
+  }
+
+  .point-hero-copy-ready .point-intro__hero-layer {
+    animation: point-hero-content 520ms cubic-bezier(.2, .65, .3, 1) backwards;
   }
 
   .point-intro__hero-layer .tn-atom__sbs-anim-wrapper {

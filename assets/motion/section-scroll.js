@@ -63,7 +63,7 @@
       'a[href="#point-presentation"], [data-elem-id="1796562271597"]',
     );
     const sliderSelector = '[data-group-organism-role-value="slider-arrow-prev"], '
-      + '[data-group-organism-role-value="slider-arrow-next"], .point-amenity-nav button';
+      + '[data-group-organism-role-value="slider-arrow-next"], .point-amenity-nav button, .point-stationary-arrow';
     let sliderArrows = [...document.querySelectorAll(sliderSelector)];
     const residentsCopy = document.querySelector('#rec6583351001 [data-elem-id="1796567318417"]');
     const hideSections = hidePresentationIds
