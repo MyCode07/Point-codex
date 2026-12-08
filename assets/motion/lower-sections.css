@@ -28,7 +28,7 @@
 #rec6588865901 .point-apartment-benefits li {
   display: flex;
   gap: 8px;
-  align-items: flex-start;
+  align-items: center;
   max-width: 100%;
   text-align: start;
 }
@@ -38,7 +38,6 @@
   flex: none;
   width: 10px;
   height: 10px;
-  margin-top: .2em;
   border-radius: 50%;
   background: #1b1229;
 }
