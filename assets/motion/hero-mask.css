@@ -48,7 +48,7 @@
   .point-hero-ready .point-intro__hero-layer { --point-hero-delay: 220ms; }
   .point-hero-ready [data-elem-id="1796552165992"] {
     --point-hero-delay: 330ms;
-    --point-hero-offset: 14px;
+    animation-name: point-hero-cta;
   }
 
   .point-intro__hero-layer .tn-atom__sbs-anim-wrapper {
@@ -76,7 +76,14 @@
   from {
     opacity: 0;
     visibility: hidden;
-    translate: 0 var(--point-hero-offset, 0px);
+  }
+}
+
+@keyframes point-hero-cta {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 14px;
   }
 }
 

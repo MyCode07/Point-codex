@@ -24,6 +24,7 @@
 
     const getLayers = (board, ids) => ids.map((id) => board.querySelector(`[data-elem-id="${id}"]`));
     const copy = getLayers(heroBoard, copyIds);
+    const heroButton = heroBoard.querySelector('[data-elem-id="1796552165992"]');
     const cards = cardIds.map((ids) => getLayers(cardBoard, ids));
     if (copy.some((node) => !node) || cards.some((layers) => layers.some((node) => !node))) return;
 
@@ -98,6 +99,7 @@
     let maxRadius = 0;
     let travel = 0;
     let touch;
+    let cardsReadyAt = 0;
     let lastWheelTime = -Infinity;
     let lastWheelDirection = 0;
 
@@ -131,12 +133,22 @@
       return target instanceof Element && target.closest('input, textarea, select, [contenteditable]');
     }
 
+    function waitingForCards(direction, scrollDistance = 0) {
+      if (direction <= 0 || performance.now() >= cardsReadyAt || reducedMotion.matches
+          || document.querySelector('dialog[open], .t-popup_show')) return false;
+      const formTop = form.getBoundingClientRect().top;
+      return formTop >= viewportHeight - 24
+        && formTop <= viewportHeight + Math.max(viewportHeight * 0.3, scrollDistance);
+    }
+
     window.addEventListener('wheel', (event) => {
       if (event.defaultPrevented || event.ctrlKey || event.shiftKey || !event.deltaY
           || Math.abs(event.deltaX) > Math.abs(event.deltaY) || isEditing(event.target)) return;
       const direction = Math.sign(event.deltaY);
       const now = performance.now();
-      if (event.cancelable && (travel || (direction === lastWheelDirection && now - lastWheelTime < 155))) {
+      const scrollDistance = event.deltaY * (event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? viewportHeight : 1);
+      if (event.cancelable && (travel || waitingForCards(direction, scrollDistance)
+          || (direction === lastWheelDirection && now - lastWheelTime < 155))) {
         event.preventDefault();
         lastWheelTime = now;
         return;
@@ -163,6 +175,10 @@
       const point = event.touches[0];
       const vertical = touch.y - point.clientY;
       if (Math.abs(vertical) < 9 || Math.abs(vertical) <= Math.abs(touch.x - point.clientX)) return;
+      if (waitingForCards(Math.sign(vertical), vertical)) {
+        event.preventDefault();
+        return;
+      }
       const target = destination(Math.sign(vertical));
       if (target === null && !travel) return;
       event.preventDefault();
@@ -177,6 +193,10 @@
           || (event.key === ' ' && event.target instanceof Element && event.target.closest('button, a'))) return;
       if (!downKeys.includes(event.key) && !upKeys.includes(event.key)) return;
       const direction = upKeys.includes(event.key) || (event.key === ' ' && event.shiftKey) ? -1 : 1;
+      if (waitingForCards(direction, event.key === 'ArrowDown' ? 40 : viewportHeight)) {
+        event.preventDefault();
+        return;
+      }
       const target = destination(direction);
       if (target === null && !travel) return;
       event.preventDefault();
@@ -190,6 +210,9 @@
     }
 
     function measure() {
+      const buttonBottom = heroButton.offsetTop + heroButton.offsetHeight;
+      const compactRise = Math.max(0, buttonBottom - document.documentElement.clientHeight + 18);
+      hero.style.setProperty('--point-hero-compact-rise', `${compactRise}px`);
       const imageStyle = getComputedStyle(carrier);
       const active = !reducedMotion.matches && imageStyle.backgroundImage !== 'none';
       scene.classList.toggle('point-intro--active', active);
@@ -237,12 +260,16 @@
       const formProgress = clamp(1 - formTop / viewportHeight);
       const radius = maxRadius * clamp(formTop / (viewportHeight * (520 / 960)));
       const birdOpacity = Math.min(clamp(formProgress / 0.08), clamp((1 - formProgress) / 0.17));
+      const cardsRaised = copyProgress === 1;
+      if (cardsRaised && !scene.classList.contains('point-intro--cards-raised')) {
+        cardsReadyAt = performance.now() + 955;
+      }
       scene.style.setProperty('--point-hero-opacity', `${1 - copyProgress}`);
       scene.style.setProperty('--point-hero-rise', `${-58 * copyProgress}px`);
       scene.style.setProperty('--point-form-radius', `${radius}px`);
       scene.style.setProperty('--point-bird-opacity', `${birdOpacity}`);
       scene.classList.toggle('point-intro--copy-out', copyProgress === 1);
-      scene.classList.toggle('point-intro--cards-raised', copyProgress === 1);
+      scene.classList.toggle('point-intro--cards-raised', cardsRaised);
       scene.classList.toggle('point-intro--form-in', formProgress > 0);
       hidePresentation(copyProgress >= 0.15 && formTop > 0);
     }

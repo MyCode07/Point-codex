@@ -103,7 +103,7 @@ html.point-contact-open body {
 
 @media (min-width: 640px) {
   #rec6581157301 [data-elem-id="1796561831911"] {
-    top: 22px !important;
+    top: 16px !important;
     height: 176px !important;
   }
 
@@ -122,4 +122,52 @@ html.point-contact-open body {
   #point-contact-dialog .point-contact-close { width: 40px; height: 40px; }
   #point-contact-dialog h2 { font-size: 30px; }
   #point-contact-dialog .point-contact-illustration img { width: min(62%, 205px); }
+  #point-contact-dialog .point-contact-form-slot {
+    width: min(100%, 328px);
+  }
+
+  #point-contact-dialog :is(.t-form__inputsbox, .t-form__inputsbox > .t-input-group) {
+    width: 100% !important;
+  }
+
+  #rec6581157301 {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 110;
+    height: calc(44px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #rec6581157301 .t396__artboard {
+    position: relative !important;
+    inset: auto !important;
+    height: calc(44px + env(safe-area-inset-bottom, 0px)) !important;
+    background-color: #d9865a !important;
+  }
+
+  #rec6581157301 [data-elem-id="1796561831911"] {
+    inset: 0 0 auto !important;
+    width: 100% !important;
+    height: 44px !important;
+  }
+
+  #rec6581157301 a[href="#point-presentation"] {
+    position: absolute !important;
+    inset: 0;
+    height: 44px !important;
+  }
+
+  #rec6581157301 a[href="#point-presentation"] .tn-atom__button-content {
+    display: grid !important;
+    position: absolute !important;
+    inset: 0 !important;
+    place-items: center;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  #rec6581157301 a[href="#point-presentation"] .tn-atom__button-text {
+    transform: none !important;
+    translate: none !important;
+    line-height: 1 !important;
+  }
 }

@@ -2,6 +2,13 @@
   display: none;
 }
 
+#allrecords .t396__elem:has(img:is(
+  [data-original*="branch-"], [data-original*="-branch"], [data-original*="form-decoration"],
+  [src*="branch-"], [src*="-branch"], [src*="form-decoration"]
+)) {
+  pointer-events: none;
+}
+
 #rec6585458701.point-scroll-overlay .t396__artboard {
   background-color: transparent !important;
 }
