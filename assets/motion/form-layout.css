@@ -1,0 +1,119 @@
+#rec6576645801 [data-elem-id="1796552165992"] .tn-atom {
+  color: #fff !important;
+  background-color: rgb(255 255 255 / 10%) !important;
+  backdrop-filter: blur(50px);
+  border-radius: 8px;
+  font: 500 18px/1 var(--t-text-font, Geist, sans-serif);
+  letter-spacing: -.36px;
+  padding: 0 30px 2px;
+}
+
+#rec6576645801 [data-elem-id="1796552165992"] .tn-atom__button-text {
+  color: inherit !important;
+}
+
+#rec6576645801 [data-elem-id="1796552165992"] .tn-atom::before {
+  background: transparent !important;
+}
+
+#rec6576645801 [data-elem-id="1796552165992"] .tn-atom:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.point-discount-title-desktop {
+  display: none;
+}
+
+#rec6589254301 [data-elem-id="1796584033669"] img,
+#point-contact-dialog .point-contact-illustration img {
+  scale: -1 1;
+}
+
+#point-contact-dialog .point-contact-form-slot {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+:is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-submit {
+  font-weight: 500 !important;
+}
+
+@media (max-width: 639px) {
+  #rec6576645801 [data-elem-id="1796552165992"] .tn-atom {
+    backdrop-filter: blur(70px);
+    border-radius: 6px;
+    font-size: 16px;
+    letter-spacing: -.32px;
+    padding-inline: 24px;
+  }
+
+  #point-contact-dialog .point-contact-illustration img {
+    scale: none;
+  }
+}
+
+@media (min-width: 960px) {
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-form__inputsbox {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-form__inputsbox > * {
+    grid-column: 1 / -1;
+    margin: 0 !important;
+    width: auto !important;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-form__inputsbox > .t-input-group_nm {
+    margin-bottom: 12px !important;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-form__inputsbox > .t-input-group_ph {
+    margin-bottom: 40px !important;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-form__inputsbox > .t-input-group_cb {
+    grid-area: 3 / 1;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-form__inputsbox > .tn-form__submit {
+    grid-area: 3 / 2;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 1200px) {
+  #rec6580812501.point-discount-title-ready .point-discount-title-desktop {
+    display: inline;
+    font-size: 60px;
+    line-height: .95;
+    letter-spacing: -.6px;
+  }
+
+  #rec6580812501.point-discount-title-ready .point-discount-title-mobile,
+  #rec6580812501.point-discount-title-ready [data-elem-id="1796560923878"] {
+    display: none !important;
+  }
+
+  #rec6580812501.point-discount-title-ready [data-elem-id="1796560923009"] {
+    top: 250px !important;
+  }
+
+  #rec6580812501 .point-discount-title-emphasis {
+    color: #fff;
+  }
+}
+
+@media (min-width: 1440px) {
+  #rec6589254301 [data-elem-id="1796584031674"] {
+    left: calc(50% - 645px) !important;
+    width: 1290px !important;
+  }
+
+  #rec6589254301 :is([data-elem-id="1796560923009"], [data-elem-id="1796560923878"]) {
+    left: calc(50% - 595px) !important;
+  }
+}
