@@ -49,6 +49,14 @@
     pointer-events: none !important;
   }
 
+  .point-hero-ready :is(#rec6581015701, #rec6581157301) {
+    animation: point-hero-fade-in 380ms ease-out backwards;
+  }
+
+  .point-hero-ready .point-intro__hero-layer {
+    animation: point-hero-rise-in 520ms cubic-bezier(.2, .65, .3, 1) backwards;
+  }
+
   .point-intro__hero-layer .tn-atom__sbs-anim-wrapper {
     animation: none !important;
     opacity: 1 !important;
@@ -64,6 +72,17 @@
 
 @keyframes point-hero-reveal {
   to { --point-hero-covered: 0%; }
+}
+
+@keyframes point-hero-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes point-hero-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
