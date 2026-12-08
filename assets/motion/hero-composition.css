@@ -67,20 +67,19 @@
 .point-intro--active .point-intro__card-layer {
   /* Tilda's basic entrance remains available when motion is reduced. */
   transform: none !important;
-  opacity: 0 !important;
-  translate: 0 clamp(32px, 5vw, 96px);
+  opacity: 1 !important;
+  translate: 0 var(--point-intro-height);
   rotate: var(--point-card-angle);
-  transition: opacity 520ms ease-out, translate 520ms ease-out;
+  /* Tilda writes inline transitions when native entrances initialize. */
+  transition: translate 520ms ease-out !important;
   transition-delay: calc(435ms - var(--point-card-delay)) !important;
 }
 
 .point-intro--active.point-intro--cards-raised .point-intro__card-layer {
-  opacity: 1 !important;
   translate: 0 0;
   transition-delay: var(--point-card-delay) !important;
 }
 
-.point-intro--active.point-intro--form-in .point-intro__card-layer,
 .point-intro--active.point-intro--measuring .point-intro__card-layer {
   transition-property: none !important;
 }
