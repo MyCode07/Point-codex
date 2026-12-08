@@ -1,26 +1,28 @@
 (() => {
   const clamp = (value) => Math.max(0, Math.min(1, value));
 
-  function facadeEffect() {
-    const section = document.getElementById('rec6581733201');
+  function photoRounding(sectionId, selector, radius, arch = false) {
+    const section = document.getElementById(sectionId);
     if (!section) return null;
 
-    const ids = ['1796563085584', '1796563087788', '1796563090191'];
-    const photos = ids.map((id) => section.querySelector(`[data-elem-id="${id}"] .tn-atom`)).filter(Boolean);
+    const photos = [...section.querySelectorAll(selector)];
     if (!photos.length) return null;
+    for (const photo of photos) {
+      photo.classList.add('point-rounded-photo');
+      if (arch) photo.classList.add('point-rounded-photo--arch');
+    }
 
     return {
       update(height) {
-        const endRadius = window.innerWidth < 640 ? 6 : 8;
+        const endRadius = window.innerWidth < 640 ? radius[0] : radius[1];
         for (const photo of photos) {
           const box = photo.getBoundingClientRect();
           if (!box.height) continue;
 
-          const progress = clamp((height * 0.94 - box.top) / (height * 0.66));
-          const capsule = Math.min(box.width, box.height) / 2;
-          const radius = capsule + (endRadius - capsule) * progress;
-          photo.style.setProperty('--point-facade-radius', `${radius.toFixed(2)}px`);
-          photo.classList.add('point-facade-photo');
+          const progress = clamp((height * 0.94 - box.top) / (height * (arch ? 0.44 : 0.66)));
+          const capsule = arch ? Math.min(box.width * 500 / 1920, box.height) : Math.min(box.width, box.height) / 2;
+          const rounding = capsule + (endRadius - capsule) * progress;
+          photo.style.setProperty('--point-photo-radius', `${rounding.toFixed(2)}px`);
         }
       },
     };
@@ -31,13 +33,49 @@
     const board = section?.querySelector(':scope > .t396 > .t396__artboard');
     const photo = board?.querySelector('[data-elem-id="1796567313837"]');
     const pin = board?.querySelector('[data-elem-id="1796567318129"]');
-    if (!photo || !pin) return null;
+    const atom = photo?.querySelector('.tn-atom');
+    const original = atom?.querySelector('img');
+    const source = original?.dataset.original || original?.getAttribute('src');
+    if (!source || !pin) return null;
 
-    // Corresponding points on the outside of the Figma pin and the full image.
-    const pinShape = [[.5, 0], [.75, .07], [.93, .23], [1, .42], [.91, .64], [.74, .85],
-      [.5, 1], [.26, .85], [.09, .64], [0, .42], [.07, .23], [.25, .07]];
-    const fullShape = [[.5, 0], [.75, 0], [1, 0], [1, .4], [1, .7], [1, 1],
-      [.5, 1], [0, 1], [0, .7], [0, .4], [0, 0], [.25, 0]];
+    // The closed outer path from residents-pin.svg, without the icon's inner hole.
+    const pinStart = [16.7871, .00195312];
+    const pinCurves = [
+      [19.0706, -.0255652, 21.3358, .394861, 23.4424, 1.2373],
+      [25.5489, 2.07973, 27.4521, 3.32607, 29.0342, 4.89941],
+      [30.6164, 6.47299, 31.844, 8.34073, 32.6406, 10.3857],
+      [33.4372, 12.4306, 33.666, 14.4276, 33.666, 16.5273],
+      [33.666, 27.0858, 23.4012, 40.001, 16.9834, 40.001],
+      [10.7152, 40.0004, .333008, 26.6934, .333008, 16.6553],
+      [.333032, 13.6396, .78568, 11.1599, 1.1599, 10.2391],
+      [1.77503, 8.74646, 2.69288, 5.96766, 4.23744, 4.48073],
+      [5.85915, 2.95118, 7.7645, 2.22588, 9.62306, 1.2168],
+      [11.8863, .394861, 14.3951, .00390625, 16.7871, .00390625],
+    ];
+    // Keep every edge straight in the final rectangular frame.
+    const rectangle = [[.5, 0], [.72, 0], [1, 0], [1, .5], [1, 1], [.5, 1],
+      [0, 1], [0, .5], [0, 0], [.28, 0], [.5, 0]];
+    const fullCurves = rectangle.slice(1).map((end, index) => {
+      const start = rectangle[index];
+      return [1 / 3, 2 / 3, 1].flatMap((part) => start.map((value, axis) => value + (end[axis] - value) * part));
+    });
+
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNamespace, 'svg');
+    const clip = document.createElementNS(svgNamespace, 'clipPath');
+    const outline = document.createElementNS(svgNamespace, 'path');
+    const image = document.createElementNS(svgNamespace, 'image');
+    svg.classList.add('point-residents-mask');
+    svg.setAttribute('aria-hidden', 'true');
+    clip.id = 'point-residents-outline';
+    clip.setAttribute('clipPathUnits', 'objectBoundingBox');
+    clip.append(outline);
+    image.setAttribute('href', source);
+    image.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', source);
+    image.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    image.setAttribute('clip-path', 'url(#point-residents-outline)');
+    svg.append(clip, image);
+    atom.append(svg);
     let geometry;
     photo.classList.add('point-residents-photo');
 
@@ -50,14 +88,26 @@
 
       const imageHeight = Math.max(photoBox.height, height);
       const distance = Math.round(Math.max(300, height * .72));
-      const startPoints = pinShape.map(([x, y]) => [
-        (pinBox.left - photoBox.left + x * pinBox.width) / photoBox.width,
-        (pinBox.top - boardBox.top + (y + .35) * pinBox.height) / imageHeight,
-      ]);
+      const normalize = (value, index) => index % 2
+        ? (pinBox.bottom - boardBox.top + 6 + value / 40 * pinBox.height) / imageHeight
+        : (pinBox.left - photoBox.left + value / 33.666 * pinBox.width) / photoBox.width;
+      const start = pinStart.map(normalize);
+      const curves = pinCurves.map((curve) => curve.map(normalize));
+      const silhouetteScale = Math.min(photoBox.width * .64 / 33.666, height * .8 / 40);
+      const silhouetteLeft = (photoBox.width - 33.666 * silhouetteScale) / 2;
+      const silhouetteTop = (height - 40 * silhouetteScale) / 2;
+      const expand = (value, index) => index % 2
+        ? (silhouetteTop + value * silhouetteScale) / imageHeight
+        : (silhouetteLeft + value * silhouetteScale) / photoBox.width;
+      const expandedStart = pinStart.map(expand);
+      const expandedCurves = pinCurves.map((curve) => curve.map(expand));
+      svg.setAttribute('viewBox', `0 0 ${photoBox.width} ${imageHeight}`);
+      image.setAttribute('width', photoBox.width);
+      image.setAttribute('height', imageHeight);
       section.style.setProperty('--point-residents-height', Math.round(imageHeight) + 'px');
       section.style.setProperty('--point-residents-distance', distance + 'px');
       section.classList.add('point-residents');
-      return { width: window.innerWidth, height, distance, startPoints };
+      return { width: window.innerWidth, height, distance, start, curves, expandedStart, expandedCurves };
     }
 
     return {
@@ -68,13 +118,19 @@
         if (!geometry) return;
 
         const progress = clamp(-section.getBoundingClientRect().top / geometry.distance);
-        const eased = 1 - (1 - progress) ** 2;
-        const points = geometry.startPoints.map(([x, y], index) => {
-          const [endX, endY] = fullShape[index];
-          return [(x + (endX - x) * eased) * 100, (y + (endY - y) * eased) * 100]
-            .map((value) => value.toFixed(2) + '%').join(' ');
-        });
-        photo.style.setProperty('--point-residents-clip', 'polygon(' + points.join(', ') + ')');
+        const pinPhase = .58;
+        const isExpanding = progress <= pinPhase;
+        const phase = isExpanding ? progress / pinPhase : (progress - pinPhase) / (1 - pinPhase);
+        const eased = phase * phase * (3 - 2 * phase);
+        const blend = (start, end) => start.map((value, index) =>
+          (value + (end[index] - value) * eased).toFixed(6)).join(' ');
+        const start = isExpanding ? geometry.start : geometry.expandedStart;
+        const end = isExpanding ? geometry.expandedStart : rectangle[0];
+        const curves = isExpanding ? geometry.curves : geometry.expandedCurves;
+        const ends = isExpanding ? geometry.expandedCurves : fullCurves;
+        const path = `M ${blend(start, end)} ${curves.map((curve, index) =>
+          `C ${blend(curve, ends[index])}`).join(' ')} Z`;
+        outline.setAttribute('d', path);
         photo.style.setProperty('--point-residents-opacity', clamp(progress / .08));
       },
     };
@@ -122,10 +178,11 @@
     const carousel = gallery.querySelector('[data-group-organism-role-value="slider"]');
     const board = carousel?.closest('.t396__artboard');
     const slides = [...gallery.querySelectorAll('[data-group-organism-role-value="slider-slide"]')];
-    const photo = card.querySelector('[data-elem-id="1796572907164"] .tn-atom');
+    const photo = card.querySelector('[data-elem-id="1796572907164"]');
     if (!board || !slides.length || !photo) return null;
     const scene = overlapScene(gallery.id, card.id);
     if (!scene) return null;
+    photo.classList.add('point-finishing-duplicate');
 
     const controls = [...gallery.querySelectorAll('[data-group-organism-role-value="slider-arrows-container"]')];
     for (const slide of slides) {
@@ -135,35 +192,11 @@
     }
     for (const element of controls) element.classList.add('point-finishing-control');
     const initialInert = gallery.inert;
-    let currentImage;
 
     function setGalleryInert(inert) {
       if (gallery.inert === inert) return;
       gallery.inert = inert;
       gallery.dispatchEvent(new Event('point:slider-visibility', { bubbles: true }));
-    }
-
-    function syncPhoto() {
-      const track = (carousel.querySelector('.t-zero-slider__viewport') || carousel).getBoundingClientRect();
-      const center = (track.left + track.right) / 2;
-      let distance = Infinity;
-      let active;
-      for (const slide of slides) {
-        const box = slide.getBoundingClientRect();
-        if (!box.width) continue;
-        const offset = Math.abs((box.left + box.right) / 2 - center);
-        if (offset < distance) {
-          active = slide;
-          distance = offset;
-        }
-      }
-      const img = active?.querySelector('[data-elem-type="image"] img');
-      const source = img?.getAttribute('data-original') || img?.currentSrc;
-      if (!source || source === currentImage) return;
-
-      currentImage = source;
-      photo.style.setProperty('--point-finishing-image', 'url(' + JSON.stringify(source) + ')');
-      photo.classList.add('point-finishing-photo');
     }
 
     return {
@@ -173,9 +206,6 @@
         gallery.style.setProperty('--point-finishing-controls', opacity);
         gallery.classList.toggle('point-finishing-controls-hidden', opacity === 0);
         setGalleryInert(initialInert || progress >= .5);
-        if (progress) syncPhoto();
-        const backgroundOpacity = window.innerWidth < 640 ? clamp(progress / .25) : clamp((progress - .62) / .34);
-        photo.style.setProperty('--point-finishing-photo-opacity', backgroundOpacity);
       },
       disable() {
         setGalleryInert(initialInert);
@@ -184,7 +214,13 @@
   }
 
   function init() {
-    const effects = [facadeEffect(), residentsEffect(), constructionEffect(), finishingEffect()].filter(Boolean);
+    const slidePhotos = '[data-group-organism-role-value="slider-slide"] [data-elem-type="image"] .tn-atom';
+    const effects = [
+      photoRounding('rec6581733201', '[data-elem-type="image"] .tn-atom', [6, 8]),
+      photoRounding('rec6582701801', slidePhotos, [0, 0], true),
+      photoRounding('rec6585118001', slidePhotos, [0, 0], true),
+      residentsEffect(), constructionEffect(), finishingEffect(),
+    ].filter(Boolean);
     if (!effects.length) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

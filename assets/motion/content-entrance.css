@@ -1,0 +1,17 @@
+@media (prefers-reduced-motion: no-preference) {
+  #allrecords .point-content-enter {
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity 420ms ease-out, translate 420ms ease-out;
+    transition-delay: var(--point-content-delay, 0ms);
+  }
+
+  #allrecords .point-content-enter:is(.point-content-visible, :focus-within) {
+    opacity: 1;
+    translate: none;
+  }
+
+  #allrecords .point-content-enter:focus-within {
+    transition-delay: 0s;
+  }
+}
