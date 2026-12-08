@@ -76,9 +76,8 @@
   ];
 
   function init() {
-    const mask = document.getElementById('rec6581883801');
     const complex = document.getElementById('rec6582012001');
-    if (!mask || !complex || mask.nextElementSibling !== complex) return;
+    if (!complex) return;
 
     const item = (id) => complex.querySelector(`[data-elem-id="${id}"]`);
     const markers = [
@@ -86,6 +85,9 @@
       { section: '01', marker: item('1796563828120'), label: item('1796563862891') },
     ];
     const numbers = ['1796563873423', '1796563877130'].map((id) => item(id)?.querySelector('.tn-atom'));
+    const floors = item('1796563875048')?.querySelector('.tn-atom');
+    const apartments = item('1796563876462')?.querySelector('.tn-atom');
+    const figures = { '01': ['22', '16'], '02': ['27', '21'] };
     const anchors = towerVariants.map(({ anchor }) => item(anchor)?.querySelector('.tn-atom'));
     if (markers.some(({ marker, label }) => !marker?.querySelector('img') || !label)
         || numbers.some((number) => !number) || anchors.some((anchor) => !anchor)) return;
@@ -100,6 +102,9 @@
         marker.button.setAttribute('aria-pressed', String(active));
       }
       for (const number of numbers) number.textContent = section;
+      const [floorCount, apartmentCount] = figures[section];
+      if (floors) floors.textContent = floorCount;
+      if (apartments) apartments.textContent = apartmentCount;
     }
 
     function bind(node, section) {
@@ -150,53 +155,6 @@
     }
     select('02');
 
-    const scene = document.createElement('div');
-    const stage = document.createElement('div');
-    scene.className = 'point-complex-scene';
-    stage.className = 'point-complex-stage';
-    mask.before(scene);
-    scene.append(stage);
-    stage.append(mask, complex);
-
-    const titles = ['1796563473005', '1796563474022'];
-    for (const id of titles) mask.querySelector(`[data-elem-id="${id}"]`)?.classList.add('point-complex-title');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const initialInert = complex.inert;
-    let frame = 0;
-
-    function update() {
-      frame = 0;
-      if (reducedMotion.matches) {
-        complex.inert = initialInert;
-        return;
-      }
-
-      const height = window.visualViewport?.height ?? window.innerHeight;
-      const stageHeight = stage.offsetHeight;
-      const lift = Math.max(320, Math.round(height * .85));
-      const stickyTop = Math.min(0, height - stageHeight);
-      const progress = Math.max(0, Math.min(1, (stickyTop - scene.getBoundingClientRect().top) / lift));
-      scene.style.setProperty('--point-complex-height', stageHeight + 'px');
-      scene.style.setProperty('--point-complex-distance', lift + 'px');
-      stage.style.setProperty('--point-complex-top', stickyTop + 'px');
-      stage.style.setProperty('--point-complex-reveal', progress * -100 + '%');
-      stage.style.setProperty('--point-complex-title-rise', progress * -22 + 'px');
-      stage.style.setProperty('--point-complex-title-opacity', Math.max(0, 1 - progress / .65));
-      stage.classList.toggle('point-complex-revealed', progress === 1);
-      complex.inert = initialInert || progress < .9;
-    }
-
-    function queue() {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    }
-
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue, { passive: true });
-    window.visualViewport?.addEventListener('resize', queue, { passive: true });
-    window.addEventListener('load', queue, { once: true });
-    window.addEventListener('pageshow', queue);
-    reducedMotion.addEventListener('change', queue);
-    queue();
   }
 
   if (document.readyState === 'loading') {

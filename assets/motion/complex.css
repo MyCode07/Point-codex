@@ -64,32 +64,3 @@
 #rec6582012001 .point-complex-active.point-complex-marker-label .tn-atom {
   color: #1b1229 !important;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .point-complex-scene {
-    min-height: calc(var(--point-complex-height, 0px) + var(--point-complex-distance, 0px));
-  }
-
-  .point-complex-stage {
-    position: sticky;
-    top: var(--point-complex-top, 0px);
-    overflow: clip;
-  }
-
-  .point-complex-stage > #rec6581883801 {
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    translate: 0 var(--point-complex-reveal, 0%);
-  }
-
-  .point-complex-revealed > #rec6581883801 {
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  #rec6581883801 .point-complex-title {
-    translate: 0 var(--point-complex-title-rise, 0px);
-    opacity: var(--point-complex-title-opacity, 1);
-  }
-}
