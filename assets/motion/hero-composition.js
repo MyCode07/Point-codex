@@ -7,8 +7,8 @@
     ['1796560459426', '1796560460160', '1796560461843', '1796560463412', '1796560463731'],
   ];
   const clamp = (number) => Math.min(1, Math.max(0, number));
-  const cardStagger = 100;
-  const cardDuration = 650;
+  const cardStagger = 8;
+  const cardDuration = 840;
 
   function init() {
     const hero = document.getElementById('rec6576645801');
@@ -63,9 +63,16 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!reducedMotion.matches) {
       const root = document.documentElement;
+      const silhouettes = [...hero.querySelectorAll(
+        ':is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) .tn-atom',
+      )];
+      const backgroundUrl = (element) => element
+        && getComputedStyle(element).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+      let revealTimer;
+      let settled = false;
 
       function revealInterface() {
-        window.clearTimeout(interfaceFallback);
+        window.clearTimeout(revealTimer);
         root.removeEventListener('animationend', onRevealEnd);
         const header = document.getElementById('rec6581015701');
         const showCopy = () => {
@@ -82,27 +89,52 @@
       }
 
       function onRevealEnd(event) {
-        if (event.target === root && ['point-hero-reveal', 'point-hero-fallback'].includes(event.animationName)) {
+        if (event.target === root && event.animationName === 'point-hero-reveal') {
           revealInterface();
         }
       }
 
-      const interfaceFallback = window.setTimeout(revealInterface, 6500);
-      root.addEventListener('animationend', onRevealEnd);
-
-      const source = cardBoard.querySelector('.t396__carrier')?.dataset.original;
-      if (source) {
+      function decode(url) {
         const image = new Image();
-        image.src = source;
-        image.decode().then(() => {
-          const fallback = root.getAnimations().find((animation) => animation.animationName === 'point-hero-fallback');
-          if (!root.classList.contains('point-hero-ready') && fallback && fallback.currentTime < fallback.effect.getTiming().delay) {
-            root.classList.add('point-hero-loaded');
-          }
-        }, () => {
-          // The CSS timeline still reveals the page if the image fails.
-        });
+        image.fetchPriority = 'high';
+        image.src = url;
+        return image.decode();
       }
+
+      function finishLoading(animate) {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(loadDeadline);
+        if (!animate || reducedMotion.matches) {
+          root.classList.add('point-hero-static');
+          revealInterface();
+          return;
+        }
+        root.addEventListener('animationend', onRevealEnd);
+        root.classList.add('point-hero-loaded');
+        revealTimer = window.setTimeout(revealInterface, 1500);
+      }
+
+      function waitForImages() {
+        if (settled) return;
+        const mask = silhouettes.find((element) => element.getBoundingClientRect().width > 0);
+        const urls = [backgroundUrl(carrier), backgroundUrl(mask)];
+        if (urls.some((url) => !url)) {
+          window.requestAnimationFrame(waitForImages);
+          return;
+        }
+        Promise.all(urls.map(decode)).then(() => {
+          const currentMask = silhouettes.find((element) => element.getBoundingClientRect().width > 0);
+          if (urls[0] !== backgroundUrl(carrier) || urls[1] !== backgroundUrl(currentMask)) {
+            waitForImages();
+            return;
+          }
+          finishLoading(true);
+        }, () => finishLoading(false));
+      }
+
+      const loadDeadline = window.setTimeout(() => finishLoading(false), 12000);
+      waitForImages();
     }
     let frame = 0;
     let needsMeasure = true;
@@ -237,6 +269,8 @@
       viewportHeight = Math.min(window.innerHeight, backdrop.getBoundingClientRect().height);
       maxRadius = Math.min(500, scene.clientWidth * (500 / 1920));
       scene.style.setProperty('--point-card-top', `${Math.min(0, viewportHeight - advantages.offsetHeight)}px`);
+      scene.style.setProperty('--point-card-duration', `${cardDuration}ms`);
+      scene.style.setProperty('--point-card-last-delay', `${cardStagger * (cards.length - 1)}ms`);
 
       // Every layer rotates around the center of its own card background.
       scene.classList.add('point-intro--measuring');

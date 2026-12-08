@@ -14,12 +14,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    animation: point-hero-fallback 950ms 5s ease-in-out both;
+  html.point-hero-loaded {
+    animation: point-hero-reveal 950ms 80ms ease-in-out both;
   }
 
-  html.point-hero-loaded {
-    animation: point-hero-reveal 950ms 250ms ease-in-out both;
+  html.point-hero-static {
+    --point-hero-covered: 0%;
+  }
+
+  .point-hero-static :is(.point-intro__backdrop, #rec6576645801 .t396__artboard) {
+    background-color: #1b1229 !important;
   }
 
   #rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) {
@@ -68,10 +72,6 @@
 }
 
 @keyframes point-hero-reveal {
-  to { --point-hero-covered: 0%; }
-}
-
-@keyframes point-hero-fallback {
   to { --point-hero-covered: 0%; }
 }
 

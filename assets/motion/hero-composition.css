@@ -87,8 +87,8 @@
   translate: 0 calc(100dvh - var(--point-card-top, 0px));
   rotate: var(--point-card-angle);
   /* Tilda writes inline transitions when native entrances initialize. */
-  transition: translate 650ms cubic-bezier(.42, .05, .24, 1) !important;
-  transition-delay: calc(300ms - var(--point-card-delay)) !important;
+  transition: translate var(--point-card-duration) cubic-bezier(.42, .05, .24, 1) !important;
+  transition-delay: calc(var(--point-card-last-delay) - var(--point-card-delay)) !important;
 }
 
 .point-intro--active.point-intro--cards-raised .point-intro__card-layer {
