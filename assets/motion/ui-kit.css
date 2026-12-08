@@ -1,0 +1,44 @@
+/* Primary CTAs keep their Tilda button fills and links. */
+#allrecords :is(
+  [data-elem-id="1796562501314"], [data-elem-id="1796563877838"],
+  [data-elem-id="1796570001949"], [data-elem-id="1796582945625"],
+  [data-elem-id="1796582950710"], [data-elem-id="1796584478867"],
+  [data-elem-id="1796585494501"]
+) .tn-atom,
+:is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-submit {
+  font-family: var(--t-text-font, Geist, sans-serif) !important;
+  font-size: 18px;
+  font-weight: 500 !important;
+  line-height: 1;
+  letter-spacing: -.36px;
+  border-radius: 8px;
+}
+
+#rec6582012001 [data-elem-id="1796563877838"] .tn-atom,
+#rec6582012001 [data-elem-id="1796563877838"] .tn-atom__button-text {
+  color: #33130e !important;
+}
+
+#allrecords :is(a, button, [role="tab"]):focus-visible,
+#point-contact-dialog :is(button, input):focus-visible {
+  outline: 2px solid #1b1229;
+  outline-offset: 3px;
+}
+
+#rec6576645801 [data-elem-id="1796552165992"] a:focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 639px) {
+  #allrecords :is(
+    [data-elem-id="1796562501314"], [data-elem-id="1796563877838"],
+    [data-elem-id="1796570001949"], [data-elem-id="1796582945625"],
+    [data-elem-id="1796582950710"], [data-elem-id="1796584478867"],
+    [data-elem-id="1796585494501"]
+  ) .tn-atom,
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-submit {
+    font-size: 16px;
+    letter-spacing: -.32px;
+    border-radius: 6px;
+  }
+}

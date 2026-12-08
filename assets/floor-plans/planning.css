@@ -13,12 +13,18 @@
 }
 
 #rec6584241801 [role="tab"][aria-selected="true"] {
-  background-color: #a8b2eb !important;
-  color: #1b1229 !important;
+  background-color: #1b1229 !important;
+  color: #fff !important;
+  border: 1px solid #1b1229;
 }
 
 #rec6584241801 [role="tab"][aria-selected="false"] {
-  background-color: #f7f5f0 !important;
+  background-color: transparent !important;
+  color: rgb(27 18 41 / 50%) !important;
+  border: 1px solid rgb(27 18 42 / 30%);
+}
+
+#rec6584241801 [role="tab"][aria-selected="false"]:is(:hover, :focus-visible) {
   color: #1b1229 !important;
 }
 
@@ -89,17 +95,18 @@
   padding: 0;
   box-sizing: border-box;
   transform: translateY(-50%);
-  border: 0;
-  border-radius: 8px;
-  background: #a8b2eb;
+  border: 1px solid #1b1229;
+  border-radius: 50%;
+  background: transparent;
   color: #1b1229;
   cursor: pointer;
 }
 
 .point-plan-arrow--prev { inset-inline-start: 0; }
 .point-plan-arrow--next { inset-inline-end: 0; }
-.point-plan-arrow svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.point-plan-arrow--prev svg { rotate: 180deg; }
+.point-plan-arrow img { display: block; width: 16px !important; height: 16px !important; }
+.point-plan-arrow--prev img { rotate: 90deg; }
+.point-plan-arrow--next img { rotate: -90deg; }
 .point-plan-arrow:disabled { opacity: .45; cursor: default; }
 
 @media (max-width: 639px) {

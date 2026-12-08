@@ -21,13 +21,24 @@
     const caption = document.createElement('div');
     caption.className = 'point-plan-caption';
     caption.textContent = 'Демонстрационная планировка';
+    const originalArrow = document.querySelector(
+      '#rec6582701801 [data-group-organism-role-value="slider-arrow-next"] img',
+    );
+    const arrowSource = originalArrow?.dataset.original || originalArrow?.getAttribute('src');
 
     function arrow(direction, label) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = `point-plan-arrow point-plan-arrow--${direction}`;
       button.setAttribute('aria-label', label);
-      button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>';
+      if (arrowSource) {
+        const icon = document.createElement('img');
+        icon.src = arrowSource;
+        icon.alt = '';
+        button.append(icon);
+      } else {
+        button.textContent = direction === 'next' ? '→' : '←';
+      }
       return button;
     }
 

@@ -1,0 +1,60 @@
+(() => {
+  const poster = 'https://static.tildacdn.com/tila3663-3362-4238-b031-323638373465/construction-poster.jpg';
+  const playIcon = 'https://static.tildacdn.com/tila3761-3337-4533-b963-333263303161/construction-play.svg';
+  const menuCharacter = 'https://static.tildacdn.com/tila3235-3537-4531-b666-396338663034/menu-character.svg';
+  const footerCat = 'https://static.tildacdn.com/tila3337-3763-4135-a137-646563623331/footer-cat-web.gif';
+  const footerCatStill = 'https://static.tildacdn.com/tila6338-3363-4334-a632-663363373538/footer-cat-still.png';
+
+  function useImage(selector, url) {
+    const image = document.querySelector(selector);
+    if (!image) return;
+    image.dataset.original = url;
+    image.src = url;
+  }
+
+  function init() {
+    const video = document.querySelector('#rec6587461801 [data-elem-type="video"]');
+    const surface = video?.querySelector('.tn-atom[data-atom-video-has-cover]');
+    const play = surface?.querySelector('.tn-atom__video-play-link');
+    const icon = play?.querySelector('.tn-atom__video-play-icon');
+    if (surface && play && icon) {
+      video.dataset.fieldBgimgValue = poster;
+      surface.dataset.original = poster;
+      surface.style.backgroundImage = `url("${poster}")`;
+      const glyph = document.createElement('img');
+      glyph.alt = '';
+      glyph.src = playIcon;
+      icon.replaceChildren(glyph);
+      play.setAttribute('role', 'button');
+      play.setAttribute('aria-label', 'Воспроизвести видео о ходе строительства');
+      play.tabIndex = 0;
+      play.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        play.click();
+      });
+    }
+
+    useImage('#rec6589679301 [data-elem-id="1796585476748"] img', poster);
+    useImage('#rec6589679301 [data-elem-id="1796585477705"] img', menuCharacter);
+    const catSelector = '#rec6589402801 [data-elem-id="1796584483897"] img';
+    const cat = document.querySelector(catSelector);
+    if (cat) {
+      cat.loading = 'lazy';
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const syncCat = () => useImage(catSelector, motion.matches ? footerCatStill : footerCat);
+      motion.addEventListener('change', syncCat);
+      syncCat();
+    }
+
+    const menu = document.querySelector('#rec6589850401 [data-tooltip-hook="#point-menu"]');
+    if (menu) {
+      const sync = () => document.documentElement.classList.toggle('point-menu-open', menu.classList.contains('t-popup_show'));
+      new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['class'] });
+      sync();
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
