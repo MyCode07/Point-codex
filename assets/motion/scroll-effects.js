@@ -11,6 +11,7 @@
       photo.classList.add('point-rounded-photo');
       if (arch) photo.classList.add('point-rounded-photo--arch');
     }
+    const radii = new WeakMap();
 
     return {
       update(height) {
@@ -22,7 +23,10 @@
           const progress = clamp((height * 0.94 - box.top) / (height * (arch ? 0.44 : 0.66)));
           const capsule = arch ? Math.min(box.width * 500 / 1920, box.height) : Math.min(box.width, box.height) / 2;
           const rounding = capsule + (endRadius - capsule) * progress;
-          photo.style.setProperty('--point-photo-radius', `${rounding.toFixed(2)}px`);
+          const value = rounding.toFixed(2);
+          if (radii.get(photo) === value) continue;
+          radii.set(photo, value);
+          photo.style.setProperty('--point-photo-radius', `${value}px`);
         }
       },
     };
@@ -82,6 +86,7 @@
     svg.append(clip, image, icon);
     atom.append(svg);
     let geometry;
+    let lastProgress;
     photo.classList.add('point-residents-photo');
 
     function measure(height) {
@@ -121,10 +126,13 @@
       update(height) {
         if (!geometry || geometry.width !== window.innerWidth || geometry.height !== height) {
           geometry = measure(height);
+          lastProgress = undefined;
         }
         if (!geometry) return;
 
         const progress = clamp(-section.getBoundingClientRect().top / geometry.distance);
+        if (progress === lastProgress) return;
+        lastProgress = progress;
         const pinPhase = .58;
         const isExpanding = progress <= pinPhase;
         const phase = isExpanding ? progress / pinPhase : (progress - pinPhase) / (1 - pinPhase);
@@ -149,10 +157,12 @@
       },
       resize() {
         geometry = null;
+        lastProgress = undefined;
       },
       disable() {
         section.classList.remove('point-residents', 'point-residents--expanding');
         geometry = null;
+        lastProgress = undefined;
       },
     };
   }
@@ -167,11 +177,16 @@
     scene.append(before, after);
     before.classList.add('point-scroll-underlay');
     after.classList.add('point-scroll-overlay');
+    let stickyTop;
     return {
       before,
       after,
       progress(height) {
-        scene.style.setProperty('--point-scene-top', Math.min(0, height - before.offsetHeight) + 'px');
+        const nextTop = Math.min(0, height - before.offsetHeight);
+        if (stickyTop !== nextTop) {
+          stickyTop = nextTop;
+          scene.style.setProperty('--point-scene-top', nextTop + 'px');
+        }
         return clamp(1 - after.getBoundingClientRect().top / height);
       },
     };
@@ -180,13 +195,17 @@
   function constructionEffect() {
     const scene = overlapScene('rec6586161101', 'rec6587461801');
     if (!scene) return null;
+    let lastRadius;
 
     return {
       update(height) {
         const progress = scene.progress(height);
         const radius = scene.after.clientWidth * (500 / 1920);
         const remaining = clamp((1 - progress) / .55);
-        scene.after.style.setProperty('--point-construction-radius', Math.min(500, radius) * remaining + 'px');
+        const nextRadius = Math.min(500, radius) * remaining;
+        if (lastRadius === nextRadius) return;
+        lastRadius = nextRadius;
+        scene.after.style.setProperty('--point-construction-radius', nextRadius + 'px');
       },
     };
   }
@@ -207,6 +226,7 @@
     scene.append(complex);
     complex.prepend(curtain);
     curtain.append(mask);
+    let lastGeometry;
 
     return {
       update(height) {
@@ -214,16 +234,21 @@
         const progress = clamp(-scene.getBoundingClientRect().top / distance);
         const photo = render.getBoundingClientRect();
         const photoTop = photo.top - board.getBoundingClientRect().top;
+        const boardHeight = board.offsetHeight;
+        const geometry = [distance, progress, photoTop, photo.height, boardHeight];
+        if (lastGeometry && geometry.every((value, index) => Math.abs(value - lastGeometry[index]) < .01)) return;
+        lastGeometry = geometry;
         const edge = (photoTop + photo.height) * (1 - progress);
         scene.style.setProperty('--point-curtain-travel', distance + 'px');
         scene.style.setProperty('--point-curtain-edge', edge + 'px');
         scene.style.setProperty('--point-curtain-cover', 100 * clamp((edge - photoTop) / Math.max(1, photo.height)) + '%');
-        scene.style.setProperty('--point-curtain-title-shift', -board.offsetHeight * progress + 'px');
+        scene.style.setProperty('--point-curtain-title-shift', -boardHeight * progress + 'px');
         scene.classList.toggle('point-complex-revealing', progress < 1);
         const covered = initialInert || progress < 1;
         if (board.inert !== covered) board.inert = covered;
       },
       disable() {
+        lastGeometry = undefined;
         board.inert = initialInert;
       },
     };
@@ -251,6 +276,7 @@
     }
     for (const element of controls) element.classList.add('point-finishing-control');
     const initialInert = gallery.inert;
+    let lastOpacity;
 
     function setGalleryInert(inert) {
       if (gallery.inert === inert) return;
@@ -262,11 +288,14 @@
       update(height) {
         const progress = scene.progress(height);
         const opacity = 1 - clamp(progress / .5);
+        if (opacity === lastOpacity) return;
+        lastOpacity = opacity;
         gallery.style.setProperty('--point-finishing-controls', opacity);
         gallery.classList.toggle('point-finishing-controls-hidden', opacity === 0);
         setGalleryInert(initialInert || progress >= .5);
       },
       disable() {
+        lastOpacity = undefined;
         setGalleryInert(initialInert);
       },
     };

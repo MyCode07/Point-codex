@@ -156,9 +156,35 @@ html.point-menu-open body {
   overscroll-behavior: none;
 }
 
+html:is(.point-menu-open, .point-menu-closing) {
+  overflow-anchor: none;
+}
+
+@supports (scrollbar-gutter: stable) {
+  html:is(.point-menu-open, .point-menu-closing) {
+    scrollbar-gutter: stable;
+  }
+
+  html:is(.point-menu-open, .point-menu-closing) body {
+    padding-right: 0 !important;
+  }
+}
+
+html:is(.point-menu-open, :has(#rec6589850401 [data-tooltip-hook="#point-menu"].t-popup_show)) body {
+  height: auto !important;
+  min-height: 100vh !important;
+  position: relative !important;
+}
+
 html.point-menu-open #rec6581157301 {
   visibility: hidden;
   pointer-events: none;
+}
+
+#rec6589850401 .t1093:has([data-tooltip-hook="#point-menu"]) .t-popup__bg {
+  background-color: rgb(0 0 0 / 50%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 #rec6587461801 [data-elem-id="1796579393590"] .tn-atom {

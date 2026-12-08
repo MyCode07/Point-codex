@@ -97,6 +97,7 @@
     let needsMeasure = true;
     let presentationHidden = false;
     let priorInert = false;
+    let historyOverlay;
 
     function fitHistoryHeadings() {
       if (!history || !historyHeadings.length) return;
@@ -142,9 +143,12 @@
       const progress = Math.max(0, Math.min(1, (history.top - sceneTop - history.distance) / history.after));
       const rise = (1 - progress) ** 2 * board.height;
       const offset = board.top - sceneTop + Math.max(0, board.height - architecture.offsetHeight);
+      if (historyOverlay && Math.abs(historyOverlay.rise - rise) < .1
+          && Math.abs(historyOverlay.offset - offset) < .1 && historyOverlay.visible === (progress > 0)) return;
+      historyOverlay = { offset, rise, visible: progress > 0 };
       historyScene.style.setProperty('--point-architecture-offset', `${offset}px`);
       historyScene.style.setProperty('--point-architecture-rise', `${rise}px`);
-      historyScene.classList.toggle('point-history-card-in', progress > 0);
+      historyScene.classList.toggle('point-history-card-in', historyOverlay.visible);
     }
 
     function coversPageContent() {

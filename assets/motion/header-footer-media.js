@@ -16,6 +16,67 @@
     image.src = url;
   }
 
+  function keepMenuScroll(menu) {
+    const root = document.documentElement;
+    const focus = menu.focus.bind(menu);
+    let position;
+    let openTimeout;
+    let closeTimeout;
+
+    function release() {
+      window.clearTimeout(closeTimeout);
+      root.classList.remove('point-menu-closing');
+      position = undefined;
+    }
+
+    menu.focus = (options) => focus({ ...options, preventScroll: true });
+
+    function restore() {
+      if (!position || (window.scrollX === position.left && window.scrollY === position.top)) return;
+      window.scrollTo({ ...position, behavior: 'instant' });
+    }
+
+    function sync() {
+      window.clearTimeout(openTimeout);
+      const open = menu.classList.contains('t-popup_show');
+      root.classList.toggle('point-menu-open', open);
+      restore();
+      if (!open && position) {
+        root.classList.add('point-menu-closing');
+        window.clearTimeout(closeTimeout);
+        closeTimeout = window.setTimeout(() => {
+          restore();
+          release();
+        }, 650);
+      }
+    }
+
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const opener = event.target.closest?.('#rec6581015701 a[href="#point-menu"]');
+      if (!opener || menu.classList.contains('t-popup_show')) return;
+      release();
+      position = { left: window.scrollX, top: window.scrollY };
+      root.classList.add('point-menu-open');
+      window.clearTimeout(openTimeout);
+      openTimeout = window.setTimeout(sync, 1500);
+    }, true);
+
+    document.addEventListener('point:menu-navigate', release);
+
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      window.addEventListener(type, () => {
+        if (root.classList.contains('point-menu-closing')) release();
+      }, { passive: true, capture: true });
+    }
+
+    window.addEventListener('scroll', () => {
+      restore();
+    }, { passive: true });
+    new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['class'] });
+    sync();
+  }
+
   function init() {
     const presentation = document.querySelector('#rec6581157301 [data-elem-id="1796561832578"] .tn-atom');
     if (presentation) {
@@ -62,11 +123,7 @@
     }
 
     const menu = document.querySelector('#rec6589850401 [data-tooltip-hook="#point-menu"]');
-    if (menu) {
-      const sync = () => document.documentElement.classList.toggle('point-menu-open', menu.classList.contains('t-popup_show'));
-      new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['class'] });
-      sync();
-    }
+    if (menu) keepMenuScroll(menu);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

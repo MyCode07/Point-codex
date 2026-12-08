@@ -4,6 +4,7 @@
   let destination = 0;
   let position = 0;
   let lastFrame = 0;
+  const wheelTimeConstant = 90;
 
   function stopWheelScroll() {
     cancelAnimationFrame(frame);
@@ -17,14 +18,14 @@
       frame = 0;
       return;
     }
-    position += remaining * (1 - Math.exp(-Math.max(0, now - lastFrame) / 65));
+    position += remaining * (1 - Math.exp(-Math.max(0, now - lastFrame) / wheelTimeConstant));
     lastFrame = now;
     window.scrollTo({ top: position, behavior: 'instant' });
     frame = requestAnimationFrame(advanceWheel);
   }
 
   function smoothWheel(event) {
-    if (event.defaultPrevented) {
+    if (event.defaultPrevented || document.documentElement.classList.contains('point-menu-open')) {
       stopWheelScroll();
       return;
     }
@@ -47,12 +48,14 @@
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest?.('#rec6589679301 a[href^="#rec"]');
     if (!link || link.hasAttribute('aria-haspopup')) return;
-    const target = document.getElementById(link.hash.slice(1));
+    const hash = link.hash;
+    const target = document.getElementById(hash.slice(1));
     if (!target) return;
 
     event.preventDefault();
     event.stopPropagation();
     stopWheelScroll();
+    document.dispatchEvent(new Event('point:menu-navigate'));
     link.closest('#rec6589679301').querySelector('a[href="#closepopup"]')?.click();
 
     const deadline = performance.now() + 700;
@@ -64,7 +67,7 @@
       const anchor = target.closest('.point-complex-curtain-scene') || target;
       const header = document.querySelector('#rec6581015701 .t396__artboard');
       const top = window.scrollY + anchor.getBoundingClientRect().top - (header?.getBoundingClientRect().bottom || 0);
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      if (location.hash !== hash) history.pushState(null, '', hash);
       if (!anchor.hasAttribute('tabindex')) anchor.tabIndex = -1;
       anchor.focus({ preventScroll: true });
       window.scrollTo({ top, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
@@ -75,7 +78,10 @@
   // Register after the intro so its one-gesture transition can consume the wheel first.
   document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('wheel', smoothWheel, { passive: false });
-    document.addEventListener('click', navigateFromMenu, true);
+    document.addEventListener('click', (event) => {
+      if (event.target.closest?.('#rec6581015701 a[href="#point-menu"]')) stopWheelScroll();
+    }, true);
+    window.addEventListener('click', navigateFromMenu, true);
     for (const type of ['pointerdown', 'touchstart', 'keydown', 'popstate']) {
       window.addEventListener(type, stopWheelScroll, { passive: true });
     }
