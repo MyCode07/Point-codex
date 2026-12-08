@@ -19,19 +19,7 @@
     ],
   };
 
-  function applySlideImages(carousel, urls) {
-    const slides = carousel.querySelectorAll(slideRole);
-    urls.forEach((url, index) => {
-      const image = slides[index]?.querySelector('[data-elem-type="image"] img');
-      if (!url || !image) return;
-      image.dataset.original = url;
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.src = url;
-    });
-  }
-
-  function renderStationaryCaption(carousel, comfort = false) {
+  function renderStationaryCaption(carousel, comfort = false, urls = []) {
     const slides = [...carousel.querySelectorAll(slideRole)];
     const directions = ['prev', 'next'];
     const original = directions.map((direction) => carousel.querySelector(
@@ -45,6 +33,13 @@
     if (copies.some((copy) => !copy.length)) return;
     const firstImage = slides[0].querySelector('[data-elem-type="image"]');
     if (!firstImage) return;
+
+    const photoFrame = comfort ? null : document.createElement('div');
+    if (photoFrame) {
+      photoFrame.className = 'point-gallery-photo-frame';
+      photoFrame.setAttribute('aria-hidden', 'true');
+      carousel.append(photoFrame);
+    }
 
     const caption = document.createElement('div');
     caption.className = 'point-stationary-caption';
@@ -82,6 +77,14 @@
       const photo = firstImage.getBoundingClientRect();
       const ratio = parent.width / carousel.offsetWidth || 1;
       caption.style.setProperty('--point-stationary-photo-bottom', `${(photo.bottom - parent.top) / ratio}px`);
+      if (photoFrame) {
+        Object.assign(photoFrame.style, {
+          left: `${(photo.left - parent.left + viewport.scrollLeft * ratio) / ratio}px`,
+          top: `${(photo.top - parent.top) / ratio}px`,
+          width: `${photo.width / ratio}px`,
+          height: `${photo.height / ratio}px`,
+        });
+      }
     };
     new ResizeObserver(align).observe(carousel);
     new ResizeObserver(align).observe(viewport);
@@ -114,8 +117,14 @@
       return slides[index].offsetLeft - slides[0].offsetLeft;
     }
 
+    const showPhoto = photoFrame && connectPhotoFrame(photoFrame, viewport, firstImage, slides, urls, motion, render);
+
     function go(requested) {
       const index = Math.max(0, Math.min(slides.length - 1, requested));
+      if (showPhoto) {
+        showPhoto(index);
+        return;
+      }
       const left = slideStart(index);
       window.clearTimeout(settle);
       render(index);
@@ -128,7 +137,7 @@
     }
 
     viewport.addEventListener('scroll', () => {
-      if (settle !== undefined) return;
+      if (showPhoto || settle !== undefined) return;
       const closest = slides.reduce((best, _, index) =>
         Math.abs(slideStart(index) - viewport.scrollLeft) < Math.abs(slideStart(best) - viewport.scrollLeft) ? index : best, 0);
       render(closest);
@@ -139,6 +148,111 @@
       go(current + (event.key === 'ArrowRight' ? 1 : -1));
     });
     render(0);
+  }
+
+  function connectPhotoFrame(frame, viewport, firstImage, slides, urls, motion, updateCaption) {
+    const images = slides.map((slide, index) => {
+      const image = slide.querySelector('[data-elem-type="image"] img');
+      return urls[index] || image?.dataset.original || image?.src;
+    });
+    const sourceAtom = firstImage.querySelector('.tn-atom');
+    let current = 0;
+    let requested = 0;
+    let active;
+    let switching = false;
+    let touch;
+    const prepared = new Map();
+    const radius = () => frame.style.setProperty('--point-photo-radius',
+      sourceAtom?.style.getPropertyValue('--point-photo-radius') || '0px');
+    if (sourceAtom) new MutationObserver(radius).observe(sourceAtom, { attributes: true, attributeFilter: ['style'] });
+    radius();
+
+    function prepare(index) {
+      if (prepared.has(index)) return prepared.get(index);
+      const photo = new Image();
+      photo.alt = '';
+      photo.draggable = false;
+      if (!images[index]) return Promise.reject(new Error('Slide image is missing'));
+      photo.src = images[index];
+      const loading = photo.decode().then(() => photo).catch((error) => {
+        prepared.delete(index);
+        throw error;
+      });
+      prepared.set(index, loading);
+      return loading;
+    }
+
+    let initial;
+    function mount() {
+      initial ??= prepare(0).then((photo) => {
+        frame.append(photo);
+        active = photo;
+        viewport.classList.add('point-gallery-native-hidden');
+        viewport.inert = true;
+        prepare(1).catch(() => {});
+      }).catch(() => { initial = undefined; });
+      return initial;
+    }
+
+    async function show(index) {
+      requested = index;
+      if (switching) return;
+      switching = true;
+      try {
+        await mount();
+        if (!active) return;
+        while (requested !== current) {
+          const next = requested;
+          const photo = await prepare(next);
+          if (next !== requested) continue;
+          const direction = next > current ? 1 : -1;
+          frame.append(photo);
+          updateCaption(next);
+          if (!motion.matches) {
+            const timing = { duration: 480, easing: 'cubic-bezier(.25,.1,.25,1)', fill: 'both' };
+            const incoming = photo.animate([{ translate: `${direction * 100}% 0` }, { translate: '0 0' }], timing);
+            const outgoing = active.animate([{ translate: '0 0' }, { translate: `${direction * -100}% 0` }], timing);
+            await incoming.finished;
+            active.remove();
+            outgoing.cancel();
+            incoming.cancel();
+          } else {
+            active.remove();
+          }
+          active = photo;
+          current = next;
+          if (images[current + direction]) prepare(current + direction).catch(() => {});
+        }
+      } catch {
+        requested = current;
+      } finally {
+        switching = false;
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      mount();
+    }, { rootMargin: '700px' });
+    observer.observe(frame);
+
+    frame.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      frame.setPointerCapture(event.pointerId);
+    });
+    frame.addEventListener('pointerup', (event) => {
+      if (!touch || event.pointerId !== touch.id) return;
+      const dx = event.clientX - touch.x;
+      const dy = event.clientY - touch.y;
+      touch = null;
+      if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
+        show(Math.max(0, Math.min(images.length - 1, requested + (dx < 0 ? 1 : -1))));
+      }
+    });
+    frame.addEventListener('pointercancel', () => { touch = null; });
+    return show;
   }
 
   function connectSlider(carousel, attach) {
@@ -375,10 +489,7 @@
     renderComfortDeck();
     for (const [id, urls] of Object.entries(fullScreenImages)) {
       const carousel = document.getElementById(id)?.querySelector(selector);
-      connectSlider(carousel, () => {
-        applySlideImages(carousel, urls);
-        renderStationaryCaption(carousel);
-      });
+      connectSlider(carousel, () => renderStationaryCaption(carousel, false, urls));
     }
     const arrow = document.querySelector('#rec6582701801 [data-group-organism-role-value="slider-arrow-next"] img');
     const arrowUrl = arrow?.dataset.original || arrow?.getAttribute('src');

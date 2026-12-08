@@ -31,6 +31,30 @@
   visibility: hidden !important;
 }
 
+.point-gallery-photo-frame {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: var(--point-photo-radius, 0px) var(--point-photo-radius, 0px) 0 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+.point-gallery-photo-frame > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.point-gallery-native-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .point-stationary-slider :is([data-group-organism-role-value="slider-arrows-container"],
   [data-group-organism-role-value="slider-arrow-prev"], [data-group-organism-role-value="slider-arrow-next"]) {
   display: none !important;
