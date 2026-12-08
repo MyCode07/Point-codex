@@ -3,6 +3,8 @@
 }
 
 #rec6588865901 :is([data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) img {
+  object-fit: contain !important;
+  object-position: center bottom !important;
   transform-origin: center bottom;
 }
 

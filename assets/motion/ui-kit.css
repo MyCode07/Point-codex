@@ -29,6 +29,16 @@
   outline-color: #fff;
 }
 
+#allrecords :is(.tn-atom[href], .t-submit, .point-plan-arrow):active:not(:disabled, [aria-disabled="true"]),
+#point-contact-dialog .t-submit:active:not(:disabled, [aria-disabled="true"]) {
+  filter: brightness(.92);
+}
+
+:is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-submit:is(:disabled, [aria-disabled="true"]) {
+  opacity: .5;
+  cursor: default;
+}
+
 @media (max-width: 639px) {
   #allrecords :is(
     [data-elem-id="1796562501314"], [data-elem-id="1796563877838"],
