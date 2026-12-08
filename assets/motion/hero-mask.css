@@ -36,19 +36,18 @@
     clip-path: inset(var(--point-hero-covered) 0 0);
   }
 
-  .point-hero-loading :is(#rec6581015701, #rec6581157301, .point-intro__hero-layer) {
+  html:not(.point-hero-ready) :is(#rec6581015701, #rec6581157301,
+    #rec6576645801 :is([data-elem-id="1796552122275"], [data-elem-id="1796552165992"],
+      [data-elem-id="1796552261280"], [data-elem-id="1796552295091"], [data-elem-id="1796552344879"])) {
     visibility: hidden;
   }
 
-  .point-hero-ready :is(#rec6581015701, #rec6581157301, .point-intro__hero-layer) {
-    animation: point-hero-ui 360ms ease-out var(--point-hero-delay, 0ms) backwards;
+  .point-hero-ready :is(#rec6581015701, #rec6581157301) {
+    animation: point-hero-ui 400ms cubic-bezier(.25, .1, .25, 1) backwards;
   }
 
-  .point-hero-ready #rec6581157301 { --point-hero-delay: 110ms; }
-  .point-hero-ready .point-intro__hero-layer { --point-hero-delay: 220ms; }
-  .point-hero-ready [data-elem-id="1796552165992"] {
-    --point-hero-delay: 330ms;
-    animation-name: point-hero-cta;
+  .point-hero-ready .point-intro__hero-layer {
+    animation: point-hero-content 520ms cubic-bezier(.2, .65, .3, 1) 400ms backwards;
   }
 
   .point-intro__hero-layer .tn-atom__sbs-anim-wrapper {
@@ -79,11 +78,11 @@
   }
 }
 
-@keyframes point-hero-cta {
+@keyframes point-hero-content {
   from {
     opacity: 0;
     visibility: hidden;
-    translate: 0 14px;
+    transform: translateY(26px);
   }
 }
 

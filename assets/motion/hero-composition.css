@@ -46,14 +46,14 @@
   visibility: hidden;
 }
 
-.point-intro--active .point-intro__hero-layer {
+.point-intro .point-intro__hero-layer {
   opacity: var(--point-hero-opacity, 1);
-  translate: 0 var(--point-hero-rise, 0px);
+  translate: 0 calc(var(--point-hero-rise, 0px) - 30px);
 }
 
 @media (min-width: 640px) and (max-height: 640px) {
   .point-intro .point-intro__hero-layer {
-    translate: 0 calc(var(--point-hero-rise, 0px) - var(--point-hero-compact-rise, 0px));
+    translate: 0 calc(var(--point-hero-rise, 0px) - 30px - var(--point-hero-compact-rise, 0px));
   }
 }
 
@@ -70,6 +70,10 @@
   z-index: 1;
 }
 
+.point-intro--active > #rec6580571501 :is(.t396, .t396__artboard) {
+  overflow: visible !important;
+}
+
 @media (max-width: 639px) {
   .point-intro--active > #rec6580571501 > .t396 {
     padding-top: 54px;
@@ -80,11 +84,11 @@
   /* Tilda's basic entrance remains available when motion is reduced. */
   transform: none !important;
   opacity: 1 !important;
-  translate: 0 var(--point-intro-height);
+  translate: 0 calc(100dvh - var(--point-card-top, 0px));
   rotate: var(--point-card-angle);
   /* Tilda writes inline transitions when native entrances initialize. */
-  transition: translate 520ms ease-out !important;
-  transition-delay: calc(435ms - var(--point-card-delay)) !important;
+  transition: translate 650ms cubic-bezier(.42, .05, .24, 1) !important;
+  transition-delay: calc(300ms - var(--point-card-delay)) !important;
 }
 
 .point-intro--active.point-intro--cards-raised .point-intro__card-layer {

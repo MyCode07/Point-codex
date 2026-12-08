@@ -7,6 +7,8 @@
     ['1796560459426', '1796560460160', '1796560461843', '1796560463412', '1796560463731'],
   ];
   const clamp = (number) => Math.min(1, Math.max(0, number));
+  const cardStagger = 100;
+  const cardDuration = 650;
 
   function init() {
     const hero = document.getElementById('rec6576645801');
@@ -54,19 +56,17 @@
       for (const layer of layers) {
         layer.classList.add('point-intro__card-layer');
         layer.style.setProperty('--point-card-angle', `${index % 2 ? 2 : -2}deg`);
-        layer.style.setProperty('--point-card-delay', `${145 * index}ms`);
+        layer.style.setProperty('--point-card-delay', `${cardStagger * index}ms`);
       }
     });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!reducedMotion.matches) {
       const root = document.documentElement;
-      root.classList.add('point-hero-loading');
 
       function revealInterface() {
         window.clearTimeout(interfaceFallback);
         root.removeEventListener('animationend', onRevealEnd);
-        root.classList.remove('point-hero-loading');
         root.classList.add('point-hero-ready');
       }
 
@@ -82,10 +82,10 @@
       const source = cardBoard.querySelector('.t396__carrier')?.dataset.original;
       if (source) {
         const image = new Image();
-        const started = performance.now();
         image.src = source;
         image.decode().then(() => {
-          if (performance.now() - started < 4500) {
+          const fallback = root.getAnimations().find((animation) => animation.animationName === 'point-hero-fallback');
+          if (!root.classList.contains('point-hero-ready') && fallback && fallback.currentTime < fallback.effect.getTiming().delay) {
             root.classList.add('point-hero-loaded');
           }
         }, () => {
@@ -211,7 +211,7 @@
 
     function measure() {
       const buttonBottom = heroButton.offsetTop + heroButton.offsetHeight;
-      const compactRise = Math.max(0, buttonBottom - document.documentElement.clientHeight + 18);
+      const compactRise = Math.max(0, buttonBottom - 30 - document.documentElement.clientHeight + 18);
       hero.style.setProperty('--point-hero-compact-rise', `${compactRise}px`);
       const imageStyle = getComputedStyle(carrier);
       const active = !reducedMotion.matches && imageStyle.backgroundImage !== 'none';
@@ -262,7 +262,7 @@
       const birdOpacity = Math.min(clamp(formProgress / 0.08), clamp((1 - formProgress) / 0.17));
       const cardsRaised = copyProgress === 1;
       if (cardsRaised && !scene.classList.contains('point-intro--cards-raised')) {
-        cardsReadyAt = performance.now() + 955;
+        cardsReadyAt = performance.now() + cardDuration + cardStagger * (cards.length - 1);
       }
       scene.style.setProperty('--point-hero-opacity', `${1 - copyProgress}`);
       scene.style.setProperty('--point-hero-rise', `${-58 * copyProgress}px`);

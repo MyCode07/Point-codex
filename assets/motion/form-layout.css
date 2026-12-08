@@ -2,7 +2,7 @@
   color: #fff !important;
   background-color: rgb(255 255 255 / 10%) !important;
   backdrop-filter: blur(50px);
-  border-radius: 8px;
+  border-radius: 8px !important;
   font: 500 18px/1 var(--t-text-font, Geist, sans-serif);
   letter-spacing: -.36px;
   padding: 0 30px 2px;
@@ -25,6 +25,53 @@
   display: none;
 }
 
+#rec6580812501 .t396__artboard {
+  overflow: clip !important;
+}
+
+@media (min-width: 640px) {
+  #rec6580812501 [data-elem-id="1796561109751"] {
+    inset: auto auto -25px -134px !important;
+    width: 519px !important;
+    height: 640px !important;
+  }
+  #rec6580812501 [data-elem-id="1796561110043"] {
+    inset: 0 -88px auto auto !important;
+    width: 324px !important;
+    height: 400px !important;
+  }
+  #rec6580812501 [data-elem-id="1796561108907"] {
+    inset: -7.6% auto auto -10.93% !important;
+    width: 30.5% !important;
+    height: 74.06% !important;
+  }
+  #rec6580812501 [data-elem-id="1796561109329"] {
+    inset: 65.52% -293px auto auto !important;
+    width: 586px !important;
+    height: 74.06% !important;
+  }
+}
+
+@media (max-width: 639px) {
+  #rec6580812501 [data-elem-id="1796561110395"] {
+    inset: auto auto -88px -28px !important;
+    width: 112px !important;
+    height: 104px !important;
+  }
+  #rec6580812501 [data-elem-id="1796561110658"] {
+    inset: auto -56px -10px auto !important;
+    width: 203px !important;
+    height: 250px !important;
+  }
+  #rec6580812501 [data-elem-id="1796561110924"] {
+    inset: auto auto -130px -99px !important;
+  }
+  #rec6580812501 [data-elem-id="1796561111191"] {
+    inset: -106px auto auto 185px !important;
+    rotate: -127.68deg;
+  }
+}
+
 #rec6589254301 [data-elem-id="1796584033669"] img,
 #point-contact-dialog .point-contact-illustration img {
   scale: -1 1;
@@ -42,7 +89,7 @@
 @media (max-width: 639px) {
   #rec6576645801 [data-elem-id="1796552165992"] .tn-atom {
     backdrop-filter: blur(70px);
-    border-radius: 6px;
+    border-radius: 6px !important;
     font-size: 16px;
     letter-spacing: -.32px;
     padding-inline: 24px;
