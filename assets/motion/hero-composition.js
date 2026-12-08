@@ -59,6 +59,25 @@
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!reducedMotion.matches) {
+      const root = document.documentElement;
+      root.classList.add('point-hero-loading');
+
+      function revealInterface() {
+        window.clearTimeout(interfaceFallback);
+        root.removeEventListener('animationend', onRevealEnd);
+        root.classList.remove('point-hero-loading');
+        root.classList.add('point-hero-ready');
+      }
+
+      function onRevealEnd(event) {
+        if (event.target === root && ['point-hero-reveal', 'point-hero-fallback'].includes(event.animationName)) {
+          revealInterface();
+        }
+      }
+
+      const interfaceFallback = window.setTimeout(revealInterface, 6500);
+      root.addEventListener('animationend', onRevealEnd);
+
       const source = cardBoard.querySelector('.t396__carrier')?.dataset.original;
       if (source) {
         const image = new Image();
@@ -66,7 +85,7 @@
         image.src = source;
         image.decode().then(() => {
           if (performance.now() - started < 4500) {
-            document.documentElement.classList.add('point-hero-loaded');
+            root.classList.add('point-hero-loaded');
           }
         }, () => {
           // The CSS timeline still reveals the page if the image fails.

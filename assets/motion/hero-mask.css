@@ -35,6 +35,27 @@
   :is(.point-intro__backdrop, #rec6576645801 :is(.t396__carrier, .t396__filter)) {
     clip-path: inset(var(--point-hero-covered) 0 0);
   }
+
+  .point-hero-loading :is(#rec6581015701, #rec6581157301, .point-intro__hero-layer) {
+    visibility: hidden;
+  }
+
+  .point-hero-ready :is(#rec6581015701, #rec6581157301, .point-intro__hero-layer) {
+    animation: point-hero-ui 360ms ease-out var(--point-hero-delay, 0ms) backwards;
+  }
+
+  .point-hero-ready #rec6581157301 { --point-hero-delay: 110ms; }
+  .point-hero-ready .point-intro__hero-layer { --point-hero-delay: 220ms; }
+  .point-hero-ready [data-elem-id="1796552165992"] {
+    --point-hero-delay: 330ms;
+    --point-hero-offset: 14px;
+  }
+
+  .point-intro__hero-layer .tn-atom__sbs-anim-wrapper {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @property --point-hero-covered {
@@ -49,6 +70,14 @@
 
 @keyframes point-hero-fallback {
   to { --point-hero-covered: 0%; }
+}
+
+@keyframes point-hero-ui {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 var(--point-hero-offset, 0px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
