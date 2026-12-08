@@ -1,11 +1,17 @@
 #rec6576645801 [data-elem-id="1796552165992"] .tn-atom {
+  --point-hero-button-radius: 8px;
   color: #fff !important;
   background-color: rgb(255 255 255 / 10%) !important;
   backdrop-filter: blur(50px);
-  border-radius: 8px !important;
+  border-radius: var(--point-hero-button-radius) !important;
+  clip-path: inset(0 round var(--point-hero-button-radius));
   font: 500 18px/1 var(--t-text-font, Geist, sans-serif);
   letter-spacing: -.36px;
   padding: 0 30px 2px;
+}
+
+#rec6576645801 [data-elem-id="1796552165992"] .tn-atom__button-content {
+  border-radius: inherit;
 }
 
 #rec6576645801 [data-elem-id="1796552165992"] .tn-atom__button-text {
@@ -17,8 +23,7 @@
 }
 
 #rec6576645801 [data-elem-id="1796552165992"] .tn-atom:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
+  box-shadow: inset 0 0 0 2px #fff;
 }
 
 .point-discount-title-desktop {
@@ -89,7 +94,7 @@
 @media (max-width: 639px) {
   #rec6576645801 [data-elem-id="1796552165992"] .tn-atom {
     backdrop-filter: blur(70px);
-    border-radius: 6px !important;
+    --point-hero-button-radius: 6px;
     font-size: 16px;
     letter-spacing: -.32px;
     padding-inline: 24px;

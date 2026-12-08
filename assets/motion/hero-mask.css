@@ -42,6 +42,7 @@
   }
 
   html:not(.point-hero-ready) :is(#rec6581015701, #rec6581157301,
+    #rec6581015701 .t396__artboard, #rec6581157301 .t396__artboard,
     #rec6576645801 :is([data-elem-id="1796552122275"], [data-elem-id="1796552165992"],
       [data-elem-id="1796552261280"], [data-elem-id="1796552295091"], [data-elem-id="1796552344879"])) {
     opacity: 0 !important;
@@ -49,8 +50,12 @@
     pointer-events: none !important;
   }
 
-  .point-hero-ready :is(#rec6581015701, #rec6581157301) {
-    animation: point-hero-fade-in 380ms ease-out backwards;
+  .point-hero-ready :is(#rec6581015701, #rec6581157301) > .t396 > .t396__artboard {
+    animation: point-hero-fade-in 650ms ease-in-out backwards;
+  }
+
+  .point-hero-ready #rec6581157301.point-presentation-hidden .t396__artboard {
+    opacity: 0 !important;
   }
 
   .point-hero-ready .point-intro__hero-layer {
