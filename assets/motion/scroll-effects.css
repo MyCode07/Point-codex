@@ -11,6 +11,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  #allrecords .t396__elem img:is([data-original*="-branch"], [data-original*="/branch-"], [src*="-branch"], [src*="/branch-"]) {
+    transform-origin: 50% 100%;
+    animation: point-branch-sway 6.4s ease-in-out infinite alternate;
+  }
+
+  #allrecords .t396__elem img:is([data-original*="-branch"], [data-original*="/branch-"]):is([data-original*="-right"], [data-original*="-mobile-r"], [data-original*="-branch-2"]) {
+    animation-delay: -3.2s;
+  }
+
+  @keyframes point-branch-sway {
+    from { rotate: -1.1deg; }
+    to { rotate: 1.1deg; }
+  }
+
   .point-rounded-photo {
     border-radius: var(--point-photo-radius, 0px) !important;
     overflow: hidden;
@@ -78,6 +92,30 @@
 
   #rec6587461801.point-scroll-overlay .t396__artboard {
     border-radius: var(--point-construction-radius, 0px) var(--point-construction-radius, 0px) 0 0;
+    overflow: hidden !important;
+    background-color: #a8b2eb !important;
+  }
+
+  .point-complex-curtain-scene { padding-bottom: var(--point-curtain-travel, 0px); }
+
+  .point-complex-curtain-scene > #rec6582012001 {
+    position: sticky;
+    top: var(--point-curtain-top, 0px);
+  }
+
+  .point-complex-curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .point-complex-curtain > #rec6581883801 {
+    height: 100%;
+    transform: translateY(var(--point-curtain-shift, 0%));
+    background-color: #f7f5f0;
+    pointer-events: auto;
   }
 
   #rec6585118001 .point-finishing-control {

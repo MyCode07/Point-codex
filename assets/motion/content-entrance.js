@@ -34,7 +34,7 @@
     }
 
     const plan = '6584241801';
-    for (const id of ['6581430401', '6581733201', '6581883801', '6582701801', '6583464201', plan,
+    for (const id of ['6581430401', '6582701801', '6583464201', plan,
       '6585118001', '6586161101', '6587461801', '6588865901']) {
       watch(block(id, staticContent).filter((element) => !element.classList.contains('t-animate')
         && !element.dataset.animateStyle && !element.dataset.animateSbsEvent && !element.closest(slide)));

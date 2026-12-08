@@ -170,6 +170,39 @@
     };
   }
 
+  function complexCurtain() {
+    const mask = document.getElementById('rec6581883801');
+    const complex = document.getElementById('rec6582012001');
+    const board = complex?.querySelector(':scope > .t396');
+    if (!mask || !board || mask.nextElementSibling !== complex) return null;
+
+    const scene = document.createElement('div');
+    const curtain = document.createElement('div');
+    scene.className = 'point-complex-curtain-scene';
+    curtain.className = 'point-complex-curtain';
+    const initialInert = board.inert;
+    mask.before(scene);
+    scene.append(complex);
+    complex.prepend(curtain);
+    curtain.append(mask);
+
+    return {
+      update(height) {
+        const top = Math.min(0, height - board.offsetHeight);
+        const distance = Math.max(240, Math.min(height, board.offsetHeight) * .72);
+        const progress = clamp((top - scene.getBoundingClientRect().top) / distance);
+        scene.style.setProperty('--point-curtain-top', top + 'px');
+        scene.style.setProperty('--point-curtain-travel', distance + 'px');
+        mask.style.setProperty('--point-curtain-shift', -100 * progress + '%');
+        const covered = initialInert || progress < .98;
+        if (board.inert !== covered) board.inert = covered;
+      },
+      disable() {
+        board.inert = initialInert;
+      },
+    };
+  }
+
   function finishingEffect() {
     const gallery = document.getElementById('rec6585118001');
     const card = document.getElementById('rec6585458701');
@@ -216,10 +249,9 @@
   function init() {
     const slidePhotos = '[data-group-organism-role-value="slider-slide"] [data-elem-type="image"] .tn-atom';
     const effects = [
-      photoRounding('rec6581733201', '[data-elem-type="image"] .tn-atom', [6, 8]),
       photoRounding('rec6582701801', slidePhotos, [0, 0], true),
       photoRounding('rec6585118001', slidePhotos, [0, 0], true),
-      residentsEffect(), constructionEffect(), finishingEffect(),
+      complexCurtain(), residentsEffect(), constructionEffect(), finishingEffect(),
     ].filter(Boolean);
     if (!effects.length) return;
 
