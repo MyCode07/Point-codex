@@ -27,6 +27,20 @@
   user-select: none;
 }
 
+@media (min-width: 1440px) {
+  #rec6583464201 {
+    --point-comfort-column-offset: calc((100vw - 1200px) / 4);
+  }
+
+  #rec6583464201 :is([data-elem-id="1796567674167"], [data-elem-id="1796567677299"]) {
+    margin-left: calc(-1 * var(--point-comfort-column-offset));
+  }
+
+  #rec6583464201 [data-group-id="1796567678785000044"] {
+    margin-left: var(--point-comfort-column-offset);
+  }
+}
+
 #rec6586161101 img.point-amenity-source {
   visibility: hidden;
 }

@@ -11,6 +11,18 @@
     function attach(viewport) {
       const photos = [...carousel.querySelectorAll(photosInDeck)];
       if (photos.length !== 4) return;
+      const descriptions = [
+        'Мягкая зона для ожидания в лобби.',
+        'Место для обмена книгами.',
+        'Сквозной маршрут через дом.',
+        'Проходы с учётом потребностей маломобильных жителей.',
+      ];
+      photos.forEach((photo, index) => {
+        const slide = photo.closest('[data-group-organism-role-value="slider-slide"]');
+        const placeholder = [...slide.querySelectorAll('[data-elem-type="text"] .tn-atom')]
+          .find((element) => element.textContent.includes('Должно быть предусмотрено текстовое описание'));
+        if (placeholder) placeholder.textContent = descriptions[index];
+      });
       const urls = photos.map((photo) => {
         const image = photo.querySelector('img');
         const source = image?.dataset.original || image?.getAttribute('src');
@@ -41,6 +53,10 @@
       let frame = 0;
       let scale = 1;
       let step = 1;
+      let deckWidth = 1;
+      let deckHeight = 1;
+      let leftLimit = -Infinity;
+      let rightLimit = Infinity;
       let swipe;
       function position() {
         const current = Math.max(0, Math.min(cards.length - 1, viewport.scrollLeft * scale / step));
@@ -49,7 +65,13 @@
           const depth = Math.min(1, Math.abs(offset));
           const shift = Math.sign(offset) * depth * (offset < 0 ? 16 : 2.4);
           const angle = (index % 2 ? -5 : 5) * depth;
-          card.style.transform = `translateX(${shift}%) rotate(${angle}deg) scale(${1 - .025 * depth})`;
+          const size = 1 - .025 * depth;
+          const radians = Math.abs(angle) * Math.PI / 180;
+          const extent = size * (deckWidth * Math.cos(radians) + deckHeight * Math.sin(radians)) / 2;
+          const minShift = (leftLimit + extent - deckWidth / 2) * 100 / deckWidth;
+          const maxShift = (rightLimit - extent - deckWidth / 2) * 100 / deckWidth;
+          const shiftWithinColumn = Math.max(minShift, Math.min(maxShift, shift));
+          card.style.transform = `translateX(${shiftWithinColumn}%) rotate(${angle}deg) scale(${size})`;
           card.style.zIndex = String(50 - Math.round(Math.abs(offset) * 10));
         }
       }
@@ -62,6 +84,15 @@
         const ratio = rail.width / carousel.offsetWidth || 1;
         scale = view.width / viewport.clientWidth || 1;
         step = Math.abs(second.left - first.left) || first.width || 1;
+        deckWidth = first.width || 1;
+        deckHeight = first.height || 1;
+        const board = carousel.closest('.t396__artboard')?.getBoundingClientRect();
+        if (board) {
+          const origin = first.left + viewport.scrollLeft * scale;
+          const columnStart = board.left + (window.innerWidth >= 960 ? board.width / 2 : 0);
+          leftLimit = columnStart + 12 - origin;
+          rightLimit = board.right - 12 - origin;
+        }
         Object.assign(deck.style, {
           left: (first.left - rail.left + viewport.scrollLeft * scale) / ratio + 'px',
           top: (first.top - rail.top) / ratio + 'px',
@@ -103,6 +134,7 @@
       }, { passive: true });
       viewport.addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
       new ResizeObserver(measure).observe(carousel);
+      window.addEventListener('resize', measure, { passive: true });
       window.addEventListener('load', measure, { once: true });
       measure();
     }
