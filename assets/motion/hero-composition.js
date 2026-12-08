@@ -58,6 +58,21 @@
     });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!reducedMotion.matches) {
+      const source = cardBoard.querySelector('.t396__carrier')?.dataset.original;
+      if (source) {
+        const image = new Image();
+        const started = performance.now();
+        image.src = source;
+        image.decode().then(() => {
+          if (performance.now() - started < 4500) {
+            document.documentElement.classList.add('point-hero-loaded');
+          }
+        }, () => {
+          // The CSS timeline still reveals the page if the image fails.
+        });
+      }
+    }
     let frame = 0;
     let needsMeasure = true;
     let viewportHeight = 0;

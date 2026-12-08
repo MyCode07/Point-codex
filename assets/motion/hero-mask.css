@@ -1,4 +1,4 @@
-#rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) {
+﻿#rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) {
   position: fixed !important;
   inset: 0 !important;
   z-index: 120 !important;
@@ -8,43 +8,47 @@
   pointer-events: none;
 }
 
-#rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) .tn-atom {
-  background-color: #fff;
-}
-
-/* Crop the mock iOS status bar from the 360 × 640 Figma asset. */
 #rec6576645801 [data-elem-id="1796643079077"] .tn-atom {
   background-size: auto max(177.78vw, 110%) !important;
   background-position: center bottom !important;
 }
 
-#rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]).t-sbs-anim_started > .tn-atom__sbs-anim-wrapper {
-  animation-name: point-hero-mask-exit !important;
-}
-
-@keyframes point-hero-mask-exit {
-  0%, 19.35% {
-    transform: translateY(0);
-    animation-timing-function: ease-in-out;
-  }
-
-  100% {
-    transform: translateY(-100%);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    animation: point-hero-fallback 950ms 5s ease-in-out both;
+  }
+
+  html.point-hero-loaded {
+    animation: point-hero-reveal 950ms 250ms ease-in-out both;
+  }
+
   #rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) {
-    animation: point-hero-mask-fallback 750ms 2400ms ease-in-out forwards;
+    opacity: 1 !important;
+    clip-path: inset(0 0 calc(100% - var(--point-hero-covered)));
+  }
+
+  #rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) .tn-atom__sbs-anim-wrapper {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  :is(.point-intro__backdrop, #rec6576645801 :is(.t396__carrier, .t396__filter)) {
+    clip-path: inset(var(--point-hero-covered) 0 0);
   }
 }
 
-/* Let the page through even if Tilda's step animation is delayed. */
-@keyframes point-hero-mask-fallback {
-  to {
-    translate: 0 -100%;
-    visibility: hidden;
-  }
+@property --point-hero-covered {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+
+@keyframes point-hero-reveal {
+  to { --point-hero-covered: 0%; }
+}
+
+@keyframes point-hero-fallback {
+  to { --point-hero-covered: 0%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
