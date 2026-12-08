@@ -23,7 +23,9 @@
     const panel = artboard?.querySelector('[data-elem-id="1796562490061"]');
     const layer = artboard?.querySelector('[data-elem-id="1796562492316"]');
     const image = layer?.querySelector('img');
-    if (!panel || !image) return () => {};
+    const body = artboard?.querySelector('[data-elem-id="1796562500516"]');
+    const titles = [...artboard?.querySelectorAll(':is([data-elem-id="1796562498416"], [data-elem-id="1796562499647"])') ?? []];
+    if (!panel || !image || !body) return () => {};
 
     const original = 'https://raw.githubusercontent.com/MyCode07/Point-codex/c3383906d6cb55ec3722c0f2c3aad8bc81489b0d/assets/history/history-illustration.gif';
     image.src = original;
@@ -34,15 +36,22 @@
       const board = artboard.getBoundingClientRect();
       const orange = panel.getBoundingClientRect();
       const zoom = board.width / artboard.offsetWidth || 1;
-      const desktop = window.innerWidth >= 960;
-      const scale = desktop ? Math.min(board.width / 1920, board.height / 960) : Math.min(board.width / 360, 1.35);
+      const desktop = window.innerWidth >= 640;
+      const scale = orange.width / (desktop ? 960 : 360) / zoom;
+      const story = body.getBoundingClientRect();
+      const titleEnd = Math.max(0, ...titles.filter((title) => title.offsetWidth)
+        .map((title) => (title.getBoundingClientRect().bottom - board.top) / zoom));
       const [x, y, width, height] = desktop ? [-139, 278, 545, 707] : [-51, 163, 200, 260];
       const left = (orange.left - board.left) / zoom + artboard.scrollLeft + x * scale;
-      const top = y * board.height / (desktop ? 960 : 586);
+      const top = Math.max(y * board.height / (desktop ? 960 : 586) / zoom, desktop ? 0 : titleEnd + 10);
+      const available = desktop
+        ? (story.left - board.left) / zoom + artboard.scrollLeft - left - 16
+        : (story.top - board.top) / zoom - top - 10;
+      const fittedScale = Math.max(0, Math.min(scale, available / (desktop ? width : height)));
       artboard.parentElement.style.setProperty('--point-artwork-left', left + 'px');
       artboard.parentElement.style.setProperty('--point-artwork-top', top + 'px');
-      artboard.parentElement.style.setProperty('--point-artwork-width', width * scale + 'px');
-      artboard.parentElement.style.setProperty('--point-artwork-height', height * scale + 'px');
+      artboard.parentElement.style.setProperty('--point-artwork-width', width * fittedScale + 'px');
+      artboard.parentElement.style.setProperty('--point-artwork-height', height * fittedScale + 'px');
     };
   }
 
@@ -106,7 +115,6 @@
     }
 
     function measure() {
-      placeHistoryArtwork();
       for (const track of tracks) {
         const { section, artboard } = track;
         const height = artboard.getBoundingClientRect().height;
@@ -124,6 +132,7 @@
         }
       }
       fitHistoryHeadings();
+      placeHistoryArtwork();
     }
 
     function updateHistoryOverlay() {

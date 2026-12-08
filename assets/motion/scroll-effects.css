@@ -127,7 +127,7 @@
     clip-path: inset(var(--point-curtain-cover, 100%) 0 0);
   }
 
-  .point-complex-revealing #rec6582012001 .t396__elem:not([data-elem-id="1796563760618"]) {
+  .point-complex-revealing #rec6582012001 > .t396 .t396__elem:not([data-elem-id="1796563760618"]) {
     visibility: hidden;
   }
 
