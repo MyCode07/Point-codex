@@ -11,6 +11,7 @@
   const cardDuration = 840;
 
   function init() {
+    if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
     const hero = document.getElementById('rec6576645801');
     const advantages = document.getElementById('rec6580571501');
     const form = document.getElementById('rec6580812501');
@@ -56,7 +57,6 @@
       for (const layer of layers) {
         layer.classList.add('point-intro__card-layer');
         layer.style.setProperty('--point-card-angle', `${index % 2 ? 2 : -2}deg`);
-        layer.style.setProperty('--point-card-delay', `${cardStagger * index}ms`);
       }
     });
 
@@ -68,19 +68,10 @@
       )];
       const backgroundUrl = (element) => element
         && getComputedStyle(element).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
-      let revealTimer;
       let settled = false;
 
       function revealInterface() {
-        window.clearTimeout(revealTimer);
-        root.removeEventListener('animationend', onRevealEnd);
         root.classList.add('point-hero-ready');
-      }
-
-      function onRevealEnd(event) {
-        if (event.target === root && event.animationName === 'point-hero-reveal') {
-          revealInterface();
-        }
       }
 
       function decode(url) {
@@ -94,14 +85,25 @@
         if (settled) return;
         settled = true;
         window.clearTimeout(loadDeadline);
-        if (!animate || reducedMotion.matches) {
+        if (!animate || reducedMotion.matches || !window.gsap) {
           root.classList.add('point-hero-static');
           revealInterface();
           return;
         }
-        root.addEventListener('animationend', onRevealEnd);
         root.classList.add('point-hero-loaded');
-        revealTimer = window.setTimeout(revealInterface, 1500);
+        const gsap = window.gsap;
+        const bars = document.querySelectorAll(':is(#rec6581015701, #rec6581157301) > .t396 > .t396__artboard');
+        const copy = hero.querySelectorAll('.point-intro__hero-layer');
+        gsap.timeline({ delay: .08 })
+          .fromTo(root, { '--point-hero-covered': '100%' }, {
+            '--point-hero-covered': '0%', duration: .95, ease: 'power1.inOut',
+          })
+          .call(revealInterface)
+          .from(bars, { opacity: 0, duration: .65, ease: 'power1.inOut', clearProps: 'opacity', immediateRender: false })
+          .from(copy, {
+            opacity: 0, y: 24, duration: .52, ease: 'power2.out',
+            clearProps: 'opacity,transform', immediateRender: false,
+          }, '<');
       }
 
       function waitForImages() {
@@ -130,6 +132,7 @@
     let viewportHeight = 0;
     let maxRadius = 0;
     let travel = 0;
+    let cardTween;
     let touch;
     let cardsReadyAt = 0;
     let lastWheelTime = -Infinity;
@@ -149,16 +152,17 @@
     }
 
     function play(target) {
-      const start = window.scrollY;
-      const startTime = performance.now();
-      const duration = 680;
-      function tick(now) {
-        const progress = reducedMotion.matches ? 1 : clamp((now - startTime) / duration);
-        const eased = progress * progress * (3 - 2 * progress);
-        window.scrollTo({ top: start + (target - start) * eased, behavior: 'instant' });
-        travel = progress < 1 ? window.requestAnimationFrame(tick) : 0;
+      document.dispatchEvent(new Event('point:intro-travel'));
+      if (!window.gsap) {
+        window.scrollTo({ top: target, behavior: 'instant' });
+        return;
       }
-      travel = window.requestAnimationFrame(tick);
+      const scroll = { top: window.scrollY };
+      travel = window.gsap.to(scroll, {
+        top: target, duration: .68, ease: 'power1.inOut',
+        onUpdate: () => window.scrollTo({ top: scroll.top, behavior: 'instant' }),
+        onComplete: () => { travel = 0; },
+      });
     }
 
     function isEditing(target) {
@@ -258,8 +262,6 @@
       viewportHeight = Math.min(window.innerHeight, backdrop.getBoundingClientRect().height);
       maxRadius = Math.min(500, scene.clientWidth * (500 / 1920));
       scene.style.setProperty('--point-card-top', `${Math.min(0, viewportHeight - advantages.offsetHeight)}px`);
-      scene.style.setProperty('--point-card-duration', `${cardDuration}ms`);
-      scene.style.setProperty('--point-card-last-delay', `${cardStagger * (cards.length - 1)}ms`);
 
       // Every layer rotates around the center of its own card background.
       scene.classList.add('point-intro--measuring');
@@ -295,8 +297,21 @@
       const radius = maxRadius * clamp(formTop / (viewportHeight * (520 / 960)));
       const birdOpacity = Math.min(clamp(formProgress / 0.08), clamp((1 - formProgress) / 0.17));
       const cardsRaised = copyProgress === 1;
-      if (cardsRaised && !scene.classList.contains('point-intro--cards-raised')) {
-        cardsReadyAt = performance.now() + cardDuration + cardStagger * (cards.length - 1);
+      if (cardsRaised !== scene.classList.contains('point-intro--cards-raised')) {
+        if (cardsRaised) cardsReadyAt = performance.now() + cardDuration + cardStagger * (cards.length - 1);
+        const gsap = window.gsap;
+        if (gsap) {
+          cardTween?.kill();
+          cardTween = gsap.timeline();
+          const order = cardsRaised ? cards : [...cards].reverse();
+          order.forEach((layers, index) => {
+            gsap.set(layers, { '--point-card-progress': (layerIndex, layer) =>
+              getComputedStyle(layer).getPropertyValue('--point-card-progress').trim() });
+            cardTween.to(layers, {
+              '--point-card-progress': cardsRaised ? 0 : 1, duration: cardDuration / 1000, ease: 'power2.inOut',
+            }, index * cardStagger / 1000);
+          });
+        }
       }
       scene.style.setProperty('--point-hero-opacity', `${1 - copyProgress}`);
       scene.style.setProperty('--point-hero-rise', `${-58 * copyProgress}px`);
@@ -319,7 +334,19 @@
 
     const observer = new ResizeObserver(resize);
     for (const board of [heroBoard, cardBoard, formBoard]) observer.observe(board);
-    window.addEventListener('scroll', queue, { passive: true });
+    if (window.ScrollTrigger) {
+      window.ScrollTrigger.create({ trigger: scene, start: 'top bottom', end: 'bottom top', onUpdate: queue, onRefresh: queue });
+    } else window.addEventListener('scroll', queue, { passive: true });
+    document.addEventListener('point:menu-open', () => {
+      travel?.kill?.();
+      travel = 0;
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (!reducedMotion.matches) return;
+      travel?.kill?.();
+      travel = 0;
+      cardTween?.progress(1).kill();
+    });
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pageshow', resize);
     window.addEventListener('load', resize, { once: true });

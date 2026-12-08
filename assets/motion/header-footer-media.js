@@ -65,6 +65,7 @@
       release();
       position = { left: window.scrollX, top: window.scrollY };
       root.classList.add('point-menu-open');
+      document.dispatchEvent(new Event('point:menu-open'));
       window.clearTimeout(openTimeout);
       openTimeout = window.setTimeout(sync, 1500);
     }, true);

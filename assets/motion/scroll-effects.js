@@ -333,7 +333,9 @@
       queue();
     }
 
-    window.addEventListener('scroll', queue, { passive: true });
+    if (window.ScrollTrigger) {
+      window.ScrollTrigger.create({ start: 0, end: 'max', onUpdate: queue, onRefresh: queue });
+    } else window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', resize, { passive: true });
     window.visualViewport?.addEventListener('resize', resize, { passive: true });
     window.addEventListener('load', resize, { once: true });

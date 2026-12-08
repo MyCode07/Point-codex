@@ -98,6 +98,7 @@
     let presentationHidden = false;
     let priorInert = false;
     let historyOverlay;
+    let horizontalTweens = [];
 
     function fitHistoryHeadings() {
       if (!history || !historyHeadings.length) return;
@@ -134,6 +135,24 @@
       }
       fitHistoryHeadings();
       placeHistoryArtwork();
+      if (window.gsap && window.ScrollTrigger) {
+        for (const tween of horizontalTweens) {
+          tween.scrollTrigger.kill();
+          tween.kill();
+        }
+        horizontalTweens = tracks.filter(({ distance }) => distance > 0).map((track) =>
+          window.gsap.fromTo(track.artboard, { scrollLeft: 0 }, {
+            scrollLeft: track.distance,
+            ease: 'none',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: track.section,
+              start: () => `top ${track.top}px`,
+              end: () => `+=${track.distance}`,
+              scrub: true,
+            },
+          }));
+      }
     }
 
     function updateHistoryOverlay() {
@@ -178,7 +197,7 @@
         measure();
       }
 
-      const positions = tracks.filter((track) => track.distance > 0).map((track) => {
+      const positions = (horizontalTweens.length ? [] : tracks).filter((track) => track.distance > 0).map((track) => {
         const offset = track.top - track.section.getBoundingClientRect().top;
         return [track.artboard, Math.max(0, Math.min(track.distance, offset))];
       });
@@ -249,7 +268,9 @@
         subtree: true,
       });
     }
-    window.addEventListener('scroll', queue, { passive: true });
+    if (window.ScrollTrigger) {
+      window.ScrollTrigger.create({ start: 0, end: 'max', onUpdate: queue, onRefresh: queue });
+    } else window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', resize, { passive: true });
     window.visualViewport?.addEventListener('resize', queue, { passive: true });
     window.addEventListener('load', resize, { once: true });

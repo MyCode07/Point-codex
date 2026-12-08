@@ -84,20 +84,15 @@
   /* Tilda's basic entrance remains available when motion is reduced. */
   transform: none !important;
   opacity: 1 !important;
-  translate: 0 calc(100dvh - var(--point-card-top, 0px));
+  --point-card-progress: 1;
+  translate: 0 calc((100dvh - var(--point-card-top, 0px)) * var(--point-card-progress));
   rotate: var(--point-card-angle);
   /* Tilda writes inline transitions when native entrances initialize. */
-  transition: translate var(--point-card-duration) cubic-bezier(.42, .05, .24, 1) !important;
-  transition-delay: calc(var(--point-card-last-delay) - var(--point-card-delay)) !important;
+  transition: none !important;
 }
 
 .point-intro--active.point-intro--cards-raised .point-intro__card-layer {
-  translate: 0 0;
-  transition-delay: var(--point-card-delay) !important;
-}
-
-.point-intro--active.point-intro--measuring .point-intro__card-layer {
-  transition-property: none !important;
+  --point-card-progress: 0;
 }
 
 .point-intro--active.point-intro--measuring .point-intro__card-layer {

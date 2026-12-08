@@ -3,15 +3,19 @@
   const slide = '[data-group-organism-role-value="slider-slide"]';
 
   function init() {
-    if (!('IntersectionObserver' in window)) return;
+    const { gsap, ScrollTrigger } = window;
+    if (!gsap || !ScrollTrigger) return;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const pending = new Map();
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
-    }, { rootMargin: '0px 0px -24px 0px' });
 
-    function reveal(trigger) {
-      for (const layer of pending.get(trigger) ?? []) layer.classList.add('point-content-visible');
-      observer.unobserve(trigger);
+    function reveal(trigger, immediate = false) {
+      for (const { layer, delay } of pending.get(trigger) ?? []) {
+        const complete = () => layer.classList.remove('point-content-enter');
+        if (immediate || reducedMotion.matches) complete();
+        else gsap.to(layer, {
+          '--point-content-progress': 1, duration: .42, delay: delay / 1000, ease: 'power1.out', onComplete: complete,
+        });
+      }
       pending.delete(trigger);
     }
 
@@ -20,12 +24,10 @@
       for (const element of layers) {
         element.classList.remove('t-animate');
         element.classList.add('point-content-enter');
-        element.style.setProperty('--point-content-delay', `${delay}ms`);
         const trigger = sharedTrigger || element;
         if (!pending.has(trigger)) pending.set(trigger, []);
-        pending.get(trigger).push(element);
-        observer.observe(trigger);
-        element.addEventListener('focusin', () => reveal(trigger), { once: true });
+        pending.get(trigger).push({ layer: element, delay });
+        element.addEventListener('focusin', () => reveal(trigger, true), { once: true });
       }
     }
 
@@ -70,6 +72,12 @@
     rows.forEach((ids, index) => {
       watch(block(footer, ids.map((id) => `[data-elem-id="${id}"]`).join(',')), null, index * 55);
     });
+    for (const trigger of pending.keys()) {
+      ScrollTrigger.create({
+        trigger, start: 'top bottom-=24', once: true,
+        onEnter: () => reveal(trigger),
+      });
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

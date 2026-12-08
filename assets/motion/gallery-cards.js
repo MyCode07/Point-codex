@@ -107,9 +107,10 @@
       counter.value = `${index + 1}/${slides.length}`;
       buttons[0].disabled = index === 0;
       buttons[1].disabled = index === slides.length - 1;
-      if (comfort && hadSlide) copy.animate(
-        [{ clipPath: 'inset(100% 0 0)' }, { clipPath: 'inset(0)' }],
-        { duration: motion.matches ? 0 : 420, easing: 'cubic-bezier(.2,.65,.3,1)' },
+      if (comfort && hadSlide && !motion.matches) window.gsap?.fromTo(
+        copy, { clipPath: 'inset(100% 0 0 0)' }, {
+          clipPath: 'inset(0% 0 0 0)', duration: .42, ease: 'power2.out', overwrite: true, clearProps: 'clipPath',
+        },
       );
     }
 
@@ -208,17 +209,12 @@
           const direction = next > current ? 1 : -1;
           frame.append(photo);
           updateCaption(next);
-          if (!motion.matches) {
-            const timing = { duration: 480, easing: 'cubic-bezier(.25,.1,.25,1)', fill: 'both' };
-            const incoming = photo.animate([{ translate: `${direction * 100}% 0` }, { translate: '0 0' }], timing);
-            const outgoing = active.animate([{ translate: '0 0' }, { translate: `${direction * -100}% 0` }], timing);
-            await incoming.finished;
-            active.remove();
-            outgoing.cancel();
-            incoming.cancel();
-          } else {
-            active.remove();
+          if (!motion.matches && window.gsap) {
+            await window.gsap.timeline({ defaults: { duration: .48, ease: 'power1.inOut' } })
+              .fromTo(photo, { xPercent: direction * 100 }, { xPercent: 0, clearProps: 'transform' }, 0)
+              .to(active, { xPercent: direction * -100 }, 0);
           }
+          active.remove();
           active = photo;
           current = next;
           if (images[current + direction]) prepare(current + direction).catch(() => {});
@@ -329,7 +325,9 @@
       function position() {
         const current = Number(carousel.dataset.pointSlide) || 0;
         if (current !== displayed && displayed !== undefined && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          cards[current]?.animate([{ opacity: .58 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+          if (cards[current]) window.gsap?.fromTo(cards[current], { opacity: .58 }, {
+            opacity: 1, duration: .42, ease: 'power1.out', overwrite: true, clearProps: 'opacity',
+          });
         }
         displayed = current;
         for (const [index, card] of cards.entries()) {
