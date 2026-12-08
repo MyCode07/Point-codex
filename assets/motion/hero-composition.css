@@ -71,7 +71,7 @@
   translate: 0 clamp(32px, 5vw, 96px);
   rotate: var(--point-card-angle);
   transition: opacity 420ms ease-out, translate 420ms ease-out;
-  transition-delay: 0ms !important;
+  transition-delay: calc(360ms - var(--point-card-delay)) !important;
 }
 
 .point-intro--active.point-intro--cards-raised .point-intro__card-layer {

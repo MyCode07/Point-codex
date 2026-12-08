@@ -15,6 +15,38 @@
   touch-action: pan-y pinch-zoom;
 }
 
+.point-history-scene--active {
+  position: relative;
+  overflow: clip;
+}
+
+.point-history-scene--active > #rec6581628901 {
+  position: absolute;
+  inset: var(--point-architecture-offset, 0px) 0 auto;
+  z-index: 1;
+  visibility: hidden;
+  transform: translateY(var(--point-architecture-rise, 100vh));
+  pointer-events: none;
+}
+
+.point-history-card-in > #rec6581628901 {
+  visibility: visible;
+}
+
+.point-history-scene > #rec6581628901 .t396__artboard {
+  background: transparent !important;
+}
+
+.point-history-scene > #rec6581628901 :is(.t396__carrier, .t396__filter) {
+  visibility: hidden;
+}
+
+.point-history-scene > #rec6581628901 .tn-atom__sbs-anim-wrapper {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
 #rec6581157301 .t396__artboard {
   transition: opacity 220ms ease, visibility 0s;
   pointer-events: none;

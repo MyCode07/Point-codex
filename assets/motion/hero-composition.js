@@ -62,6 +62,92 @@
     let needsMeasure = true;
     let viewportHeight = 0;
     let maxRadius = 0;
+    let travel = 0;
+    let touch;
+    let lastWheelTime = -Infinity;
+    let lastWheelDirection = 0;
+
+    function destination(direction) {
+      if (!scene.classList.contains('point-intro--active') || reducedMotion.matches
+          || document.querySelector('dialog[open], .t-popup_show')) return null;
+      const top = window.scrollY + scene.getBoundingClientRect().top;
+      const cardsTop = top + hero.offsetHeight;
+      const position = window.scrollY;
+      const edge = 12;
+      if (position < top - edge || position > cardsTop + edge) return null;
+      if (direction > 0 && position < cardsTop - edge) return cardsTop;
+      if (direction < 0 && position > top + edge) return top;
+      return null;
+    }
+
+    function play(target) {
+      const start = window.scrollY;
+      const startTime = performance.now();
+      const duration = 580;
+      function tick(now) {
+        const progress = reducedMotion.matches ? 1 : clamp((now - startTime) / duration);
+        const eased = progress * progress * (3 - 2 * progress);
+        window.scrollTo({ top: start + (target - start) * eased, behavior: 'instant' });
+        travel = progress < 1 ? window.requestAnimationFrame(tick) : 0;
+      }
+      travel = window.requestAnimationFrame(tick);
+    }
+
+    function isEditing(target) {
+      return target instanceof Element && target.closest('input, textarea, select, [contenteditable]');
+    }
+
+    window.addEventListener('wheel', (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.shiftKey || !event.deltaY
+          || Math.abs(event.deltaX) > Math.abs(event.deltaY) || isEditing(event.target)) return;
+      const direction = Math.sign(event.deltaY);
+      const now = performance.now();
+      if (event.cancelable && (travel || (direction === lastWheelDirection && now - lastWheelTime < 155))) {
+        event.preventDefault();
+        lastWheelTime = now;
+        return;
+      }
+      const target = destination(direction);
+      if (target === null || !event.cancelable) return;
+      event.preventDefault();
+      lastWheelDirection = direction;
+      lastWheelTime = now;
+      play(target);
+    }, { passive: false });
+
+    window.addEventListener('touchstart', (event) => {
+      touch = event.touches.length === 1 && !isEditing(event.target) && scene.contains(event.target)
+        ? { x: event.touches[0].clientX, y: event.touches[0].clientY, captured: false }
+        : null;
+    }, { passive: true });
+    window.addEventListener('touchmove', (event) => {
+      if (!touch || event.touches.length !== 1 || !event.cancelable) return;
+      if (touch.captured) {
+        event.preventDefault();
+        return;
+      }
+      const point = event.touches[0];
+      const vertical = touch.y - point.clientY;
+      if (Math.abs(vertical) < 9 || Math.abs(vertical) <= Math.abs(touch.x - point.clientX)) return;
+      const target = destination(Math.sign(vertical));
+      if (target === null && !travel) return;
+      event.preventDefault();
+      touch.captured = true;
+      if (!travel) play(target);
+    }, { passive: false });
+
+    const downKeys = ['ArrowDown', 'PageDown', ' '];
+    const upKeys = ['ArrowUp', 'PageUp'];
+    window.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || isEditing(event.target)
+          || (event.key === ' ' && event.target instanceof Element && event.target.closest('button, a'))) return;
+      if (!downKeys.includes(event.key) && !upKeys.includes(event.key)) return;
+      const direction = upKeys.includes(event.key) || (event.key === ' ' && event.shiftKey) ? -1 : 1;
+      const target = destination(direction);
+      if (target === null && !travel) return;
+      event.preventDefault();
+      if (!travel && !event.repeat) play(target);
+    });
 
     function hidePresentation(hidden) {
       if (scene.classList.contains('point-intro--hide-presentation') === hidden) return;

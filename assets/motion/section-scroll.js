@@ -26,9 +26,10 @@
     const presentationParts = presentation?.querySelectorAll(
       'a[href="#point-presentation"], [data-elem-id="1796562271597"]',
     );
-    const sliderArrows = [...document.querySelectorAll(
-      '[data-group-organism-role-value="slider-arrow-prev"], [data-group-organism-role-value="slider-arrow-next"]',
-    )];
+    const sliderSelector = '[data-group-organism-role-value="slider-arrow-prev"], '
+      + '[data-group-organism-role-value="slider-arrow-next"], .point-amenity-nav button';
+    let sliderArrows = [...document.querySelectorAll(sliderSelector)];
+    const residentsCopy = document.querySelector('#rec6583351001 [data-elem-id="1796567318417"]');
     const hideSections = hidePresentationIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -37,6 +38,15 @@
       const artboard = section?.querySelector(':scope > .t396 > .t396__artboard');
       return artboard ? [{ section, artboard, distance: 0, top: 0 }] : [];
     });
+    const history = tracks.find(({ section }) => section.id === 'rec6581430401');
+    const architecture = document.getElementById('rec6581628901');
+    let historyScene;
+    if (history && history.section.nextElementSibling === architecture) {
+      historyScene = document.createElement('div');
+      historyScene.className = 'point-history-scene';
+      history.section.before(historyScene);
+      historyScene.append(history.section, architecture);
+    }
     let frame = 0;
     let needsMeasure = true;
     let presentationHidden = false;
@@ -50,30 +60,47 @@
         section.classList.toggle('point-scroll-section', enabled);
         track.distance = enabled ? Math.max(0, artboard.scrollWidth - artboard.clientWidth) : 0;
         track.top = Math.min(0, window.innerHeight - height);
+        track.after = track === history && historyScene && enabled
+          ? Math.round(Math.max(260, Math.min(650, height * .65))) : 0;
+        if (track === history) historyScene?.classList.toggle('point-history-scene--active', !!track.after);
         if (track.distance > 0) {
-          section.style.setProperty('--point-scroll-height', `${height + track.distance}px`);
+          section.style.setProperty('--point-scroll-height', `${height + track.distance + track.after}px`);
           section.style.setProperty('--point-scroll-top', `${track.top}px`);
           section.style.setProperty('--point-scroll-background', getComputedStyle(artboard).backgroundColor);
         }
       }
     }
 
-    function coversSliderArrows() {
+    function updateHistoryOverlay() {
+      if (!historyScene || !history.after) return;
+      const sceneTop = historyScene.getBoundingClientRect().top;
+      const board = history.artboard.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (history.top - sceneTop - history.distance) / history.after));
+      const rise = (1 - progress) ** 2 * board.height;
+      const offset = board.top - sceneTop + Math.max(0, board.height - architecture.offsetHeight);
+      historyScene.style.setProperty('--point-architecture-offset', `${offset}px`);
+      historyScene.style.setProperty('--point-architecture-rise', `${rise}px`);
+      historyScene.classList.toggle('point-history-card-in', progress > 0);
+    }
+
+    function coversPageContent() {
       if (!presentationParts?.length) return false;
       const boxes = [...presentationParts].map((part) => part.getBoundingClientRect())
         .filter((box) => box.width > 0 && box.height > 0);
       const height = window.visualViewport?.height ?? window.innerHeight;
       const width = window.visualViewport?.width ?? window.innerWidth;
-      return sliderArrows.some((arrow) => {
-        if (arrow.closest('[inert]')) return false;
-        const box = arrow.getBoundingClientRect();
+      const wouldCover = (element) => {
+        if (element.closest('[inert]')) return false;
+        const box = element.getBoundingClientRect();
         if (!box.width || !box.height || box.bottom <= 0 || box.top >= height
             || box.right <= 0 || box.left >= width) return false;
 
         return boxes.some((panel) => panel.left < box.right && panel.right > box.left
           && panel.top < box.bottom && panel.bottom > box.top)
-          && getComputedStyle(arrow).visibility !== 'hidden';
-      });
+          && getComputedStyle(element).visibility !== 'hidden';
+      };
+      return sliderArrows.some(wouldCover)
+        || (!!residentsCopy && window.innerWidth >= 640 && window.innerWidth < 960 && wouldCover(residentsCopy));
     }
 
     function update() {
@@ -94,11 +121,12 @@
         }
         const { top, bottom } = section.getBoundingClientRect();
         return top <= 0 && bottom > 0;
-      }) || coversSliderArrows();
+      }) || coversPageContent();
 
       for (const [artboard, left] of positions) {
         if (Math.abs(artboard.scrollLeft - left) >= 0.5) artboard.scrollLeft = left;
       }
+      updateHistoryOverlay();
       if (presentation && hidden !== presentationHidden) {
         if (hidden) priorInert = presentation.inert;
         presentation.classList.toggle('point-presentation-hidden', hidden);
@@ -157,7 +185,10 @@
     window.addEventListener('load', resize, { once: true });
     window.addEventListener('pageshow', resize);
     document.addEventListener('point:intro-visibility', queue);
-    document.addEventListener('point:slider-visibility', queue);
+    document.addEventListener('point:slider-visibility', () => {
+      sliderArrows = [...document.querySelectorAll(sliderSelector)];
+      queue();
+    });
     reducedMotion.addEventListener('change', resize);
     resize();
   }
