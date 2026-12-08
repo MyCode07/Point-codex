@@ -38,6 +38,8 @@
         const image = document.createElement('img');
         image.alt = '';
         image.draggable = false;
+        image.loading = 'lazy';
+        image.decoding = 'async';
         image.src = url || fallback;
         image.addEventListener('error', () => {
           if (image.getAttribute('src') !== fallback) image.src = fallback;
