@@ -31,6 +31,13 @@
 
     menu.focus = (options) => focus({ ...options, preventScroll: true });
 
+    const backdrop = menu.parentElement.querySelector('.t-popup__bg');
+    backdrop?.addEventListener('click', (event) => {
+      if (event.target === backdrop && menu.classList.contains('t-popup_show')) {
+        menu.querySelector('a[href="#closepopup"]')?.click();
+      }
+    });
+
     function restore() {
       if (!position || (window.scrollX === position.left && window.scrollY === position.top)) return;
       window.scrollTo({ ...position, behavior: 'instant' });
