@@ -39,6 +39,49 @@
   cursor: default;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #allrecords :is(a[href], button, [role="tab"]) {
+    transition: filter 300ms ease-out, background-color 300ms ease-out, color 300ms ease-out;
+  }
+
+  #allrecords :is(a[href], button) .tn-atom__button-text {
+    transition: opacity 300ms ease-out;
+  }
+
+  #allrecords :is(a[href], button:not(:disabled)):hover .tn-atom__button-text {
+    opacity: .8;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-submit:not(:disabled):hover {
+    filter: brightness(1.08);
+  }
+
+  #allrecords :is(.point-stationary-arrow, .point-plan-arrow, .point-amenity-nav button,
+    [data-group-organism-role-value="slider-arrow-prev"], [data-group-organism-role-value="slider-arrow-next"],
+    .tn-atom__video-play-link) img {
+    transition: scale 300ms ease-out;
+  }
+
+  #allrecords :is(.point-stationary-arrow, .point-plan-arrow, .point-amenity-nav button,
+    [data-group-organism-role-value="slider-arrow-prev"], [data-group-organism-role-value="slider-arrow-next"],
+    .tn-atom__video-play-link):not(:disabled, [aria-disabled="true"]):hover img {
+    scale: 1.25;
+  }
+
+  #allrecords [data-elem-type="text"] a[href],
+  #allrecords [data-elem-id="1796585482768"] a[href] {
+    text-decoration: underline transparent;
+    text-underline-offset: .22em;
+    transition: text-decoration-color 300ms ease-out;
+  }
+
+  #allrecords [data-elem-type="text"] a[href]:hover,
+  #allrecords [data-elem-id="1796585482768"] a[href]:hover {
+    text-decoration-color: currentColor;
+  }
+
+}
+
 @media (max-width: 639px) {
   #allrecords :is(
     [data-elem-id="1796562501314"], [data-elem-id="1796563877838"],

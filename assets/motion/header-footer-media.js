@@ -4,6 +4,10 @@
   const menuCharacter = 'https://static.tildacdn.com/tila3235-3537-4531-b666-396338663034/menu-character.svg';
   const footerCat = 'https://static.tildacdn.com/tila3337-3763-4135-a137-646563623331/footer-cat-web.gif';
   const footerCatStill = 'https://static.tildacdn.com/tila6338-3363-4334-a632-663363373538/footer-cat-still.png';
+  const presentationBirds = {
+    default: 'https://static.tildacdn.com/tila3066-3037-4432-b337-613232326566/presentation-illustr.svg',
+    hover: 'https://static.tildacdn.com/tila3237-3037-4136-b066-336330623030/presentation-hover.svg',
+  };
 
   function useImage(selector, url) {
     const image = document.querySelector(selector);
@@ -13,6 +17,16 @@
   }
 
   function init() {
+    const presentation = document.querySelector('#rec6581157301 [data-elem-id="1796561832578"] .tn-atom');
+    if (presentation) {
+      for (const [state, src] of Object.entries(presentationBirds)) {
+        const bird = document.createElement('img');
+        bird.className = `point-presentation-bird point-presentation-bird--${state}`;
+        bird.alt = '';
+        bird.src = src;
+        presentation.append(bird);
+      }
+    }
     const video = document.querySelector('#rec6587461801 [data-elem-type="video"]');
     const surface = video?.querySelector('.tn-atom[data-atom-video-has-cover]');
     const play = surface?.querySelector('.tn-atom__video-play-link');
