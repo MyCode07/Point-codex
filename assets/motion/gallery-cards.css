@@ -6,6 +6,10 @@
   touch-action: pan-y pinch-zoom !important;
 }
 
+#rec6583464201 .point-comfort-slides {
+  z-index: 1 !important;
+}
+
 #rec6583464201 .point-comfort-deck {
   position: absolute;
   z-index: 2;

@@ -36,6 +36,7 @@
       carousel.append(deck);
       for (const photo of photos) photo.classList.add('point-comfort-source');
       viewport.classList.add('point-comfort-viewport');
+      viewport.parentElement.classList.add('point-comfort-slides');
 
       let frame = 0;
       let scale = 1;
