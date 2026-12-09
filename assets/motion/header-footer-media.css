@@ -176,7 +176,7 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
   inset: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: visibility 0s linear .55s;
+  transition: visibility 0s linear .42s;
   color: #1b1229;
 }
 
@@ -209,12 +209,14 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
   background: #f7f5f0;
   translate: -50% 0;
   clip-path: inset(0 0 100% 0 round 8px);
-  transition: clip-path .55s cubic-bezier(.45, 0, .22, 1);
+  scrollbar-width: none;
+  transition: clip-path .42s cubic-bezier(.18, .68, .25, 1);
 }
 
 .point-menu-open .point-menu-backdrop,
 .point-menu-open .point-menu-panel { opacity: 1; }
 .point-menu-open .point-menu-panel { clip-path: inset(0 0 0 0 round 8px); }
+.point-menu-panel::-webkit-scrollbar { display: none; }
 
 .point-menu-links {
   display: grid;
@@ -288,7 +290,15 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
   justify-content: flex-start !important;
   gap: 6px;
 }
-.point-menu-toggle .tn-atom__button-text { flex: none; text-align: left; }
+#rec6581015701 .point-menu-toggle,
+#rec6581015701 .point-menu-toggle .tn-atom__button-content { overflow: visible !important; }
+
+.point-menu-toggle .tn-atom__button-text { position: relative; flex: none; text-align: left; }
+.point-menu-toggle .tn-atom__button-text::before {
+  content: attr(data-closed-label);
+  visibility: hidden;
+}
+.point-menu-label-value { position: absolute; top: 0; left: 0; white-space: nowrap; }
 .point-menu-glyph { position: relative; display: block; flex: none; width: 16px; height: 16px; }
 .point-menu-glyph > span {
   position: absolute;

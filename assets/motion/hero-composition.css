@@ -122,6 +122,8 @@
   border-radius: var(--point-form-radius, 0px) var(--point-form-radius, 0px) 0 0;
 }
 
+.point-intro--active.point-intro--bird-visible > #rec6580812501 > .point-intro__bird { visibility: visible; }
+
 .point-intro--active > #rec6580812501 > .point-intro__bird {
   display: block;
   position: absolute;
@@ -130,7 +132,7 @@
   z-index: 1;
   width: clamp(104px, 15.625vw, 300px);
   height: auto;
-  opacity: var(--point-bird-opacity, 0);
-  transform: translate(-50%, -70.13%);
+  visibility: hidden;
+  transform: translate(-50%, calc(-70.13% + 5px));
   pointer-events: none;
 }

@@ -102,3 +102,10 @@
     transition: none;
   }
 }
+
+@media (max-width: 639px) {
+  #rec6581430401 [data-elem-id="1796562500516"] {
+    margin-left: 80px;
+    width: calc(var(--point-history-panel-width, 360px) - 110px) !important;
+  }
+}

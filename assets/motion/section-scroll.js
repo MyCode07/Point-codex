@@ -38,17 +38,20 @@
       const zoom = board.width / artboard.offsetWidth || 1;
       const desktop = window.innerWidth >= 640;
       const scale = orange.width / (desktop ? 960 : 360) / zoom;
+      if (!desktop) artboard.parentElement.style.setProperty('--point-history-panel-width', `${orange.width / zoom}px`);
       const story = body.getBoundingClientRect();
       const titleEnd = Math.max(0, ...titles.filter((title) => title.offsetWidth)
         .map((title) => (title.getBoundingClientRect().bottom - board.top) / zoom));
       const [x, y, width, height] = desktop ? [-139, 278, 545, 707] : [-51, 163, 200, 260];
       const left = (orange.left - board.left) / zoom + artboard.scrollLeft + x * scale + 20 / zoom;
-      const top = Math.max(y * board.height / (desktop ? 960 : 586) / zoom, desktop ? 0 : titleEnd + 10);
+      const minimumTop = Math.max(y * board.height / (desktop ? 960 : 586) / zoom, desktop ? 0 : titleEnd + 10);
       const available = desktop
         ? (story.left - board.left) / zoom + artboard.scrollLeft - left - 16
-        : (story.top - board.top) / zoom - top - 10;
+        : (story.top - board.top) / zoom - minimumTop - 10;
       const fittedScale = Math.max(0, Math.min(scale, available / (desktop ? width : height)));
       artboard.parentElement.style.setProperty('--point-artwork-left', left + 'px');
+      const feet = 1000 / 1200;
+      const top = (story.bottom - board.top) / zoom - height * fittedScale * feet;
       artboard.parentElement.style.setProperty('--point-artwork-top', top + 'px');
       artboard.parentElement.style.setProperty('--point-artwork-width', width * fittedScale + 'px');
       artboard.parentElement.style.setProperty('--point-artwork-height', height * fittedScale + 'px');
@@ -149,7 +152,7 @@
               trigger: track.section,
               start: () => `top ${track.top}px`,
               end: () => `+=${track.distance}`,
-              scrub: true,
+              scrub: track === history ? .45 : true,
             },
           }));
       }

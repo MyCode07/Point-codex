@@ -76,7 +76,7 @@
       if (!board) continue;
       clearNestedEntrance(board);
       board.classList.add('point-form-entrance');
-      watch([board], board.querySelector('[data-elem-id="1796560923009"]') || board);
+      if (id === '6589254301') watch([board], board.querySelector('[data-elem-id="1796560923009"]') || board);
     }
 
     const footer = '6589402801';

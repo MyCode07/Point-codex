@@ -64,15 +64,10 @@
     top: 0 !important;
     height: var(--point-residents-height) !important;
     z-index: 8 !important;
-    visibility: hidden;
     pointer-events: none;
   }
 
-  #rec6583351001.point-residents--expanding .point-residents-photo {
-    visibility: visible;
-  }
-
-  #rec6583351001.point-residents--expanding [data-elem-id="1796567318129"] {
+  #rec6583351001.point-residents [data-elem-id="1796567318129"] {
     visibility: hidden;
   }
 

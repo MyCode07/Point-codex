@@ -35,11 +35,11 @@ html.point-contact-open body {
 
 @media (prefers-reduced-motion: no-preference) {
   #point-infrastructure-map[open] {
-    animation: point-dialog-reveal 580ms cubic-bezier(.45, 0, .22, 1) both;
+    animation: point-dialog-reveal 420ms cubic-bezier(.18, .68, .25, 1) both;
   }
 
   :is(#point-contact-dialog, #point-infrastructure-map)[open]::backdrop {
-    animation: point-overlay-enter 400ms ease-out both;
+    animation: point-overlay-enter 300ms ease-out both;
   }
 
   @keyframes point-dialog-reveal {

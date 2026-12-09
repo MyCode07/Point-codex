@@ -332,11 +332,24 @@
       let rightLimit = Infinity;
       let swipe;
       let displayed;
+      let outgoing;
+      let crossfade;
       function position() {
         const current = Number(carousel.dataset.pointSlide) || 0;
-        if (current !== displayed && displayed !== undefined && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          if (cards[current]) window.gsap?.fromTo(cards[current], { opacity: .58 }, {
-            opacity: 1, duration: .65, ease: 'power2.out', overwrite: true, clearProps: 'opacity',
+        if (current !== displayed && cards[displayed] && window.gsap
+            && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          crossfade?.kill();
+          outgoing?.remove();
+          const previous = cards[displayed];
+          const overlay = previous.cloneNode(false);
+          overlay.style.transform = getComputedStyle(previous).transform;
+          overlay.style.transition = 'none';
+          overlay.style.zIndex = '60';
+          deck.append(overlay);
+          outgoing = overlay;
+          crossfade = window.gsap.to(overlay, {
+            opacity: 0, duration: .68, ease: 'power2.inOut',
+            onComplete: () => overlay.remove(),
           });
         }
         displayed = current;

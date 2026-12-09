@@ -1,5 +1,24 @@
+#rec6585458701 [data-elem-id="1796572912161"] {
+  --point-finishing-bird-width: clamp(146px, 15.625vw, 300px);
+  --point-finishing-bird-center: -4px;
+  width: var(--point-finishing-bird-width) !important;
+  height: calc(var(--point-finishing-bird-width) * 308 / 300) !important;
+  left: calc(50% - var(--point-finishing-bird-width) / 2 + var(--point-finishing-bird-center)) !important;
+}
+
 #rec6585458701 [data-elem-id="1796572912161"] img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
   translate: 0 calc(var(--point-finishing-bird-offset, 0px) + 10px);
+}
+
+@media (max-width: 639px) {
+  #rec6585458701 [data-elem-id="1796572912161"] { --point-finishing-bird-center: 5px; }
+}
+
+@media (min-width: 1920px) {
+  #rec6585458701 [data-elem-id="1796572912161"] { --point-finishing-bird-width: 300px; }
 }
 
 #rec6588865901 :is([data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) img {

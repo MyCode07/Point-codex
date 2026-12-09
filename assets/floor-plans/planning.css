@@ -218,3 +218,55 @@
     transform: translateX(-50%);
   }
 }
+
+/* Desktop Figma frame 661:1751: 960px panel, with 60px gutters and a 490px drawing. */
+@media (min-width: 1200px) {
+  #rec6584241801 {
+    --point-plan-panel-width: min(50vw, 960px);
+    --point-plan-gutter: 60px;
+    --point-plan-left: calc(100% - var(--point-plan-panel-width) + var(--point-plan-gutter));
+    --point-plan-inner: calc(var(--point-plan-panel-width) - var(--point-plan-gutter) * 2);
+  }
+
+  #rec6584241801 :is([data-elem-id="1796569929355"], [data-elem-id="1796569926715"]) {
+    left: var(--point-plan-left) !important;
+    width: var(--point-plan-inner) !important;
+    margin-left: 0 !important;
+  }
+
+  #rec6584241801 :is([data-elem-id="1796570003071"], [data-elem-id="1796570003902"]) {
+    left: auto !important;
+    right: var(--point-plan-gutter) !important;
+    width: 230px !important;
+    margin-left: 0 !important;
+  }
+
+  #rec6584241801 :is([data-elem-id="1796569995228"], [data-elem-id="1796569996618"],
+    [data-elem-id="1796569998588"], [data-elem-id="1796570000314"]) {
+    left: calc(var(--point-plan-left) + var(--point-tab-offset, 0px)) !important;
+    margin-left: 0 !important;
+  }
+
+  #rec6584241801 [data-elem-id="1796569996618"] { --point-tab-offset: 88px; }
+  #rec6584241801 [data-elem-id="1796569998588"] { --point-tab-offset: 134px; }
+  #rec6584241801 [data-elem-id="1796570000314"] { --point-tab-offset: 180px; }
+
+  #rec6584241801 .point-plan-gallery {
+    left: 0;
+    width: 100%;
+    transform: none;
+    box-sizing: border-box;
+  }
+
+  #rec6584241801 .point-plan-drawing {
+    width: min(490px, calc(100% - 112px));
+    margin-inline: auto;
+  }
+
+  #rec6584241801 .point-plan-arrow--prev { inset-inline-start: 0; }
+  #rec6584241801 .point-plan-arrow--next { inset-inline-end: 0; }
+}
+
+@media (min-width: 1920px) {
+  #rec6584241801 { --point-plan-panel-width: 960px; }
+}

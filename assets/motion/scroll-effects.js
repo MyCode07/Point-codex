@@ -37,12 +37,10 @@
     const board = section?.querySelector(':scope > .t396 > .t396__artboard');
     const photo = board?.querySelector('[data-elem-id="1796567313837"]');
     const pin = board?.querySelector('[data-elem-id="1796567318129"]');
-    const pinImage = pin?.querySelector('img');
-    const pinSource = pinImage?.dataset.original || pinImage?.getAttribute('src');
     const atom = photo?.querySelector('.tn-atom');
     const original = atom?.querySelector('img');
     const source = original?.dataset.original || original?.getAttribute('src');
-    if (!source || !pinSource) return null;
+    if (!source || !pin) return null;
 
     // The closed outer path from residents-pin.svg, without the icon's inner hole.
     const pinStart = [16.7871, .00195312];
@@ -63,7 +61,6 @@
     const clip = document.createElementNS(svgNamespace, 'clipPath');
     const outline = document.createElementNS(svgNamespace, 'path');
     const image = document.createElementNS(svgNamespace, 'image');
-    const icon = document.createElementNS(svgNamespace, 'image');
     svg.classList.add('point-residents-mask');
     svg.setAttribute('aria-hidden', 'true');
     clip.id = 'point-residents-outline';
@@ -73,9 +70,7 @@
     image.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', source);
     image.setAttribute('preserveAspectRatio', 'xMidYMid slice');
     image.setAttribute('clip-path', 'url(#point-residents-outline)');
-    icon.setAttribute('href', pinSource);
-    icon.setAttribute('preserveAspectRatio', 'none');
-    svg.append(clip, image, icon);
+    svg.append(clip, image);
     atom.append(svg);
     let geometry;
     let lastProgress;
@@ -119,9 +114,8 @@
       section.style.setProperty('--point-residents-height', Math.round(imageHeight) + 'px');
       section.style.setProperty('--point-residents-distance', distance + 'px');
       section.classList.add('point-residents');
-      const expandedBounds = [silhouetteLeft, silhouetteTop, silhouetteWidth, silhouetteHeight];
       return { width: window.innerWidth, height, distance, start, curves, expandedStart, expandedCurves,
-        fullStart, fullCurves, iconBounds, expandedBounds };
+        fullStart, fullCurves };
     }
 
     return {
@@ -148,21 +142,13 @@
         const path = `M ${blend(start, end)} ${curves.map((curve, index) =>
           `C ${blend(curve, ends[index])}`).join(' ')} Z`;
         outline.setAttribute('d', path);
-        const photoOpacity = clamp(progress / .18);
-        const iconBounds = isExpanding
-          ? geometry.iconBounds.map((value, index) => value + (geometry.expandedBounds[index] - value) * eased)
-          : geometry.expandedBounds;
-        ['x', 'y', 'width', 'height'].forEach((name, index) => icon.setAttribute(name, iconBounds[index]));
-        image.setAttribute('opacity', photoOpacity);
-        icon.setAttribute('opacity', 1 - clamp(progress / .38));
-        section.classList.toggle('point-residents--expanding', progress > 0);
       },
       resize() {
         geometry = null;
         lastProgress = undefined;
       },
       disable() {
-        section.classList.remove('point-residents', 'point-residents--expanding');
+        section.classList.remove('point-residents');
         geometry = null;
         lastProgress = undefined;
       },

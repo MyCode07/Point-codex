@@ -50,7 +50,7 @@
       document.documentElement.classList.add('point-contact-open');
       if (window.gsap && !reducedMotion.matches) {
         entrance = window.gsap.fromTo(dialog, { clipPath: 'inset(100% 0 0 0)' }, {
-          clipPath: 'inset(0% 0 0 0)', duration: 1.16, ease: 'power2.out',
+          clipPath: 'inset(0% 0 0 0)', duration: .64, ease: 'power3.out',
           onReverseComplete: () => dialog.close(),
         });
       }

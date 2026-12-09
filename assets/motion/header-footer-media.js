@@ -70,6 +70,11 @@
     glyph.setAttribute('aria-hidden', 'true');
     glyph.append(document.createElement('span'), document.createElement('span'));
     label.before(glyph);
+    const visibleLabel = document.createElement('span');
+    visibleLabel.className = 'point-menu-label-value';
+    visibleLabel.textContent = label.textContent.trim();
+    label.dataset.closedLabel = visibleLabel.textContent;
+    label.replaceChildren(visibleLabel);
     opener.classList.add('point-menu-toggle');
     opener.href = '#point-menu-panel';
     opener.setAttribute('role', 'button');
@@ -90,7 +95,7 @@
       root.classList.toggle('point-menu-open', open);
       menu.inert = !open;
       opener.setAttribute('aria-expanded', String(open));
-      label.textContent = open ? 'Закрыть' : 'Меню';
+      visibleLabel.textContent = open ? 'Закрыть' : label.dataset.closedLabel;
       if (open) document.dispatchEvent(new Event('point:menu-open'));
       else if (restoreFocus) opener.focus({ preventScroll: true });
     }

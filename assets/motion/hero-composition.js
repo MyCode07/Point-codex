@@ -306,7 +306,7 @@
       const copyProgress = clamp(-heroTop / Math.min(350, viewportHeight * 0.39));
       const formProgress = clamp(1 - formTop / viewportHeight);
       const radius = maxRadius * clamp(formTop / (viewportHeight * (520 / 960)));
-      const birdOpacity = Math.min(clamp(formProgress / 0.08), clamp((1 - formProgress) / 0.17));
+      const birdVisible = formProgress > 0 && formTop > 0;
       const cardsRaised = copyProgress === 1;
       if (cardsRaised !== scene.classList.contains('point-intro--cards-raised')) {
         if (cardsRaised) cardsReadyAt = performance.now() + cardDuration + cardStagger * (cards.length - 1);
@@ -327,7 +327,7 @@
       scene.style.setProperty('--point-hero-opacity', `${1 - copyProgress}`);
       scene.style.setProperty('--point-hero-rise', `${-58 * copyProgress}px`);
       scene.style.setProperty('--point-form-radius', `${radius}px`);
-      scene.style.setProperty('--point-bird-opacity', `${birdOpacity}`);
+      scene.classList.toggle('point-intro--bird-visible', birdVisible);
       scene.classList.toggle('point-intro--copy-out', copyProgress === 1);
       scene.classList.toggle('point-intro--cards-raised', cardsRaised);
       scene.classList.toggle('point-intro--form-in', formProgress > 0);
