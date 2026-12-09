@@ -6,6 +6,7 @@
 
 #rec6584241801 [role="tab"] {
   cursor: pointer;
+  pointer-events: auto !important;
 }
 
 #rec6584241801 [role="tab"] .tn-atom__button-text {
