@@ -119,7 +119,7 @@
       buttons[1].disabled = index === slides.length - 1;
       if (comfort && hadSlide && !motion.matches) window.gsap?.fromTo(
         copy, { clipPath: 'inset(100% 0 0 0)' }, {
-          clipPath: 'inset(0% 0 0 0)', duration: .42, ease: 'power2.out', overwrite: true, clearProps: 'clipPath',
+          clipPath: 'inset(0% 0 0 0)', duration: .62, ease: 'power2.out', overwrite: true, clearProps: 'clipPath',
         },
       );
     }
@@ -220,7 +220,7 @@
           frame.append(photo);
           updateCaption(next);
           if (!motion.matches && window.gsap) {
-            await window.gsap.timeline({ defaults: { duration: .48, ease: 'power1.inOut' } })
+            await window.gsap.timeline({ defaults: { duration: .68, ease: 'power2.out' } })
               .fromTo(photo, { xPercent: direction * 100 }, { xPercent: 0, clearProps: 'transform' }, 0)
               .to(active, { xPercent: direction * -100 }, 0);
           }
@@ -336,7 +336,7 @@
         const current = Number(carousel.dataset.pointSlide) || 0;
         if (current !== displayed && displayed !== undefined && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
           if (cards[current]) window.gsap?.fromTo(cards[current], { opacity: .58 }, {
-            opacity: 1, duration: .42, ease: 'power1.out', overwrite: true, clearProps: 'opacity',
+            opacity: 1, duration: .65, ease: 'power2.out', overwrite: true, clearProps: 'opacity',
           });
         }
         displayed = current;

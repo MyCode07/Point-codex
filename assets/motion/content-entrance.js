@@ -8,6 +8,21 @@
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const pending = new Map();
 
+    function clearNestedEntrance(element) {
+      for (const layer of [element, ...element.querySelectorAll('[data-animate-style], [data-animate-sbs-event]')]) {
+        layer.classList.remove('t-animate', 't396__elem--anim-hidden', 'point-content-enter');
+        layer.removeAttribute('data-animate-style');
+        layer.removeAttribute('data-animate-sbs-event');
+      }
+    }
+
+    const badgeIds = ['1796579394173', '1796584476501'];
+    const badgeText = badgeIds.map((id) => document.querySelector(`[data-elem-id="${id}"]`)).filter(Boolean);
+    for (const label of badgeText) {
+      clearNestedEntrance(label);
+      label.classList.add('point-static-label-text');
+    }
+
     function reveal(trigger, immediate = false) {
       for (const { layer, delay } of pending.get(trigger) ?? []) {
         const complete = () => layer.classList.remove('point-content-enter');
@@ -39,7 +54,8 @@
     for (const id of ['6581430401', '6582701801', '6583464201', plan,
       '6585118001', '6586161101', '6587461801', '6588865901']) {
       watch(block(id, staticContent).filter((element) => !element.classList.contains('t-animate')
-        && !element.dataset.animateStyle && !element.dataset.animateSbsEvent && !element.closest(slide)));
+        && !element.dataset.animateStyle && !element.dataset.animateSbsEvent && !element.closest(slide)
+        && !element.classList.contains('point-static-label-text')));
     }
 
     for (const id of ['6582701801', '6583464201', '6585118001']) {
@@ -55,14 +71,17 @@
     watch(block(presentation, '[data-elem-id="1796567318129"]'));
     watch(block(presentation, '[data-elem-id="1796567318417"]'), null, 60);
 
-    const contact = '6589254301';
-    const [card] = block(contact, '[data-elem-id="1796584031674"]');
-    const contactContent = block(contact, '[data-elem-id="1796560923009"], [data-elem-id="1796560923878"], [data-elem-type="form"]');
-    if (card && contactContent[0]) watch([card, ...contactContent], contactContent[0]);
+    for (const id of ['6580812501', '6589254301']) {
+      const [board] = block(id, '.t396__artboard');
+      if (!board) continue;
+      clearNestedEntrance(board);
+      board.classList.add('point-form-entrance');
+      watch([board], board.querySelector('[data-elem-id="1796560923009"]') || board);
+    }
 
     const footer = '6589402801';
     const rows = [
-      ['1796584476501', '1796584477396', '1796584478138'],
+      ['1796584477396', '1796584478138'],
       ['1796584478867', '1796584479987'],
       ['1796584481101', '1796584481798'],
       ['1796584482472', '1796584483216'],

@@ -10,6 +10,14 @@
     translate: 0 calc(18px * (1 - var(--point-content-progress)));
   }
 
+  #allrecords .point-static-label-text,
+  #allrecords .point-static-label-text .tn-atom__sbs-anim-wrapper,
+  #allrecords .point-form-entrance .tn-atom__sbs-anim-wrapper {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
   #allrecords .point-content-enter:focus-within {
     opacity: 1;
     translate: none;

@@ -134,7 +134,13 @@
   }
 
   .point-complex-curtain-scene #rec6582012001 > .t396 .t396__elem:not([data-elem-id="1796563760618"]) {
-    transition: opacity .48s cubic-bezier(.3, .05, .25, 1), translate .48s cubic-bezier(.3, .05, .25, 1);
+    transition: opacity .32s ease-out, translate .32s ease-out;
+  }
+
+  .point-complex-interactive #rec6582012001 .tn-atom__sbs-anim-wrapper {
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
   }
 
   .point-complex-interactive .point-complex-curtain > #rec6581883801 {

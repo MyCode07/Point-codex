@@ -12,6 +12,52 @@
     const image = atom('1796569926715');
     if (!image || tabs.some((tab) => !tab) || fields.some((field) => !field)) return;
 
+    const board = image.closest('.t396__artboard');
+    const captions = ['1796570070724', '1796570073364', '1796570075870', '1796570077849'].map(atom);
+    const divider = atom('1796569929355');
+    const specs = document.createElement('dl');
+    specs.className = 'point-plan-specs';
+    const specValues = captions.map((label, index) => {
+      const item = document.createElement('div');
+      const name = document.createElement('dt');
+      const value = document.createElement('dd');
+      name.textContent = label?.textContent.trim() || '';
+      item.append(name, value);
+      specs.append(item);
+      for (const layer of [label, fields[index + 2]]) layer?.closest('.t396__elem')?.classList.add('point-plan-legacy-spec');
+      return value;
+    });
+    if (board && divider && captions[0]) {
+      board.append(specs);
+      const alignSpecs = () => {
+        const frame = board.getBoundingClientRect();
+        const span = divider.getBoundingClientRect();
+        const top = captions[0].getBoundingClientRect().top;
+        const zoom = frame.width / board.offsetWidth || 1;
+        if (span.width) {
+          specs.style.left = `${(span.left - frame.left) / zoom}px`;
+          specs.style.top = `${(top - frame.top) / zoom}px`;
+          specs.style.width = `${span.width / zoom}px`;
+        }
+      };
+      const observer = new ResizeObserver(alignSpecs);
+      observer.observe(board);
+      observer.observe(divider);
+      window.addEventListener('resize', alignSpecs, { passive: true });
+      requestAnimationFrame(alignSpecs);
+    }
+
+    const amount = document.createElement('span');
+    amount.className = 'point-plan-number';
+    const unit = document.createElement('span');
+    unit.className = 'point-plan-unit';
+    const power = document.createElement('sup');
+    power.textContent = '2';
+    unit.append('м', power);
+    fields[1].classList.add('point-plan-area');
+    fields[1].replaceChildren(amount, unit);
+    fields[0].classList.add('point-plan-name');
+
     const gallery = document.createElement('div');
     gallery.className = 'point-plan-gallery';
     gallery.id = 'point-plan-gallery';
@@ -64,8 +110,13 @@
     function render() {
       const variants = options[kinds[type]];
       const plan = variants[variant];
-      const values = [plan.title, `${plan.area} м²`, plan.section, plan.floor, plan.bathrooms, plan.ceiling];
-      fields.forEach((field, index) => { field.textContent = values[index]; });
+      fields[0].textContent = plan.title;
+      amount.textContent = plan.area;
+      const values = [plan.section, plan.floor, plan.bathrooms, plan.ceiling];
+      values.forEach((value, index) => {
+        fields[index + 2].textContent = value;
+        specValues[index].textContent = value;
+      });
       tabs.forEach((tab, index) => {
         tab.setAttribute('aria-selected', String(index === type));
         tab.tabIndex = index === type ? 0 : -1;

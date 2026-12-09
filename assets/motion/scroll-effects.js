@@ -58,26 +58,6 @@
       [5.85915, 2.95118, 7.7645, 2.22588, 9.62306, 1.2168],
       [11.8863, .394861, 14.3951, .00390625, 16.7871, .00390625],
     ];
-    const straight = (from, to) => [1 / 3, 2 / 3, 1].flatMap((part) =>
-      from.map((value, axis) => value + (to[axis] - value) * part));
-
-    function roundedFrame(radius) {
-      const k = radius * .55228475;
-      const far = 1 - radius;
-      return [
-        straight([.5, 0], [far, 0]),
-        [far + k, 0, 1, radius - k, 1, radius],
-        straight([1, radius], [1, .5]),
-        straight([1, .5], [1, far]),
-        [1, far + k, far + k, 1, far, 1],
-        straight([far, 1], [radius, 1]),
-        [radius - k, 1, 0, far + k, 0, far],
-        straight([0, far], [0, radius]),
-        [0, radius - k, radius - k, 0, radius, 0],
-        straight([radius, 0], [.5, 0]),
-      ];
-    }
-
     const svgNamespace = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(svgNamespace, 'svg');
     const clip = document.createElementNS(svgNamespace, 'clipPath');
@@ -116,18 +96,23 @@
         : (iconBounds[0] + value / 33.666 * pinBox.width) / photoBox.width;
       const start = pinStart.map(normalize);
       const curves = pinCurves.map((curve) => curve.map(normalize));
-      const silhouetteScale = Math.min(photoBox.width * .64 / 33.666, height * .8 / 40);
+      const silhouetteScale = Math.min(photoBox.width * .98 / 33.666, imageHeight * .96 / 40);
       const silhouetteWidth = 33.666 * silhouetteScale;
       const silhouetteHeight = 40 * silhouetteScale;
-      const silhouetteLeft = Math.max(0, Math.min(photoBox.width - silhouetteWidth,
-        iconBounds[0] + (iconBounds[2] - silhouetteWidth) / 2));
-      const silhouetteTop = Math.max(0, Math.min(imageHeight - silhouetteHeight,
-        iconBounds[1] + (iconBounds[3] - silhouetteHeight) / 2));
+      const silhouetteLeft = (photoBox.width - silhouetteWidth) / 2;
+      const silhouetteTop = (imageHeight - silhouetteHeight) / 2;
       const expand = (value, index) => index % 2
         ? (silhouetteTop + value * silhouetteScale) / imageHeight
         : (silhouetteLeft + value * silhouetteScale) / photoBox.width;
       const expandedStart = pinStart.map(expand);
       const expandedCurves = pinCurves.map((curve) => curve.map(expand));
+      // Keep the same outline when it moves beyond every edge of the image.
+      const fullScale = Math.max(photoBox.width / 33.666, imageHeight / 40) * 2.7;
+      const overscan = (value, index) => index % 2
+        ? .5 + (value - 17.5) * fullScale / imageHeight
+        : .5 + (value - 16.83) * fullScale / photoBox.width;
+      const fullStart = pinStart.map(overscan);
+      const fullCurves = pinCurves.map((curve) => curve.map(overscan));
       svg.setAttribute('viewBox', `0 0 ${photoBox.width} ${imageHeight}`);
       image.setAttribute('width', photoBox.width);
       image.setAttribute('height', imageHeight);
@@ -135,7 +120,8 @@
       section.style.setProperty('--point-residents-distance', distance + 'px');
       section.classList.add('point-residents');
       const expandedBounds = [silhouetteLeft, silhouetteTop, silhouetteWidth, silhouetteHeight];
-      return { width: window.innerWidth, height, distance, start, curves, expandedStart, expandedCurves, iconBounds, expandedBounds };
+      return { width: window.innerWidth, height, distance, start, curves, expandedStart, expandedCurves,
+        fullStart, fullCurves, iconBounds, expandedBounds };
     }
 
     return {
@@ -149,16 +135,16 @@
         const progress = clamp(-section.getBoundingClientRect().top / geometry.distance);
         if (progress === lastProgress) return;
         lastProgress = progress;
-        const pinPhase = .45;
+        const pinPhase = .88;
         const isExpanding = progress <= pinPhase;
         const phase = isExpanding ? progress / pinPhase : (progress - pinPhase) / (1 - pinPhase);
-        const eased = phase * phase * (3 - 2 * phase);
+        const eased = isExpanding ? 1 - (1 - phase) ** 2 : phase * phase * (3 - 2 * phase);
         const blend = (start, end) => start.map((value, index) =>
           (value + (end[index] - value) * eased).toFixed(6)).join(' ');
         const start = isExpanding ? geometry.start : geometry.expandedStart;
-        const end = isExpanding ? geometry.expandedStart : [.5, 0];
+        const end = isExpanding ? geometry.expandedStart : geometry.fullStart;
         const curves = isExpanding ? geometry.curves : geometry.expandedCurves;
-        const ends = isExpanding ? geometry.expandedCurves : roundedFrame(.17 * (1 - eased ** 3));
+        const ends = isExpanding ? geometry.expandedCurves : geometry.fullCurves;
         const path = `M ${blend(start, end)} ${curves.map((curve, index) =>
           `C ${blend(curve, ends[index])}`).join(' ')} Z`;
         outline.setAttribute('d', path);
@@ -251,7 +237,7 @@
 
     return {
       update(height) {
-        const distance = Math.max(240, Math.min(height, board.offsetHeight) * .72);
+        const distance = Math.max(240, Math.min(height, board.offsetHeight) * .62);
         const progress = clamp(-scene.getBoundingClientRect().top / distance);
         const photo = render.getBoundingClientRect();
         const photoTop = photo.top - board.getBoundingClientRect().top;
@@ -260,13 +246,14 @@
         if (lastGeometry && geometry.every((value, index) => Math.abs(value - lastGeometry[index]) < .01)) return;
         lastGeometry = geometry;
         const edge = (photoTop + photo.height) * (1 - progress);
-        scene.style.setProperty('--point-curtain-travel', `${distance + Math.round(height * .6)}px`);
+        scene.style.setProperty('--point-curtain-travel', `${distance + Math.round(height * 1.05)}px`);
         scene.style.setProperty('--point-curtain-edge', edge + 'px');
         scene.style.setProperty('--point-curtain-cover', 100 * clamp((edge - photoTop) / Math.max(1, photo.height)) + '%');
         scene.style.setProperty('--point-curtain-title-shift', -boardHeight * progress + 'px');
         scene.style.setProperty('--point-complex-card-shift', Math.max(0, boardHeight - height) + 'px');
-        scene.classList.toggle('point-complex-interactive', progress >= .85);
-        const covered = initialInert || progress < .85;
+        const ready = progress >= .78;
+        scene.classList.toggle('point-complex-interactive', ready);
+        const covered = initialInert || !ready;
         if (board.inert !== covered) board.inert = covered;
       },
       disable() {

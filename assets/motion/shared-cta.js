@@ -37,6 +37,8 @@
     const place = document.createComment('Point contact form position');
     let opener;
     let scrollTop;
+    let entrance;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function open(link) {
       if (dialog.open) return;
@@ -46,15 +48,33 @@
       slot.append(formLayer);
       dialog.showModal();
       document.documentElement.classList.add('point-contact-open');
+      if (window.gsap && !reducedMotion.matches) {
+        entrance = window.gsap.fromTo(dialog, { clipPath: 'inset(100% 0 0 0)' }, {
+          clipPath: 'inset(0% 0 0 0)', duration: 1.16, ease: 'power2.out',
+          onReverseComplete: () => dialog.close(),
+        });
+      }
     }
 
-    dialog.querySelector('.point-contact-close').addEventListener('click', () => dialog.close());
+    function close() {
+      if (entrance && !reducedMotion.matches && entrance.progress() > 0) entrance.reverse();
+      else dialog.close();
+    }
+
+    dialog.querySelector('.point-contact-close').addEventListener('click', close);
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      close();
+    });
     dialog.addEventListener('click', (event) => {
       if (event.target !== dialog) return;
       const box = dialog.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) close();
     });
     dialog.addEventListener('close', () => {
+      entrance?.kill();
+      entrance = undefined;
+      dialog.style.removeProperty('clip-path');
       place.replaceWith(formLayer);
       document.documentElement.classList.remove('point-contact-open');
       window.scrollTo({ top: scrollTop, behavior: 'instant' });

@@ -34,7 +34,7 @@ html.point-contact-open body {
 #point-contact-dialog::-webkit-scrollbar-thumb { background: #1b1229; border-radius: 8px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(#point-contact-dialog, #point-infrastructure-map)[open] {
+  #point-infrastructure-map[open] {
     animation: point-dialog-reveal 580ms cubic-bezier(.45, 0, .22, 1) both;
   }
 
@@ -109,7 +109,11 @@ html.point-contact-open body {
 }
 
 @media (min-width: 640px) {
-  #rec6581157301 [data-elem-id="1796561831911"] {
+  #rec6581157301 .t396__artboard {
+    bottom: 16px !important;
+  }
+
+  #rec6581157301 :is([data-elem-id="1796561831911"], [data-elem-id="1796562271597"]) {
     top: 16px !important;
     height: 176px !important;
   }

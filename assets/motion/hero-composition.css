@@ -96,7 +96,7 @@
   transform: none !important;
   opacity: 1 !important;
   --point-card-progress: 1;
-  translate: 0 calc((100dvh - var(--point-card-top, 0px)) * var(--point-card-progress));
+  translate: 0 calc((100dvh - var(--point-card-top, 0px)) * var(--point-card-progress) + 24px * (1 - var(--point-card-progress)));
   rotate: var(--point-card-angle);
   /* Tilda writes inline transitions when native entrances initialize. */
   transition: none !important;

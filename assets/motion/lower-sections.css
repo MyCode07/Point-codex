@@ -1,5 +1,5 @@
 #rec6585458701 [data-elem-id="1796572912161"] img {
-  translate: 0 var(--point-finishing-bird-offset, 0px);
+  translate: 0 calc(var(--point-finishing-bird-offset, 0px) + 10px);
 }
 
 #rec6588865901 :is([data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) img {

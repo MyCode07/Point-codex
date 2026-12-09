@@ -138,11 +138,11 @@
 }
 
 #rec6583464201 .point-stationary-copy {
-  width: min(380px, 100%);
+  width: min(510px, 100%);
   margin-inline: auto;
 }
 
-#rec6583464201 .point-stationary-copy h3 { white-space: pre-line; }
+#rec6583464201 .point-stationary-copy h3 { white-space: normal; text-wrap: balance; }
 #rec6583464201 .point-stationary-copy p {
   margin-top: 30px;
   opacity: .5;
@@ -157,7 +157,7 @@
 }
 
 #rec6583464201 .point-comfort-deck img {
-  transition: transform 420ms cubic-bezier(.2,.65,.3,1);
+  transition: transform 680ms cubic-bezier(.22,.61,.36,1);
 }
 
 #rec6583464201 [data-elem-id="1796567671820"] {

@@ -42,7 +42,7 @@
       const titleEnd = Math.max(0, ...titles.filter((title) => title.offsetWidth)
         .map((title) => (title.getBoundingClientRect().bottom - board.top) / zoom));
       const [x, y, width, height] = desktop ? [-139, 278, 545, 707] : [-51, 163, 200, 260];
-      const left = (orange.left - board.left) / zoom + artboard.scrollLeft + x * scale;
+      const left = (orange.left - board.left) / zoom + artboard.scrollLeft + x * scale + 20 / zoom;
       const top = Math.max(y * board.height / (desktop ? 960 : 586) / zoom, desktop ? 0 : titleEnd + 10);
       const available = desktop
         ? (story.left - board.left) / zoom + artboard.scrollLeft - left - 16
