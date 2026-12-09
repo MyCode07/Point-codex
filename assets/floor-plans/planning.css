@@ -270,3 +270,67 @@
 @media (min-width: 1920px) {
   #rec6584241801 { --point-plan-panel-width: 960px; }
 }
+
+/* Figma 746:20702 and 754:8869 describe only the drawing and its arrows. */
+#rec6584241801 .point-plan-image {
+  height: 100% !important;
+}
+
+#rec6584241801 .point-plan-gallery {
+  height: 100%;
+  grid-template-rows: var(--point-plan-drawing-height);
+  align-content: start;
+  padding-block: 0;
+}
+
+#rec6584241801 .point-plan-status {
+  position: absolute;
+  inset: calc(var(--point-plan-drawing-height) + 2px) 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+#rec6584241801 :is(.point-plan-caption, .point-plan-counter) { font-size: inherit; line-height: inherit; }
+#rec6584241801 .point-plan-arrow { top: calc(var(--point-plan-drawing-height) / 2); }
+
+@media (max-width: 639px) {
+  #rec6584241801 .point-plan-gallery {
+    padding-inline: 48px;
+  }
+}
+
+@media (min-width: 1200px) {
+  #rec6584241801 [data-elem-id="1796569926715"] {
+    top: 390px !important;
+    height: 350px !important;
+  }
+
+  #rec6584241801 :is([data-elem-id="1796570079760"], [data-elem-id="1796570080682"],
+    [data-elem-id="1796570081627"], [data-elem-id="1796570082637"]) {
+    top: 760px !important;
+  }
+}
+#rec6584241801 { --point-plan-drawing-height: 166px; }
+
+#rec6584241801 .point-plan-image,
+#rec6584241801 .point-plan-gallery {
+  height: var(--point-plan-drawing-height) !important;
+  aspect-ratio: auto !important;
+  bottom: auto !important;
+}
+
+@media (min-width: 640px) {
+  #rec6584241801 { --point-plan-drawing-height: 280px; }
+}
+
+@media (min-width: 960px) {
+  #rec6584241801 { --point-plan-drawing-height: 262px; }
+}
+
+@media (min-width: 1200px) {
+  #rec6584241801 { --point-plan-drawing-height: 350px; }
+}

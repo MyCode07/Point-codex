@@ -42,20 +42,9 @@
     const source = original?.dataset.original || original?.getAttribute('src');
     if (!source || !pin) return null;
 
-    // The closed outer path from residents-pin.svg, without the icon's inner hole.
-    const pinStart = [16.7871, .00195312];
-    const pinCurves = [
-      [19.0706, -.0255652, 21.3358, .394861, 23.4424, 1.2373],
-      [25.5489, 2.07973, 27.4521, 3.32607, 29.0342, 4.89941],
-      [30.6164, 6.47299, 31.844, 8.34073, 32.6406, 10.3857],
-      [33.4372, 12.4306, 33.666, 14.4276, 33.666, 16.5273],
-      [33.666, 27.0858, 23.4012, 40.001, 16.9834, 40.001],
-      [10.7152, 40.0004, .333008, 26.6934, .333008, 16.6553],
-      [.333032, 13.6396, .78568, 11.1599, 1.1599, 10.2391],
-      [1.77503, 8.74646, 2.69288, 5.96766, 4.23744, 4.48073],
-      [5.85915, 2.95118, 7.7645, 2.22588, 9.62306, 1.2168],
-      [11.8863, .394861, 14.3951, .00390625, 16.7871, .00390625],
-    ];
+    const pinPath = "M16.7871 0.00195312C19.0706 -0.0255652 21.3358 0.394861 23.4424 1.2373C25.5489 2.07973 27.4521 3.32607 29.0342 4.89941C30.6164 6.47299 31.844 8.34073 32.6406 10.3857C33.4372 12.4306 33.666 14.4276 33.666 16.5273C33.666 27.0858 23.4012 40.001 16.9834 40.001C10.7152 40.0004 0.333008 26.6934 0.333008 16.6553C0.333032 13.6406 0.78568 11.1599 2.17773 8.59766C3.56981 6.0354 5.66437 3.88276 8.2373 2.36914C10.8103 0.855521 13.7657 0.0379316 16.7871 0.00390625V0.00195312Z";
+    const pinWidth = 33.666;
+    const pinHeight = 40.0003;
     const svgNamespace = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(svgNamespace, 'svg');
     const clip = document.createElementNS(svgNamespace, 'clipPath');
@@ -64,7 +53,8 @@
     svg.classList.add('point-residents-mask');
     svg.setAttribute('aria-hidden', 'true');
     clip.id = 'point-residents-outline';
-    clip.setAttribute('clipPathUnits', 'objectBoundingBox');
+    clip.setAttribute('clipPathUnits', 'userSpaceOnUse');
+    outline.setAttribute('d', pinPath);
     clip.append(outline);
     image.setAttribute('href', source);
     image.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', source);
@@ -84,38 +74,19 @@
       if (!pinBox.width || !photoBox.width || !photoBox.height) return null;
 
       const imageHeight = Math.max(photoBox.height, height);
-      const distance = Math.round(Math.max(300, height * .72));
-      const iconBounds = [pinBox.left - photoBox.left, pinBox.top - boardBox.top, pinBox.width, pinBox.height];
-      const normalize = (value, index) => index % 2
-        ? (iconBounds[1] + value / 40 * pinBox.height) / imageHeight
-        : (iconBounds[0] + value / 33.666 * pinBox.width) / photoBox.width;
-      const start = pinStart.map(normalize);
-      const curves = pinCurves.map((curve) => curve.map(normalize));
-      const silhouetteScale = Math.min(photoBox.width * .98 / 33.666, imageHeight * .96 / 40);
-      const silhouetteWidth = 33.666 * silhouetteScale;
-      const silhouetteHeight = 40 * silhouetteScale;
-      const silhouetteLeft = (photoBox.width - silhouetteWidth) / 2;
-      const silhouetteTop = (imageHeight - silhouetteHeight) / 2;
-      const expand = (value, index) => index % 2
-        ? (silhouetteTop + value * silhouetteScale) / imageHeight
-        : (silhouetteLeft + value * silhouetteScale) / photoBox.width;
-      const expandedStart = pinStart.map(expand);
-      const expandedCurves = pinCurves.map((curve) => curve.map(expand));
-      // Keep the same outline when it moves beyond every edge of the image.
-      const fullScale = Math.max(photoBox.width / 33.666, imageHeight / 40) * 2.7;
-      const overscan = (value, index) => index % 2
-        ? .5 + (value - 17.5) * fullScale / imageHeight
-        : .5 + (value - 16.83) * fullScale / photoBox.width;
-      const fullStart = pinStart.map(overscan);
-      const fullCurves = pinCurves.map((curve) => curve.map(overscan));
+      const distance = Math.round(Math.max(360, height * 1.05));
+      const fromScale = Math.min(pinBox.width / pinWidth, pinBox.height / pinHeight);
+      const toScale = Math.max(photoBox.width / pinWidth, imageHeight / pinHeight) * 2.7;
+      const fromX = pinBox.left - photoBox.left + pinBox.width / 2;
+      const fromY = pinBox.top - boardBox.top + pinBox.height / 2;
       svg.setAttribute('viewBox', `0 0 ${photoBox.width} ${imageHeight}`);
       image.setAttribute('width', photoBox.width);
       image.setAttribute('height', imageHeight);
       section.style.setProperty('--point-residents-height', Math.round(imageHeight) + 'px');
       section.style.setProperty('--point-residents-distance', distance + 'px');
       section.classList.add('point-residents');
-      return { width: window.innerWidth, height, distance, start, curves, expandedStart, expandedCurves,
-        fullStart, fullCurves };
+      return { width: window.innerWidth, height, distance, imageWidth: photoBox.width, imageHeight,
+        fromScale, toScale, fromX, fromY };
     }
 
     return {
@@ -126,29 +97,22 @@
         }
         if (!geometry) return;
 
-        const progress = clamp(-section.getBoundingClientRect().top / geometry.distance);
+        const progress = clamp((-section.getBoundingClientRect().top - 2) / (geometry.distance - 2));
         if (progress === lastProgress) return;
         lastProgress = progress;
-        const pinPhase = .88;
-        const isExpanding = progress <= pinPhase;
-        const phase = isExpanding ? progress / pinPhase : (progress - pinPhase) / (1 - pinPhase);
-        const eased = isExpanding ? 1 - (1 - phase) ** 2 : phase * phase * (3 - 2 * phase);
-        const blend = (start, end) => start.map((value, index) =>
-          (value + (end[index] - value) * eased).toFixed(6)).join(' ');
-        const start = isExpanding ? geometry.start : geometry.expandedStart;
-        const end = isExpanding ? geometry.expandedStart : geometry.fullStart;
-        const curves = isExpanding ? geometry.curves : geometry.expandedCurves;
-        const ends = isExpanding ? geometry.expandedCurves : geometry.fullCurves;
-        const path = `M ${blend(start, end)} ${curves.map((curve, index) =>
-          `C ${blend(curve, ends[index])}`).join(' ')} Z`;
-        outline.setAttribute('d', path);
+        const eased = progress * progress * (3 - 2 * progress);
+        const scale = geometry.fromScale * (geometry.toScale / geometry.fromScale) ** eased;
+        const x = geometry.fromX + (geometry.imageWidth / 2 - geometry.fromX) * eased;
+        const y = geometry.fromY + (geometry.imageHeight / 2 - geometry.fromY) * eased;
+        outline.setAttribute('transform', `translate(${x} ${y}) scale(${scale}) translate(${-pinWidth / 2} ${-pinHeight / 2})`);
+        section.classList.toggle('point-residents--expanding', progress > 0);
       },
       resize() {
         geometry = null;
         lastProgress = undefined;
       },
       disable() {
-        section.classList.remove('point-residents');
+        section.classList.remove('point-residents', 'point-residents--expanding');
         geometry = null;
         lastProgress = undefined;
       },

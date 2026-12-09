@@ -1,5 +1,4 @@
-html.point-map-open,
-html.point-map-open body {
+html.point-map-open {
   overflow: hidden;
   overscroll-behavior: none;
 }

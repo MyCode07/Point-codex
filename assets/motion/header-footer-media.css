@@ -152,8 +152,7 @@
 
 html { scrollbar-gutter: stable; }
 
-html.point-menu-open,
-html.point-menu-open body {
+html.point-menu-open {
   overflow: hidden;
   overscroll-behavior: none;
 }

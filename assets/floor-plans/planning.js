@@ -94,7 +94,10 @@
 
     const prev = arrow('prev', 'Предыдущая планировка');
     const next = arrow('next', 'Следующая планировка');
-    gallery.append(drawing, caption, prev, next, counter);
+    const status = document.createElement('div');
+    status.className = 'point-plan-status';
+    status.append(caption, counter);
+    gallery.append(drawing, prev, next, status);
     image.append(gallery);
     image.classList.add('point-plan-image');
     const tablist = document.createElement('div');
