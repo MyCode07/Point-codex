@@ -34,10 +34,17 @@ html.point-contact-open body {
 #point-contact-dialog::-webkit-scrollbar-thumb { background: #1b1229; border-radius: 8px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-tooltip-hook="#point-menu"].t-popup_show .t-popup__container,
-  :is(#point-contact-dialog, #point-infrastructure-map)[open],
+  :is(#point-contact-dialog, #point-infrastructure-map)[open] {
+    animation: point-dialog-reveal 580ms cubic-bezier(.45, 0, .22, 1) both;
+  }
+
   :is(#point-contact-dialog, #point-infrastructure-map)[open]::backdrop {
-    animation: point-overlay-enter 220ms ease-out both;
+    animation: point-overlay-enter 400ms ease-out both;
+  }
+
+  @keyframes point-dialog-reveal {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
   }
 
   @keyframes point-overlay-enter {

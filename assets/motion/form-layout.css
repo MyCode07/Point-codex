@@ -15,7 +15,7 @@
 #rec6576645801 [data-elem-id="1796552165992"] .tn-atom__button-content {
   z-index: 1;
   border-radius: inherit;
-  opacity: var(--point-hero-cta-progress, 1);
+  opacity: calc(var(--point-hero-cta-progress, 1) * var(--point-hero-opacity, 1));
 }
 
 #rec6576645801 [data-elem-id="1796552165992"] .tn-atom__button-text {
@@ -30,6 +30,7 @@
   clip-path: inset(0 round var(--point-hero-button-radius));
   background: rgb(255 255 255 / calc(.1 * var(--point-hero-cta-progress, 1))) !important;
   backdrop-filter: blur(calc(var(--point-hero-button-blur) * var(--point-hero-cta-progress, 1)));
+  opacity: var(--point-hero-opacity, 1);
   pointer-events: none;
 }
 

@@ -176,7 +176,7 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
   inset: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: visibility 0s linear .24s;
+  transition: visibility 0s linear .55s;
   color: #1b1229;
 }
 
@@ -207,14 +207,14 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
   overflow: auto;
   overscroll-behavior: contain;
   background: #f7f5f0;
-  opacity: 0;
-  translate: -50% -8px;
-  transition: opacity .24s ease, translate .24s cubic-bezier(.2, .65, .3, 1);
+  translate: -50% 0;
+  clip-path: inset(0 0 100% 0 round 8px);
+  transition: clip-path .55s cubic-bezier(.45, 0, .22, 1);
 }
 
 .point-menu-open .point-menu-backdrop,
 .point-menu-open .point-menu-panel { opacity: 1; }
-.point-menu-open .point-menu-panel { translate: -50% 0; }
+.point-menu-open .point-menu-panel { clip-path: inset(0 0 0 0 round 8px); }
 
 .point-menu-links {
   display: grid;

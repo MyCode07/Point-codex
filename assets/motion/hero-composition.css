@@ -58,6 +58,10 @@
   translate: 0 calc(var(--point-hero-rise, 0px) - 30px);
 }
 
+.point-intro .point-intro__hero-layer[data-elem-id="1796552165992"] {
+  opacity: 1;
+}
+
 @media (min-width: 640px) and (max-height: 640px) {
   .point-intro .point-intro__hero-layer {
     translate: 0 calc(var(--point-hero-rise, 0px) - 30px - var(--point-hero-compact-rise, 0px));

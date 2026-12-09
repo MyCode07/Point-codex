@@ -13,7 +13,7 @@
         const complete = () => layer.classList.remove('point-content-enter');
         if (immediate || reducedMotion.matches) complete();
         else gsap.to(layer, {
-          '--point-content-progress': 1, duration: .42, delay: delay / 1000, ease: 'power1.out', onComplete: complete,
+          '--point-content-progress': 1, duration: .78, delay: delay / 1000, ease: 'power2.inOut', onComplete: complete,
         });
       }
       pending.delete(trigger);

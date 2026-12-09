@@ -15,12 +15,16 @@
     const gallery = document.createElement('div');
     gallery.className = 'point-plan-gallery';
     gallery.id = 'point-plan-gallery';
-    gallery.setAttribute('aria-live', 'polite');
+    gallery.setAttribute('role', 'tabpanel');
+    gallery.tabIndex = 0;
     const drawing = document.createElement('div');
     drawing.className = 'point-plan-drawing';
     const caption = document.createElement('div');
     caption.className = 'point-plan-caption';
     caption.textContent = 'Демонстрационная планировка';
+    const counter = document.createElement('output');
+    counter.className = 'point-plan-counter';
+    counter.setAttribute('aria-live', 'polite');
     const originalArrow = document.querySelector(
       '#rec6582701801 [data-group-organism-role-value="slider-arrow-next"] img',
     );
@@ -44,7 +48,7 @@
 
     const prev = arrow('prev', 'Предыдущая планировка');
     const next = arrow('next', 'Следующая планировка');
-    gallery.append(drawing, caption, prev, next);
+    gallery.append(drawing, caption, prev, next, counter);
     image.append(gallery);
     image.classList.add('point-plan-image');
     const tablist = document.createElement('div');
@@ -71,6 +75,8 @@
         <path class="point-plan-outline" d="${plan.outline}"/>
         <path class="point-plan-walls" d="${plan.walls}"/>${labels}</svg>`;
       gallery.setAttribute('aria-label', `Вариант ${variant + 1} из ${variants.length}`);
+      gallery.setAttribute('aria-labelledby', tabs[type].id);
+      counter.value = `${variant + 1} / ${variants.length}`;
       prev.disabled = next.disabled = variants.length < 2;
     }
 
@@ -105,13 +111,32 @@
       });
     });
 
-    for (const [button, step] of [[prev, -1], [next, 1]]) {
-      button.addEventListener('click', () => {
-        const count = options[kinds[type]].length;
-        variant = (variant + step + count) % count;
-        render();
-      });
+    function move(step) {
+      const count = options[kinds[type]].length;
+      variant = (variant + step + count) % count;
+      render();
     }
+
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    let touchStart;
+    drawing.addEventListener('touchstart', (event) => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive: true });
+    drawing.addEventListener('touchend', (event) => {
+      const end = event.changedTouches[0];
+      if (!touchStart || !end || end.identifier !== touchStart.identifier) return;
+      const x = end.clientX - touchStart.clientX;
+      const y = end.clientY - touchStart.clientY;
+      touchStart = undefined;
+      if (Math.abs(x) > 32 && Math.abs(x) > Math.abs(y) * 1.4) move(x < 0 ? 1 : -1);
+    }, { passive: true });
+    drawing.addEventListener('touchcancel', () => { touchStart = undefined; });
+    gallery.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(event.key === 'ArrowRight' ? 1 : -1);
+    });
     render();
   }
 

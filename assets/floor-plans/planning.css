@@ -41,7 +41,7 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
   gap: 4px;
   padding: 6px 48px;
   box-sizing: border-box;
@@ -53,6 +53,7 @@
   display: grid;
   place-items: center;
   min-height: 0;
+  touch-action: pan-y pinch-zoom;
 }
 
 .point-plan-drawing svg {
@@ -83,6 +84,12 @@
 .point-plan-caption {
   text-align: center;
   font-size: 12px;
+}
+
+.point-plan-counter {
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 
 .point-plan-arrow {

@@ -58,13 +58,25 @@
       [5.85915, 2.95118, 7.7645, 2.22588, 9.62306, 1.2168],
       [11.8863, .394861, 14.3951, .00390625, 16.7871, .00390625],
     ];
-    // Keep every edge straight in the final rectangular frame.
-    const rectangle = [[.5, 0], [.72, 0], [1, 0], [1, .5], [1, 1], [.5, 1],
-      [0, 1], [0, .5], [0, 0], [.28, 0], [.5, 0]];
-    const fullCurves = rectangle.slice(1).map((end, index) => {
-      const start = rectangle[index];
-      return [1 / 3, 2 / 3, 1].flatMap((part) => start.map((value, axis) => value + (end[axis] - value) * part));
-    });
+    const straight = (from, to) => [1 / 3, 2 / 3, 1].flatMap((part) =>
+      from.map((value, axis) => value + (to[axis] - value) * part));
+
+    function roundedFrame(radius) {
+      const k = radius * .55228475;
+      const far = 1 - radius;
+      return [
+        straight([.5, 0], [far, 0]),
+        [far + k, 0, 1, radius - k, 1, radius],
+        straight([1, radius], [1, .5]),
+        straight([1, .5], [1, far]),
+        [1, far + k, far + k, 1, far, 1],
+        straight([far, 1], [radius, 1]),
+        [radius - k, 1, 0, far + k, 0, far],
+        straight([0, far], [0, radius]),
+        [0, radius - k, radius - k, 0, radius, 0],
+        straight([radius, 0], [.5, 0]),
+      ];
+    }
 
     const svgNamespace = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(svgNamespace, 'svg');
@@ -105,8 +117,12 @@
       const start = pinStart.map(normalize);
       const curves = pinCurves.map((curve) => curve.map(normalize));
       const silhouetteScale = Math.min(photoBox.width * .64 / 33.666, height * .8 / 40);
-      const silhouetteLeft = (photoBox.width - 33.666 * silhouetteScale) / 2;
-      const silhouetteTop = (height - 40 * silhouetteScale) / 2;
+      const silhouetteWidth = 33.666 * silhouetteScale;
+      const silhouetteHeight = 40 * silhouetteScale;
+      const silhouetteLeft = Math.max(0, Math.min(photoBox.width - silhouetteWidth,
+        iconBounds[0] + (iconBounds[2] - silhouetteWidth) / 2));
+      const silhouetteTop = Math.max(0, Math.min(imageHeight - silhouetteHeight,
+        iconBounds[1] + (iconBounds[3] - silhouetteHeight) / 2));
       const expand = (value, index) => index % 2
         ? (silhouetteTop + value * silhouetteScale) / imageHeight
         : (silhouetteLeft + value * silhouetteScale) / photoBox.width;
@@ -118,7 +134,7 @@
       section.style.setProperty('--point-residents-height', Math.round(imageHeight) + 'px');
       section.style.setProperty('--point-residents-distance', distance + 'px');
       section.classList.add('point-residents');
-      const expandedBounds = [silhouetteLeft, silhouetteTop, 33.666 * silhouetteScale, 40 * silhouetteScale];
+      const expandedBounds = [silhouetteLeft, silhouetteTop, silhouetteWidth, silhouetteHeight];
       return { width: window.innerWidth, height, distance, start, curves, expandedStart, expandedCurves, iconBounds, expandedBounds };
     }
 
@@ -133,26 +149,26 @@
         const progress = clamp(-section.getBoundingClientRect().top / geometry.distance);
         if (progress === lastProgress) return;
         lastProgress = progress;
-        const pinPhase = .58;
+        const pinPhase = .45;
         const isExpanding = progress <= pinPhase;
         const phase = isExpanding ? progress / pinPhase : (progress - pinPhase) / (1 - pinPhase);
         const eased = phase * phase * (3 - 2 * phase);
         const blend = (start, end) => start.map((value, index) =>
           (value + (end[index] - value) * eased).toFixed(6)).join(' ');
         const start = isExpanding ? geometry.start : geometry.expandedStart;
-        const end = isExpanding ? geometry.expandedStart : rectangle[0];
+        const end = isExpanding ? geometry.expandedStart : [.5, 0];
         const curves = isExpanding ? geometry.curves : geometry.expandedCurves;
-        const ends = isExpanding ? geometry.expandedCurves : fullCurves;
+        const ends = isExpanding ? geometry.expandedCurves : roundedFrame(.17 * (1 - eased ** 3));
         const path = `M ${blend(start, end)} ${curves.map((curve, index) =>
           `C ${blend(curve, ends[index])}`).join(' ')} Z`;
         outline.setAttribute('d', path);
-        const photoOpacity = clamp(progress / .08);
+        const photoOpacity = clamp(progress / .18);
         const iconBounds = isExpanding
           ? geometry.iconBounds.map((value, index) => value + (geometry.expandedBounds[index] - value) * eased)
           : geometry.expandedBounds;
         ['x', 'y', 'width', 'height'].forEach((name, index) => icon.setAttribute(name, iconBounds[index]));
         image.setAttribute('opacity', photoOpacity);
-        icon.setAttribute('opacity', 1 - photoOpacity);
+        icon.setAttribute('opacity', 1 - clamp(progress / .38));
         section.classList.toggle('point-residents--expanding', progress > 0);
       },
       resize() {
@@ -222,6 +238,11 @@
     scene.className = 'point-complex-curtain-scene';
     curtain.className = 'point-complex-curtain';
     const initialInert = board.inert;
+    for (const layer of board.querySelectorAll('.t-animate, [data-animate-style], [data-animate-sbs-event]')) {
+      layer.classList.remove('t-animate', 't396__elem--anim-hidden');
+      layer.removeAttribute('data-animate-style');
+      layer.removeAttribute('data-animate-sbs-event');
+    }
     mask.before(scene);
     scene.append(complex);
     complex.prepend(curtain);
@@ -239,12 +260,13 @@
         if (lastGeometry && geometry.every((value, index) => Math.abs(value - lastGeometry[index]) < .01)) return;
         lastGeometry = geometry;
         const edge = (photoTop + photo.height) * (1 - progress);
-        scene.style.setProperty('--point-curtain-travel', distance + 'px');
+        scene.style.setProperty('--point-curtain-travel', `${distance + Math.round(height * .6)}px`);
         scene.style.setProperty('--point-curtain-edge', edge + 'px');
         scene.style.setProperty('--point-curtain-cover', 100 * clamp((edge - photoTop) / Math.max(1, photo.height)) + '%');
         scene.style.setProperty('--point-curtain-title-shift', -boardHeight * progress + 'px');
-        scene.classList.toggle('point-complex-revealing', progress < 1);
-        const covered = initialInert || progress < 1;
+        scene.style.setProperty('--point-complex-card-shift', Math.max(0, boardHeight - height) + 'px');
+        scene.classList.toggle('point-complex-interactive', progress >= .85);
+        const covered = initialInert || progress < .85;
         if (board.inert !== covered) board.inert = covered;
       },
       disable() {

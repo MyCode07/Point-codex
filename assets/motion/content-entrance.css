@@ -1,4 +1,9 @@
 @media (prefers-reduced-motion: no-preference) {
+  #allrecords .t-animate[data-animate-style="fadeinup"] {
+    transition-duration: .78s !important;
+    transition-timing-function: cubic-bezier(.45, 0, .22, 1) !important;
+  }
+
   #allrecords .point-content-enter {
     --point-content-progress: 0;
     opacity: var(--point-content-progress);
