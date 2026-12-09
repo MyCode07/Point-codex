@@ -147,7 +147,8 @@
   }
 
   .point-complex-curtain [data-elem-type="text"] {
-    translate: 0 var(--point-curtain-title-shift, 0px);
+    top: 50% !important;
+    translate: 0 calc(-50% + var(--point-curtain-title-shift, 0px));
   }
 
   #rec6585118001 .point-finishing-control {
@@ -166,4 +167,13 @@
     pointer-events: auto;
   }
 
+}
+
+#rec6581883801 :is(.t396__artboard, .t396__filter, .t396__carrier) {
+  height: 100svh !important;
+}
+
+#rec6581883801 :is([data-elem-id="1796563471999"], [data-elem-id="1796563472522"]) {
+  top: auto !important;
+  bottom: 0 !important;
 }

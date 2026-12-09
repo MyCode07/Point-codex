@@ -7,7 +7,7 @@
     ['1796560459426', '1796560460160', '1796560461843', '1796560463412', '1796560463731'],
   ];
   const clamp = (number) => Math.min(1, Math.max(0, number));
-  const cardStagger = 8;
+  const cardStagger = 12;
   const cardDuration = 840;
 
   function init() {
@@ -92,17 +92,26 @@
         }
         root.classList.add('point-hero-loaded');
         const gsap = window.gsap;
-        const bars = document.querySelectorAll(':is(#rec6581015701, #rec6581157301) > .t396 > .t396__artboard');
-        const copy = hero.querySelectorAll('.point-intro__hero-layer');
+        const bar = document.querySelector('#rec6581015701 > .t396 > .t396__artboard');
+        const presentation = document.querySelector('#rec6581157301 > .t396 > .t396__artboard');
+        const copy = hero.querySelectorAll('.point-intro__hero-layer:not([data-elem-id="1796552165992"])');
         gsap.timeline({ delay: .08 })
           .fromTo(root, { '--point-hero-covered': '100%' }, {
             '--point-hero-covered': '0%', duration: .95, ease: 'power1.inOut',
           })
+          .set(heroButton, { '--point-hero-cta-progress': 0 })
           .call(revealInterface)
-          .from(bars, { opacity: 0, duration: .65, ease: 'power1.inOut', clearProps: 'opacity', immediateRender: false })
+          .from(bar, { opacity: 0, duration: .65, ease: 'power1.inOut', clearProps: 'opacity', immediateRender: false })
+          .from(presentation, {
+            opacity: 0, y: 20, duration: .65, ease: 'power2.out', clearProps: 'opacity,transform', immediateRender: false,
+          }, '<')
           .from(copy, {
             opacity: 0, y: 24, duration: .52, ease: 'power2.out',
             clearProps: 'opacity,transform', immediateRender: false,
+          }, '<')
+          .fromTo(heroButton, { '--point-hero-cta-progress': 0, y: 24 }, {
+            '--point-hero-cta-progress': 1, y: 0, duration: .52, ease: 'power2.out',
+            clearProps: 'transform,--point-hero-cta-progress', immediateRender: false,
           }, '<');
       }
 
@@ -140,6 +149,7 @@
 
     function destination(direction) {
       if (!scene.classList.contains('point-intro--active') || reducedMotion.matches
+          || document.documentElement.classList.contains('point-menu-open')
           || document.querySelector('dialog[open], .t-popup_show')) return null;
       const top = window.scrollY + scene.getBoundingClientRect().top;
       const cardsTop = top + hero.offsetHeight;
@@ -171,6 +181,7 @@
 
     function waitingForCards(direction, scrollDistance = 0) {
       if (direction <= 0 || performance.now() >= cardsReadyAt || reducedMotion.matches
+          || document.documentElement.classList.contains('point-menu-open')
           || document.querySelector('dialog[open], .t-popup_show')) return false;
       const formTop = form.getBoundingClientRect().top;
       return formTop >= viewportHeight - 24

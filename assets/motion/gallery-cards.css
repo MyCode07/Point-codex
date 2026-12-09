@@ -137,6 +137,19 @@
   text-align: center;
 }
 
+#rec6583464201 .point-stationary-copy {
+  width: min(380px, 100%);
+  margin-inline: auto;
+}
+
+#rec6583464201 .point-stationary-copy h3 { white-space: pre-line; }
+#rec6583464201 .point-stationary-copy p {
+  margin-top: 30px;
+  opacity: .5;
+}
+
+#rec6583464201 .point-stationary-arrow { border: 0; }
+
 #rec6583464201 .point-stationary-controls {
   position: absolute;
   inset: auto 0 calc(100% + 63px);

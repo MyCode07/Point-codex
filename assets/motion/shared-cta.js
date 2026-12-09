@@ -62,6 +62,7 @@
         ? document.querySelector('#rec6581015701 a[href="#point-menu"]') : opener;
       target?.focus({ preventScroll: true });
     });
+    document.addEventListener('point:menu-callback', (event) => open(event.detail));
 
     const selectors = [
       'a[href="#point-presentation"]', 'a[href="#point-callback"]',

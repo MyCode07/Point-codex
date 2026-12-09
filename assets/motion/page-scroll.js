@@ -5,7 +5,7 @@
 
   function navigateFromMenu(event) {
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest?.('#rec6589679301 a[href^="#rec"]');
+    const link = event.target.closest?.('#point-menu-panel a[href^="#rec"]');
     if (!link || link.hasAttribute('aria-haspopup')) return;
     const hash = link.hash;
     const target = document.getElementById(hash.slice(1));
@@ -15,7 +15,6 @@
     event.stopPropagation();
     stopWheelScroll();
     document.dispatchEvent(new Event('point:menu-navigate'));
-    link.closest('#rec6589679301').querySelector('a[href="#closepopup"]')?.click();
 
     const deadline = performance.now() + 700;
     function go(now) {
@@ -63,9 +62,7 @@
       observer.observe(document.body, options);
     }
     document.addEventListener('point:intro-travel', stopWheelScroll);
-    document.addEventListener('click', (event) => {
-      if (event.target.closest?.('#rec6581015701 a[href="#point-menu"]')) stopWheelScroll();
-    }, true);
+    document.addEventListener('point:menu-open', stopWheelScroll);
     window.addEventListener('click', navigateFromMenu, true);
     for (const type of ['pointerdown', 'touchstart', 'keydown', 'popstate']) {
       window.addEventListener(type, stopWheelScroll, { passive: true });

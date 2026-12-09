@@ -150,42 +150,179 @@
   }
 }
 
+html { scrollbar-gutter: stable; }
+
 html.point-menu-open,
 html.point-menu-open body {
   overflow: hidden;
   overscroll-behavior: none;
 }
 
-html:is(.point-menu-open, .point-menu-closing) {
-  overflow-anchor: none;
-}
-
-@supports (scrollbar-gutter: stable) {
-  html:is(.point-menu-open, .point-menu-closing) {
-    scrollbar-gutter: stable;
-  }
-
-  html:is(.point-menu-open, .point-menu-closing) body {
-    padding-right: 0 !important;
-  }
-}
-
-html:is(.point-menu-open, :has(#rec6589850401 [data-tooltip-hook="#point-menu"].t-popup_show)) body {
-  height: auto !important;
-  min-height: 100vh !important;
-  position: relative !important;
-}
-
-html.point-menu-open #rec6581157301 {
-  visibility: hidden;
+html.point-menu-open #rec6581015701 .t396__artboard {
+  z-index: 1000001 !important;
   pointer-events: none;
 }
+html.point-menu-open #rec6581015701 a { pointer-events: auto; }
+html.point-menu-open #rec6581157301 { visibility: hidden; }
 
-#rec6589850401 .t1093:has([data-tooltip-hook="#point-menu"]) .t-popup__bg {
-  background-color: rgb(0 0 0 / 50%);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+.point-custom-menu :is(#rec6589679301, #rec6589850401) { display: none !important; }
+.point-custom-menu #rec6581015701 :is([data-elem-id="1796561454637"], [data-elem-id="1796561455058"]) {
+  visibility: hidden !important;
 }
+
+.point-menu {
+  position: fixed;
+  z-index: 1000000;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear .24s;
+  color: #1b1229;
+}
+
+.point-menu-open .point-menu {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.point-menu-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 50%);
+  opacity: 0;
+  transition: opacity .24s ease;
+}
+
+.point-menu-panel {
+  position: absolute;
+  top: var(--point-menu-top, 106px);
+  left: 50%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  grid-template-rows: 1fr auto;
+  width: min(1230px, calc(100% - 32px));
+  max-height: calc(100dvh - var(--point-menu-top, 106px) - 16px);
+  border-radius: 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #f7f5f0;
+  opacity: 0;
+  translate: -50% -8px;
+  transition: opacity .24s ease, translate .24s cubic-bezier(.2, .65, .3, 1);
+}
+
+.point-menu-open .point-menu-backdrop,
+.point-menu-open .point-menu-panel { opacity: 1; }
+.point-menu-open .point-menu-panel { translate: -50% 0; }
+
+.point-menu-links {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 14px;
+  padding: 48px 50px 24px;
+  font: 400 clamp(23px, 2vw, 34px)/1.05 var(--t-headline-font, "Cooper Lt BT", Georgia, serif);
+}
+
+.point-menu a,
+.point-menu a:hover {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+.point-menu-social {
+  display: flex;
+  gap: 8px;
+  padding: 12px 50px 48px;
+}
+
+.point-menu-social a {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgb(27 18 42 / 30%) !important;
+  border-radius: 8px;
+}
+
+.point-menu-social img { max-width: 27px; max-height: 20px; }
+
+.point-menu :is(a, button),
+#rec6581015701 :is(a[href^="tel:"], a[href="#rec6584241801"]) {
+  transition: opacity .2s ease;
+}
+.point-menu :is(a, button):hover,
+#rec6581015701 :is(a[href^="tel:"], a[href="#rec6584241801"]):hover { opacity: .5; }
+#allrecords #rec6581015701 :is(a[href^="tel:"], a[href="#rec6584241801"]):hover .tn-atom__button-text {
+  opacity: 1;
+}
+
+.point-menu-offer {
+  position: relative;
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  background: #fff;
+  text-align: center;
+}
+
+.point-menu-photo { display: block; width: 100%; height: 240px; object-fit: cover; }
+.point-menu-character { position: absolute; width: 145px; right: calc(100% - 30px); bottom: 35px; pointer-events: none; }
+.point-menu-offer > div { padding: 44px 24px 50px; }
+.point-menu-offer p { margin: 0 0 28px; font: 400 32px/.95 var(--t-headline-font, "Cooper Lt BT", Georgia, serif); }
+.point-menu-offer em { color: #d9865a; font-style: normal; }
+.point-menu-callback {
+  border: 0;
+  border-radius: 8px;
+  padding: 16px 28px;
+  background: #d9865a;
+  color: #33130e;
+  font: 500 16px/1.15 var(--t-text-font, Geist, sans-serif);
+  cursor: pointer;
+}
+
+#rec6581015701 .point-menu-toggle .tn-atom__button-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 6px;
+}
+.point-menu-toggle .tn-atom__button-text { flex: none; text-align: left; }
+.point-menu-glyph { position: relative; display: block; flex: none; width: 16px; height: 16px; }
+.point-menu-glyph > span {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform-origin: center;
+  transition: transform .22s ease;
+}
+.point-menu-glyph > :first-child { transform: translateY(-2px); }
+.point-menu-glyph > :last-child { transform: translateY(2px); }
+.point-menu-toggle[aria-expanded="true"] .point-menu-glyph > :first-child { transform: rotate(45deg); }
+.point-menu-toggle[aria-expanded="true"] .point-menu-glyph > :last-child { transform: rotate(-45deg); }
+
+@media (max-width: 639px) {
+  .point-menu-panel { display: block; }
+  .point-menu-links { padding: 20px 16px 24px; }
+  .point-menu-social { padding: 8px 16px 24px; }
+  .point-menu-social a { width: 40px; height: 40px; }
+  .point-menu-offer { margin-left: 28%; }
+  .point-menu-photo { height: 150px; }
+  .point-menu-offer > div { padding: 22px 12px; }
+  .point-menu-offer p { font-size: 24px; margin-bottom: 15px; }
+  .point-menu-character { width: 84px; }
+  .point-menu-callback { padding-inline: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point-menu, .point-menu-panel, .point-menu-backdrop,
+  .point-menu-glyph > span { transition: none; }
+}
+
 
 #rec6587461801 [data-elem-id="1796579393590"] .tn-atom {
   background-color: #fff !important;
@@ -222,21 +359,6 @@ html.point-menu-open #rec6581157301 {
 }
 
 @media (max-width: 639px) {
-  [data-tooltip-hook="#point-menu"].t-popup_show {
-    height: 100dvh;
-    overflow-y: auto !important;
-    overscroll-behavior: contain;
-    touch-action: pan-y;
-  }
-
-  [data-tooltip-hook="#point-menu"] .t-popup__container {
-    position: relative !important;
-    inset: auto !important;
-    margin: 0 !important;
-    transform: none !important;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-
   #rec6587461801 .tn-atom__video-play-icon {
     width: 60px;
     height: 60px;

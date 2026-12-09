@@ -15,6 +15,7 @@
 #rec6576645801 [data-elem-id="1796552165992"] .tn-atom__button-content {
   z-index: 1;
   border-radius: inherit;
+  opacity: var(--point-hero-cta-progress, 1);
 }
 
 #rec6576645801 [data-elem-id="1796552165992"] .tn-atom__button-text {
@@ -27,8 +28,8 @@
   inset: 0;
   border-radius: inherit;
   clip-path: inset(0 round var(--point-hero-button-radius));
-  background: rgb(255 255 255 / 10%) !important;
-  backdrop-filter: blur(var(--point-hero-button-blur));
+  background: rgb(255 255 255 / calc(.1 * var(--point-hero-cta-progress, 1))) !important;
+  backdrop-filter: blur(calc(var(--point-hero-button-blur) * var(--point-hero-cta-progress, 1)));
   pointer-events: none;
 }
 
@@ -42,6 +43,45 @@
 
 #rec6580812501 .t396__artboard {
   overflow: clip !important;
+  min-height: 100svh;
+  height: max(100svh, var(--point-form-min-height, 0px)) !important;
+}
+
+#rec6580812501 .t396__artboard > :is(.t396__carrier, .t396__filter) { height: 100% !important; }
+#rec6580812501 .t396__artboard > :is([data-elem-type="text"], [data-elem-type="form"]) {
+  translate: 0 var(--point-form-shift, 0px);
+}
+
+.point-form-artwork {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.point-form-artwork > div { position: absolute; }
+.point-form-artwork img { display: block; max-width: none; }
+
+.point-form-artwork-ready :is([data-elem-id="1796561108907"], [data-elem-id="1796561109329"],
+  [data-elem-id="1796561109751"], [data-elem-id="1796561110043"], [data-elem-id="1796561110395"],
+  [data-elem-id="1796561110658"], [data-elem-id="1796561110924"], [data-elem-id="1796561111191"]) {
+  display: none !important;
+}
+
+.point-form-artwork--branch-desktop-left { bottom: 0; left: 0; }
+.point-form-artwork--branch-desktop-right { top: 0; right: 0; }
+.point-form-artwork--decoration-desktop-left { top: -7.6%; left: -10.93%; }
+.point-form-artwork--decoration-desktop-right { top: 65.52%; right: -293px; }
+.point-form-artwork--branch-mobile-right { bottom: 0; right: 0; }
+.point-form-artwork--decoration-mobile-left { bottom: -130px; left: -99px; }
+.point-form-artwork--decoration-mobile-right { top: -106px; left: 185px; rotate: -127.68deg; }
+
+@media (min-width: 640px) {
+  .point-form-artwork > [class*="-mobile-"] { display: none; }
+}
+
+@media (max-width: 639px) {
+  .point-form-artwork > [class*="-desktop-"] { display: none; }
 }
 
 @media (min-width: 640px) {

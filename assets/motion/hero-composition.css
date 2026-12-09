@@ -38,6 +38,13 @@
   position: relative;
 }
 
+.point-intro--active::after {
+  content: "";
+  display: block;
+  height: clamp(72px, 12svh, 120px);
+}
+
+
 .point-intro--active > :is(#rec6576645801, #rec6580571501) .t396__artboard {
   background-color: transparent !important;
 }
@@ -101,7 +108,9 @@
 }
 
 .point-intro--active > #rec6580812501 {
-  position: relative;
+  position: sticky;
+  top: 0;
+  min-height: var(--point-intro-height);
   z-index: 2;
 }
 

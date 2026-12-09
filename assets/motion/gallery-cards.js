@@ -5,6 +5,13 @@
   const originalLobbyPhoto = 'https://raw.githubusercontent.com/MyCode07/Point-codex/c3383906d6cb55ec3722c0f2c3aad8bc81489b0d/assets/comfort/lobby-side-a.jpg';
 
   const slideRole = '[data-group-organism-role-value="slider-slide"]';
+  const comfortHeadings = [
+    'Дизайнерское лобби\nс мягкой зоной ожидания',
+    'Буккроссинг',
+    'Сквозные проходы',
+    'Безбарьерная среда',
+  ];
+  const comfortDescription = 'Должно быть предусмотрено текстовое описание зон (входная группа, колясочные, переговорная)';
   const fullScreenImages = {
     rec6582701801: [
       null,
@@ -98,7 +105,10 @@
       const hadSlide = current !== -1;
       current = index;
       carousel.dataset.pointSlide = String(index);
-      const parts = copies[index].map((source, part) => {
+      const parts = comfort ? [
+        Object.assign(document.createElement('h3'), { textContent: comfortHeadings[index] }),
+        Object.assign(document.createElement('p'), { textContent: comfortDescription }),
+      ] : copies[index].map((source, part) => {
         const node = document.createElement(part ? 'p' : 'h3');
         node.innerHTML = source.innerHTML;
         return node;

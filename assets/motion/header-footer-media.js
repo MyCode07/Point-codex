@@ -16,74 +16,123 @@
     image.src = url;
   }
 
-  function keepMenuScroll(menu) {
+  function initMenu() {
     const root = document.documentElement;
-    const focus = menu.focus.bind(menu);
-    let position;
-    let openTimeout;
-    let closeTimeout;
+    const header = document.getElementById('rec6581015701');
+    const opener = header?.querySelector('a[href="#point-menu"]');
+    const label = opener?.querySelector('.tn-atom__button-text');
+    const original = document.getElementById('rec6589679301');
+    if (!label || !original) return;
 
-    function release() {
-      window.clearTimeout(closeTimeout);
-      root.classList.remove('point-menu-closing');
-      position = undefined;
+    const menu = document.createElement('div');
+    menu.className = 'point-menu';
+    menu.inert = true;
+    menu.innerHTML = `
+      <div class="point-menu-backdrop"></div>
+      <nav class="point-menu-panel" id="point-menu-panel" aria-label="Разделы сайта">
+        <div class="point-menu-links"></div>
+        <div class="point-menu-social"></div>
+        <div class="point-menu-offer">
+          <img class="point-menu-photo" src="${poster}" alt="">
+          <img class="point-menu-character" src="${menuCharacter}" alt="">
+          <div><p>Квартиры в <em>обжитом</em> районе<br>от 3 млн.</p>
+            <button class="point-menu-callback" type="button" aria-haspopup="dialog">Заказать звонок</button>
+          </div>
+        </div>
+      </nav>`;
+    const items = menu.querySelector('.point-menu-links');
+    for (const link of original.querySelectorAll('a[href^="#rec"]')) {
+      if (link.classList.contains('tn-atom') || !link.textContent.trim()) continue;
+      const item = document.createElement('a');
+      item.href = link.getAttribute('href');
+      item.textContent = link.textContent.trim();
+      items.append(item);
+    }
+    if (!items.children.length) return;
+    const socials = menu.querySelector('.point-menu-social');
+    for (const [id, url, name] of [
+      ['1796585491946', 'https://vk.com/dk.ludi', 'ВКонтакте'],
+      ['1796585492975', 'https://t.me/dk_ludi', 'Telegram'],
+    ]) {
+      const icon = original.querySelector(`[data-elem-id="${id}"] img`);
+      if (!icon) continue;
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('aria-label', name);
+      const img = document.createElement('img');
+      img.src = icon.dataset.original || icon.src;
+      img.alt = '';
+      link.append(img);
+      socials.append(link);
+    }
+    const glyph = document.createElement('span');
+    glyph.className = 'point-menu-glyph';
+    glyph.setAttribute('aria-hidden', 'true');
+    glyph.append(document.createElement('span'), document.createElement('span'));
+    label.before(glyph);
+    opener.classList.add('point-menu-toggle');
+    opener.href = '#point-menu-panel';
+    opener.setAttribute('role', 'button');
+    opener.setAttribute('aria-controls', 'point-menu-panel');
+    opener.setAttribute('aria-expanded', 'false');
+    document.body.append(menu);
+    root.classList.add('point-custom-menu');
+
+    function positionPanel() {
+      const bottoms = [...header.querySelectorAll('a, img')]
+        .map((node) => node.getBoundingClientRect()).filter((box) => box.height && box.bottom > 0);
+      const bottom = Math.max(opener.getBoundingClientRect().bottom, ...bottoms.map((box) => box.bottom));
+      menu.style.setProperty('--point-menu-top', `${Math.ceil(bottom + 16)}px`);
     }
 
-    menu.focus = (options) => focus({ ...options, preventScroll: true });
+    function setOpen(open, restoreFocus = true) {
+      positionPanel();
+      root.classList.toggle('point-menu-open', open);
+      menu.inert = !open;
+      opener.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Закрыть' : 'Меню';
+      if (open) document.dispatchEvent(new Event('point:menu-open'));
+      else if (restoreFocus) opener.focus({ preventScroll: true });
+    }
 
-    const backdrop = menu.parentElement.querySelector('.t-popup__bg');
-    backdrop?.addEventListener('click', (event) => {
-      if (event.target === backdrop && menu.classList.contains('t-popup_show')) {
-        menu.querySelector('a[href="#closepopup"]')?.click();
+    window.addEventListener('click', (event) => {
+      if (!opener.contains(event.target) || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      setOpen(menu.inert);
+    }, true);
+    menu.querySelector('.point-menu-backdrop').addEventListener('click', () => setOpen(false));
+    menu.querySelector('.point-menu-callback').addEventListener('click', () => {
+      setOpen(false);
+      document.dispatchEvent(new CustomEvent('point:menu-callback', { detail: opener }));
+    });
+    opener.addEventListener('keydown', (event) => {
+      if (event.key === ' ') { event.preventDefault(); opener.click(); }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (menu.inert) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setOpen(false);
+      }
+      if (event.key === 'Tab') {
+        const controls = [...header.querySelectorAll('a'), ...menu.querySelectorAll('a, button')]
+          .filter((control) => control.getBoundingClientRect().width > 0);
+        const active = controls.indexOf(document.activeElement);
+        const next = (active + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
+        event.preventDefault();
+        controls[next]?.focus({ preventScroll: true });
       }
     });
-
-    function restore() {
-      if (!position || (window.scrollX === position.left && window.scrollY === position.top)) return;
-      window.scrollTo({ ...position, behavior: 'instant' });
-    }
-
-    function sync() {
-      window.clearTimeout(openTimeout);
-      const open = menu.classList.contains('t-popup_show');
-      root.classList.toggle('point-menu-open', open);
-      restore();
-      if (!open && position) {
-        root.classList.add('point-menu-closing');
-        window.clearTimeout(closeTimeout);
-        closeTimeout = window.setTimeout(() => {
-          restore();
-          release();
-        }, 650);
+    document.addEventListener('point:menu-navigate', () => setOpen(false, false));
+    document.addEventListener('focusin', (event) => {
+      if (!menu.inert && !menu.contains(event.target) && !header.contains(event.target)) {
+        opener.focus({ preventScroll: true });
       }
-    }
-
-    document.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const opener = event.target.closest?.('#rec6581015701 a[href="#point-menu"]');
-      if (!opener || menu.classList.contains('t-popup_show')) return;
-      release();
-      position = { left: window.scrollX, top: window.scrollY };
-      root.classList.add('point-menu-open');
-      document.dispatchEvent(new Event('point:menu-open'));
-      window.clearTimeout(openTimeout);
-      openTimeout = window.setTimeout(sync, 1500);
-    }, true);
-
-    document.addEventListener('point:menu-navigate', release);
-
-    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
-      window.addEventListener(type, () => {
-        if (root.classList.contains('point-menu-closing')) release();
-      }, { passive: true, capture: true });
-    }
-
-    window.addEventListener('scroll', () => {
-      restore();
-    }, { passive: true });
-    new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['class'] });
-    sync();
+    });
+    window.addEventListener('resize', positionPanel, { passive: true });
   }
+
 
   function init() {
     const presentation = document.querySelector('#rec6581157301 [data-elem-id="1796561832578"] .tn-atom');
@@ -130,8 +179,7 @@
       syncCat();
     }
 
-    const menu = document.querySelector('#rec6589850401 [data-tooltip-hook="#point-menu"]');
-    if (menu) keepMenuScroll(menu);
+    initMenu();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
