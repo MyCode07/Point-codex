@@ -1,3 +1,7 @@
+:is(a[href], button, [role="button"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, [aria-disabled="true"]) {
+  cursor: pointer;
+}
+
 html.point-contact-open {
   overflow: hidden;
   overscroll-behavior: none;
