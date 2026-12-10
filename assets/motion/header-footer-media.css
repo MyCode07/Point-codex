@@ -442,3 +442,5 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
     border-radius: 0 !important;
   }
 }
+
+#rec6581015701 .point-header-home { display: block; width: 100%; height: 100%; }

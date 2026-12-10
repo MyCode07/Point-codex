@@ -133,6 +133,12 @@
   width: clamp(104px, 15.625vw, 300px);
   height: auto;
   visibility: hidden;
-  transform: translate(-50%, calc(-70.13% + 5px));
+  transform: translate(-50%, calc(-79.8% + 5px));
   pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  .point-intro--active.point-intro--form-in > #rec6580571501 {
+    clip-path: inset(0 0 max(0px, calc(100% - var(--point-form-edge, 100%))) 0);
+  }
 }

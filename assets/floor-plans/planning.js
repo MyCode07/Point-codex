@@ -65,9 +65,6 @@
     gallery.tabIndex = 0;
     const drawing = document.createElement('div');
     drawing.className = 'point-plan-drawing';
-    const caption = document.createElement('div');
-    caption.className = 'point-plan-caption';
-    caption.textContent = 'Демонстрационная планировка';
     const counter = document.createElement('output');
     counter.className = 'point-plan-counter';
     counter.setAttribute('aria-live', 'polite');
@@ -96,7 +93,7 @@
     const next = arrow('next', 'Следующая планировка');
     const status = document.createElement('div');
     status.className = 'point-plan-status';
-    status.append(caption, counter);
+    status.append(counter);
     gallery.append(drawing, prev, next, status);
     image.append(gallery);
     image.classList.add('point-plan-image');

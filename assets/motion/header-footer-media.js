@@ -145,6 +145,26 @@
 
 
   function init() {
+    const logos = document.querySelectorAll(
+      '#rec6581015701 :is([data-elem-id="1796561453942"], [data-elem-id="1796561454289"]) .tn-atom',
+    );
+    for (const logo of logos) {
+      if (logo.closest('a')) continue;
+      const link = document.createElement('a');
+      link.className = 'point-header-home';
+      link.href = '/';
+      link.setAttribute('aria-label', 'На главную');
+      logo.before(link);
+      link.append(logo);
+    }
+
+    const parrotUrl = 'https://static.tildacdn.com/tila3766-3066-4430-b138-613762336533/Point_Parrot_04_Flig.gif';
+    for (const selector of [
+      '#rec6581628901 [data-elem-id="1796562887899"] img',
+      '#rec6585458701 [data-elem-id="1796572912161"] img',
+      '.point-intro__bird',
+    ]) useImage(selector, parrotUrl);
+
     const presentation = document.querySelector('#rec6581157301 [data-elem-id="1796561832578"] .tn-atom');
     if (presentation) {
       for (const [state, src] of Object.entries(presentationBirds)) {

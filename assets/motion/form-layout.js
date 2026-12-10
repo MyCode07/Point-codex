@@ -39,10 +39,10 @@
       mobile.append(...heading.childNodes);
       const desktop = document.createElement('span');
       desktop.className = 'point-discount-title-desktop';
-      desktop.innerHTML = 'Выберите свою точку<br>на карте со <span class="point-discount-title-emphasis">скидкой<br>до 3,3 млн. руб.</span>';
+      desktop.innerHTML = 'Выберите свою точку<br>на карте <span class="point-discount-title-emphasis">со скидкой<br>до 3,3 млн. руб.</span>';
       const compact = document.createElement('span');
       compact.className = 'point-discount-title-compact';
-      compact.innerHTML = 'Выберите свою точку<br>на карте со скидкой<br>до 3,3 млн. руб.';
+      compact.innerHTML = 'Выберите свою точку<br>на карте <span class="point-discount-title-emphasis">со скидкой<br>до 3,3 млн. руб.</span>';
       heading.append(mobile, compact, desktop);
       discount.classList.add('point-discount-title-ready');
     }

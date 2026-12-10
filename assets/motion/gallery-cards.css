@@ -334,3 +334,19 @@
 @media (max-width: 639px) {
   :is(#rec6582701801, #rec6585118001) .point-stationary-copy { min-height: 46px; }
 }
+
+#rec6583464201 .point-stationary-copy p { font-size: 18px; line-height: 1.2; }
+
+:is(#rec6582701801, #rec6585118001) .point-stationary-arrow,
+#rec6584241801 .point-plan-arrow,
+#rec6586161101 .point-amenity-nav button { background-color: transparent; }
+
+@media (max-width: 639px) {
+  :is(#rec6582701801, #rec6585118001) .point-stationary-caption { text-align: center; }
+  #rec6583464201 [data-elem-id="1796567672551"] { top: -50px !important; }
+  #rec6583464201 [data-elem-id="1796567675750"] { top: 220px !important; }
+  #rec6583464201 [data-elem-id="1796567677299"] { top: 334px !important; }
+  #rec6583464201 .point-stationary-slider { top: 503px !important; }
+  #rec6583464201 .point-stationary-controls { bottom: calc(100% + 74px); }
+  #rec6583464201 .t396__artboard { height: 1110px !important; }
+}

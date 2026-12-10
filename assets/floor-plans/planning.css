@@ -142,11 +142,6 @@
   text-anchor: middle;
 }
 
-.point-plan-caption {
-  text-align: center;
-  font-size: 12px;
-}
-
 .point-plan-counter {
   text-align: center;
   font-size: 14px;
@@ -294,7 +289,7 @@
   line-height: 16px;
 }
 
-#rec6584241801 :is(.point-plan-caption, .point-plan-counter) { font-size: inherit; line-height: inherit; }
+#rec6584241801 .point-plan-counter { font-size: inherit; line-height: inherit; }
 #rec6584241801 .point-plan-arrow { top: calc(var(--point-plan-drawing-height) / 2); }
 
 @media (max-width: 639px) {
@@ -372,4 +367,15 @@
     [data-elem-id="1796570081627"]) { top: 1134px !important; }
   #rec6584241801 [data-elem-id="1796570082637"] { top: 1160px !important; }
   #rec6584241801 [data-elem-id="1796570001949"] { top: 1214px !important; width: 232px !important; left: calc(50% - 116px) !important; }
+}
+
+@media (max-width: 639px) {
+  #rec6584241801 [data-elem-id="1796570141097"] {
+    top: -50px !important;
+    clip-path: inset(50px 0 0);
+  }
+
+  #rec6584241801 [data-elem-id="1796570142134"] {
+    clip-path: inset(0 0 48px);
+  }
 }

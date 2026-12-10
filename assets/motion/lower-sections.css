@@ -2,7 +2,7 @@
   --point-finishing-bird-width: clamp(146px, 15.625vw, 300px);
   --point-finishing-bird-center: -4px;
   width: var(--point-finishing-bird-width) !important;
-  height: calc(var(--point-finishing-bird-width) * 308 / 300) !important;
+  height: calc(var(--point-finishing-bird-width) * 916 / 1002) !important;
   left: calc(50% - var(--point-finishing-bird-width) / 2 + var(--point-finishing-bird-center)) !important;
 }
 
@@ -106,4 +106,47 @@
   #rec6589402801 [data-elem-id="1796584474999"] { left: -40px !important; }
   #rec6586161101 [data-elem-id="1796578111662"],
   #rec6589402801 [data-elem-id="1796584475552"] { inset: 0 -39px auto auto !important; }
+}
+
+@media (max-width: 639px) {
+  #rec6588865901 :is(.t396__artboard, .t396__carrier, .t396__filter,
+    [data-elem-id="1796582895000"], [data-elem-id="1796582896279"],
+    [data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) { height: 100svh !important; }
+
+  #rec6588865901 :is([data-elem-id="1796582945625"], [data-elem-id="1796582950710"]) {
+    top: auto !important;
+    bottom: 20px !important;
+  }
+
+  #rec6588865901 :is([data-elem-id="1796582940579"], [data-elem-id="1796582941513"]) {
+    left: var(--point-apartment-branch-left) !important;
+    clip-path: inset(0 var(--point-apartment-branch-crop, 51px) 0 0);
+    overflow: hidden;
+  }
+
+  #rec6588865901 :is([data-elem-id="1796582940579"], [data-elem-id="1796582941513"]) .tn-atom {
+    display: block;
+    height: 100%;
+  }
+
+  #rec6588865901 :is([data-elem-id="1796582940579"], [data-elem-id="1796582941513"]) img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+}
+
+@media (max-width: 639px) {
+  #rec6588865901 .t396__artboard { padding-bottom: 0 !important; }
+
+  #rec6588865901 :is([data-elem-id="1796582940579"], [data-elem-id="1796582941513"]),
+  #rec6588865901 :is([data-elem-id="1796582940579"], [data-elem-id="1796582941513"]) .tn-atom {
+    display: block !important;
+    height: 200px !important;
+  }
+
+  #rec6588865901 :is([data-elem-id="1796582940579"], [data-elem-id="1796582941513"]) img {
+    display: block;
+    height: 100% !important;
+  }
 }

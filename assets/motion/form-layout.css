@@ -326,3 +326,9 @@
     width: 100% !important;
   }
 }
+
+#rec6580812501 .point-discount-title-emphasis { color: #fff; }
+
+@media (min-width: 640px) and (max-width: 1199px) {
+  #rec6580812501 [data-elem-id="1796560923878"] .tn-atom { color: #fff !important; }
+}

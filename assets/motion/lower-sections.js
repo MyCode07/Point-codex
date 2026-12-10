@@ -4,8 +4,8 @@
     const bird = finishing?.querySelector('[data-elem-id="1796572912161"]');
     const card = finishing?.querySelector('[data-elem-id="1796572908753"]');
     if (bird && card) {
-      // The feet in the original 1030 px GIF end at rows 767–769.
-      const feet = 769 / 1030;
+      // The original parrot GIF uses 916 px including transparent padding.
+      const feet = 731 / 916;
       const alignBird = () => {
         const image = bird.getBoundingClientRect();
         const edge = card.getBoundingClientRect().top;
@@ -18,6 +18,31 @@
       observer.observe(bird);
       observer.observe(card);
       alignBird();
+    }
+
+    const apartments = document.querySelector('#rec6588865901 .t396__artboard');
+    const panels = [
+      ['1796582895000', '1796582940579'],
+      ['1796582896279', '1796582941513'],
+    ];
+    if (apartments) {
+      const layoutBranches = () => {
+        if (window.innerWidth >= 640) return;
+        const board = apartments.getBoundingClientRect();
+        const zoom = board.width / apartments.offsetWidth || 1;
+        for (const [background, artwork] of panels) {
+          const panel = apartments.querySelector('[data-elem-id="' + background + '"]');
+          const branch = apartments.querySelector('[data-elem-id="' + artwork + '"]');
+          if (!panel || !branch) continue;
+          const box = panel.getBoundingClientRect();
+          const offset = Math.max(0, box.width / zoom - 111);
+          const left = (box.left - board.left) / zoom + apartments.scrollLeft + offset;
+          branch.style.setProperty('--point-apartment-branch-left', left + 'px');
+          branch.style.setProperty('--point-apartment-branch-crop', '51px');
+        }
+      };
+      new ResizeObserver(layoutBranches).observe(apartments);
+      layoutBranches();
     }
 
     const benefitLists = document.querySelectorAll(

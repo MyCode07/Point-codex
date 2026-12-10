@@ -108,9 +108,9 @@
             opacity: 0, y: 24, duration: .52, ease: 'power2.out',
             clearProps: 'opacity,transform', immediateRender: false,
           }, '<')
-          .fromTo(heroButton, { '--point-hero-cta-progress': 0, y: 24 }, {
-            '--point-hero-cta-progress': 1, y: 0, duration: .52, ease: 'power2.out',
-            clearProps: 'transform,--point-hero-cta-progress', immediateRender: false,
+          .fromTo(heroButton, { '--point-hero-cta-progress': 0 }, {
+            '--point-hero-cta-progress': 1, duration: .52, ease: 'power2.out',
+            clearProps: '--point-hero-cta-progress', immediateRender: false,
           }, '<')
           .call(() => root.classList.remove('point-presentation-entering'), [], '<0.6');
       }
@@ -303,6 +303,8 @@
 
       const heroTop = hero.getBoundingClientRect().top;
       const formTop = form.getBoundingClientRect().top;
+      const cardTop = advantages.getBoundingClientRect().top;
+      scene.style.setProperty('--point-form-edge', Math.max(0, formTop - cardTop) + 'px');
       const copyProgress = clamp(-heroTop / Math.min(350, viewportHeight * 0.39));
       const formProgress = clamp(1 - formTop / viewportHeight);
       const radius = maxRadius * clamp(formTop / (viewportHeight * (520 / 960)));
