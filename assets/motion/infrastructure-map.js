@@ -1,11 +1,22 @@
 (() => {
-  const mapImageUrl = 'https://static.tildacdn.com/tila6137-3338-4639-a362-626231376565/blob.svg';
+  const mapImageUrl = 'https://static.tildacdn.com/tila6239-3033-4835-b633-383234343966/point-infrastructure.svg';
   const categories = [
-    'Все категории (60)', 'Школы (10)', 'Детские сады (10)', 'Магазины (22)',
-    'Больницы (6)', 'Спортзалы (8)', 'Парки (4)',
+    ['', 'Все категории (118)'],
+    ['schools', 'Учебные заведения (3)'],
+    ['kindergartens', 'Детские сады (26)'],
+    ['parks', 'Парки (18)'],
+    ['shops', 'Магазины (14)'],
+    ['hospitals', 'Больницы (7)'],
+    ['sports', 'Спортивные объекты (8)'],
+    ['leisure', 'Объекты досуга (2)'],
   ];
 
   function init() {
+    for (const preview of document.querySelectorAll('#rec6581430401 img[data-original*="history-map"], #rec6581430401 img[data-original*="point-infrastructure"]')) {
+      preview.dataset.original = mapImageUrl;
+      preview.src = mapImageUrl;
+    }
+
     const triggers = [...document.querySelectorAll('#rec6581430401 a[href="#point-map"]')];
     if (!triggers.length) return;
 
@@ -14,67 +25,127 @@
     dialog.setAttribute('aria-label', 'Инфраструктура района');
     dialog.innerHTML = `
       <div class="point-map-view" tabindex="0" role="region" aria-label="Карта района">
-        <img class="point-map-image" width="2402" height="2187" alt="Карта инфраструктуры района жилого комплекса Пойнт" draggable="false">
       </div>
       <button class="point-map-close" type="button" aria-label="Закрыть карту" autofocus></button>
-      <fieldset class="point-map-categories" aria-label="Категории инфраструктуры"></fieldset>
+      <fieldset id="point-map-categories" class="point-map-categories" aria-label="Категории инфраструктуры"></fieldset>
+      <button class="point-map-filter-toggle" type="button" aria-controls="point-map-categories" aria-expanded="false">
+        <span>Все категории</span>
+      </button>
       <p class="point-map-error" role="status" hidden>Не удалось загрузить карту.</p>`;
     document.body.append(dialog);
 
     const viewport = dialog.querySelector('.point-map-view');
-    const image = dialog.querySelector('.point-map-image');
+    let image;
+    let loading;
+    let groups = [];
+    let selected = '';
     const close = dialog.querySelector('.point-map-close');
     const categoryGroup = dialog.querySelector('.point-map-categories');
+    const filterToggle = dialog.querySelector('.point-map-filter-toggle');
+    const filterLabel = filterToggle.querySelector('span');
+    const mobileLayout = matchMedia('(max-width: 639px)');
     const error = dialog.querySelector('.point-map-error');
     let trigger;
     let scrollPosition;
     let drag;
     let centered = false;
 
-    for (const [index, name] of categories.entries()) {
+    for (const [id, name] of categories) {
       const label = document.createElement('label');
       const radio = document.createElement('input');
       const caption = document.createElement('span');
       radio.type = 'radio';
       radio.name = 'point-map-category';
-      radio.checked = index === 0;
+      radio.value = id;
+      radio.checked = id === '';
       caption.textContent = name;
       label.append(radio, caption);
       categoryGroup.append(label);
     }
+    function showFilters(open) {
+      dialog.classList.toggle('point-map-categories-open', open);
+      filterToggle.setAttribute('aria-expanded', String(open));
+      categoryGroup.inert = mobileLayout.matches && !open;
+    }
+
+    filterToggle.addEventListener('click', () => {
+      const open = filterToggle.getAttribute('aria-expanded') !== 'true';
+      showFilters(open);
+      if (open) categoryGroup.querySelector(':checked')?.focus({ preventScroll: true });
+    });
+    mobileLayout.addEventListener('change', () => showFilters(false));
+    showFilters(false);
+
     categoryGroup.addEventListener('change', (event) => {
+      selected = event.target.value;
+      filterMarkers();
       const label = event.target.closest('label');
-      label?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (mobileLayout.matches) {
+        filterLabel.textContent = (label?.textContent || '').replace(/\s*\(\d+\)$/, '');
+        showFilters(false);
+        filterToggle.focus({ preventScroll: true });
+      } else {
+        label?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
     });
 
     function centerMap() {
-      error.hidden = true;
-      if (!dialog.open || centered) return;
+      if (!image || !dialog.open || centered) return;
       const width = viewport.clientWidth;
       const height = viewport.clientHeight;
       const artwork = image.getBoundingClientRect();
       const narrow = width < 640;
       viewport.scrollTo({
         left: narrow ? artwork.width * .78 - width / 2 : artwork.width - width,
-        top: narrow ? artwork.height * .61 - height / 2 : artwork.height * (856 / 2186.821),
+        top: narrow ? artwork.height * .554 - height / 2 : artwork.height * (620 / 2200),
       });
       centered = true;
     }
 
-    image.addEventListener('load', centerMap);
-    image.addEventListener('error', () => {
-      error.hidden = false;
-      image.removeAttribute('src');
-    });
+    function filterMarkers() {
+      for (const group of groups) {
+        group.classList.toggle('point-map-marker-hidden', Boolean(selected) && group.dataset.pointMapGroup !== selected);
+      }
+    }
+
+    function loadMap() {
+      if (image || loading) return;
+      error.hidden = true;
+      loading = fetch(mapImageUrl).then((response) => {
+        if (!response.ok) throw new Error('Map request failed');
+        return response.text();
+      }).then((markup) => {
+        const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
+        const svg = doc.documentElement;
+        if (svg.localName !== 'svg' || svg.querySelector('script, foreignObject')) throw new Error('Invalid map SVG');
+        const layers = [...svg.querySelectorAll('[data-point-map-group]')];
+        if (layers.length !== 11) throw new Error('Map marker groups are missing');
+        svg.classList.add('point-map-image');
+        svg.setAttribute('aria-hidden', 'true');
+        image = svg;
+        groups = layers;
+        filterMarkers();
+        viewport.append(image);
+        centerMap();
+      }).catch(() => {
+        error.hidden = false;
+      }).finally(() => {
+        loading = undefined;
+      });
+    }
 
     close.addEventListener('click', () => dialog.close());
     window.addEventListener('keydown', (event) => {
       if (!dialog.open || event.key !== 'Escape') return;
       event.preventDefault();
       event.stopPropagation();
-      dialog.close();
+      if (filterToggle.getAttribute('aria-expanded') === 'true') {
+        showFilters(false);
+        filterToggle.focus({ preventScroll: true });
+      } else dialog.close();
     }, true);
     dialog.addEventListener('close', () => {
+      showFilters(false);
       document.documentElement.classList.remove('point-map-open');
       window.scrollTo(scrollPosition.left, scrollPosition.top);
       trigger.setAttribute('aria-expanded', 'false');
@@ -93,8 +164,8 @@
         dialog.showModal();
         document.documentElement.classList.add('point-map-open');
         trigger.setAttribute('aria-expanded', 'true');
-        if (!image.hasAttribute('src')) image.src = mapImageUrl;
-        else if (image.complete && image.naturalWidth) centerMap();
+        if (!image) loadMap();
+        else centerMap();
       });
     }
 
