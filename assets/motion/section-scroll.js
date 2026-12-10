@@ -216,7 +216,11 @@
           if (intro) return intro.classList.contains('point-intro--hide-presentation');
         }
         const { top, bottom } = section.getBoundingClientRect();
-        return top <= 0 && bottom > 0;
+        const fillsMobileScreen = window.innerWidth < 640
+          && (section === history?.section || section.id === 'rec6588865901');
+        const header = fillsMobileScreen ? document.querySelector('#rec6581015701 .t396__artboard') : null;
+        const threshold = header ? Math.max(0, header.getBoundingClientRect().bottom) + 1 : 0;
+        return top <= threshold && bottom > threshold;
       }) || coversPageContent();
 
       for (const [artboard, left] of positions) {
