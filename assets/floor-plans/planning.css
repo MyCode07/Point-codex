@@ -334,3 +334,42 @@
 @media (min-width: 1200px) {
   #rec6584241801 { --point-plan-drawing-height: 350px; }
 }
+
+@media (max-width: 639px) {
+  #rec6584241801 .t396__artboard { height: 1280px !important; }
+  #rec6584241801 [data-elem-id="1796569924706"] { height: 640px !important; }
+  #rec6584241801 [data-elem-id="1796569926992"] { top: 177px !important; }
+  #rec6584241801 [data-elem-id="1796569928437"] { top: 291px !important; }
+
+  #rec6584241801 [data-elem-id="1796569926439"] {
+    inset: 409px auto auto 16px !important;
+    width: 186px !important;
+    height: 200px !important;
+  }
+
+  #rec6584241801 :is([data-elem-id="1796570141097"], [data-elem-id="1796570142134"]) {
+    width: 162px !important;
+    height: 200px !important;
+  }
+  #rec6584241801 [data-elem-id="1796570141097"] { inset: 0 auto auto -40px !important; }
+  #rec6584241801 [data-elem-id="1796570142134"] { inset: 488px -50px auto auto !important; }
+
+  #rec6584241801 [data-elem-id="1796569995228"] { top: 767px !important; }
+  #rec6584241801 :is([data-elem-id="1796569996618"], [data-elem-id="1796569998588"],
+    [data-elem-id="1796570000314"]) { top: 805px !important; }
+
+  #rec6584241801 [data-elem-id="1796570003071"] { top: 771px !important; }
+  #rec6584241801 [data-elem-id="1796570003902"] { top: 796px !important; }
+  #rec6584241801 [data-elem-id="1796569929355"] { top: 855px !important; }
+  #rec6584241801 .point-plan-specs { top: 872px !important; justify-content: space-between; grid-template-columns: repeat(4, auto); }
+
+  #rec6584241801 [data-elem-id="1796569926715"] { top: 961px !important; }
+  #rec6584241801 .point-plan-gallery { width: min(328px, calc(100vw - 32px)); }
+  #rec6584241801 .point-plan-status { inset: auto 0 0; }
+  #rec6584241801 .point-plan-counter { background: #fff; }
+
+  #rec6584241801 :is([data-elem-id="1796570079760"], [data-elem-id="1796570080682"],
+    [data-elem-id="1796570081627"]) { top: 1134px !important; }
+  #rec6584241801 [data-elem-id="1796570082637"] { top: 1160px !important; }
+  #rec6584241801 [data-elem-id="1796570001949"] { top: 1214px !important; width: 232px !important; left: calc(50% - 116px) !important; }
+}

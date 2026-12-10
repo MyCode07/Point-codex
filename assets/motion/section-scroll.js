@@ -43,15 +43,18 @@
       const titleEnd = Math.max(0, ...titles.filter((title) => title.offsetWidth)
         .map((title) => (title.getBoundingClientRect().bottom - board.top) / zoom));
       const [x, y, width, height] = desktop ? [-139, 278, 545, 707] : [-51, 163, 200, 260];
-      const left = (orange.left - board.left) / zoom + artboard.scrollLeft + x * scale + 20 / zoom;
-      const minimumTop = Math.max(y * board.height / (desktop ? 960 : 586) / zoom, desktop ? 0 : titleEnd + 10);
+      const left = (orange.left - board.left) / zoom + artboard.scrollLeft + x * scale + (desktop ? 20 / zoom : 0);
+      // The source GIF has transparent margins above and below the character.
+      const head = 214 / 1200;
+      const feet = 1000 / 1200;
+      const storyTop = (story.top - board.top) / zoom;
+      const minimumTop = desktop ? 0 : Math.max(y * scale, titleEnd + 10 - height * scale * head);
       const available = desktop
         ? (story.left - board.left) / zoom + artboard.scrollLeft - left - 16
-        : (story.top - board.top) / zoom - minimumTop - 10;
+        : (storyTop - minimumTop - 10) / feet;
       const fittedScale = Math.max(0, Math.min(scale, available / (desktop ? width : height)));
       artboard.parentElement.style.setProperty('--point-artwork-left', left + 'px');
-      const feet = 1000 / 1200;
-      const top = (story.bottom - board.top) / zoom - height * fittedScale * feet;
+      const top = desktop ? (story.bottom - board.top) / zoom - height * fittedScale * feet : minimumTop;
       artboard.parentElement.style.setProperty('--point-artwork-top', top + 'px');
       artboard.parentElement.style.setProperty('--point-artwork-width', width * fittedScale + 'px');
       artboard.parentElement.style.setProperty('--point-artwork-height', height * fittedScale + 'px');
@@ -102,6 +105,7 @@
     let priorInert = false;
     let historyOverlay;
     let horizontalTweens = [];
+    let horizontalGeometry;
 
     function fitHistoryHeadings() {
       if (!history || !historyHeadings.length) return;
@@ -138,7 +142,9 @@
       }
       fitHistoryHeadings();
       placeHistoryArtwork();
-      if (window.gsap && window.ScrollTrigger) {
+      const layout = tracks.map(({ distance, top, after }) => [distance, top, after]).join('|');
+      if (window.gsap && window.ScrollTrigger && layout !== horizontalGeometry) {
+        horizontalGeometry = layout;
         for (const tween of horizontalTweens) {
           tween.scrollTrigger.kill();
           tween.kill();

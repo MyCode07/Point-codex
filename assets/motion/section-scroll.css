@@ -53,6 +53,10 @@
 }
 
 @media (max-width: 639px) {
+  #rec6581430401 :is(.t396__artboard, .t396__carrier, .t396__filter, [data-elem-id="1796562490061"]) {
+    height: 100svh !important;
+  }
+
   .point-history-scene > #rec6581628901 { --point-architecture-start-offset: -140px; }
 }
 
@@ -105,7 +109,18 @@
 
 @media (max-width: 639px) {
   #rec6581430401 [data-elem-id="1796562500516"] {
-    margin-left: 80px;
-    width: calc(var(--point-history-panel-width, 360px) - 110px) !important;
+    margin-left: 2px;
+    top: 407px !important;
+    width: calc(var(--point-history-panel-width, 360px) - 40px) !important;
   }
+}
+
+@media (max-width: 639px) {
+  #rec6581430401 [data-elem-id="1796562499647"] {
+    top: 87px !important;
+    width: min(273px, calc(100vw - 32px)) !important;
+    margin-left: 2px;
+  }
+
+  #rec6581430401 [data-elem-id="1796562499647"] .tn-atom { font-size: 20px !important; line-height: 20px !important; }
 }

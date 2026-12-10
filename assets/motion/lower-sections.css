@@ -77,3 +77,33 @@
     height: 8px;
   }
 }
+
+@media (max-width: 639px) {
+  #rec6588865901 .point-apartment-benefits { justify-items: start; }
+  #rec6588865901 .point-apartment-benefits li {
+    align-items: start;
+    justify-content: start;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1;
+  }
+  #rec6588865901 .point-apartment-benefits li::before { margin-top: 3px; }
+}
+
+@media (max-width: 639px) {
+  #rec6588865901 :is([data-elem-id="1796582940579"], [data-elem-id="1796582941513"]),
+  #rec6586161101 :is([data-elem-id="1796578110493"], [data-elem-id="1796578111662"]),
+  #rec6589402801 :is([data-elem-id="1796584474999"], [data-elem-id="1796584475552"]) {
+    width: 162px !important;
+    height: 200px !important;
+  }
+
+  #rec6588865901 [data-elem-id="1796582940579"] { left: 209px !important; }
+  #rec6588865901 [data-elem-id="1796582941513"] {
+    left: calc(2 * (100vw - 40px) + 249px) !important;
+  }
+  #rec6586161101 [data-elem-id="1796578110493"],
+  #rec6589402801 [data-elem-id="1796584474999"] { left: -40px !important; }
+  #rec6586161101 [data-elem-id="1796578111662"],
+  #rec6589402801 [data-elem-id="1796584475552"] { inset: 0 -39px auto auto !important; }
+}

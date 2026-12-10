@@ -3,6 +3,25 @@
   const slide = '[data-group-organism-role-value="slider-slide"]';
 
   function init() {
+    const mobileTitles = [
+      ['6581628901', '1796562884574', 'Современная<br>архитектура<br>в знакомой среде', 'architecture'],
+      ['6581883801', '1796563474022', 'Место с которого<br>начинается<br>свое', 'curtain'],
+      ['6582701801', '1796565544784', 'Пространство,<br>где есть всему<br>свое место', 'yard'],
+    ];
+    for (const [id, layer, lines, name] of mobileTitles) {
+      const section = document.getElementById('rec' + id);
+      const title = section?.querySelector('[data-elem-id="' + layer + '"] .tn-atom');
+      if (!title) continue;
+      const original = document.createElement('span');
+      original.className = 'point-' + name + '-title-original';
+      original.append(...title.childNodes);
+      const compact = document.createElement('span');
+      compact.className = 'point-' + name + '-title-compact';
+      compact.innerHTML = lines;
+      title.append(original, compact);
+      section.classList.add('point-' + name + '-title-ready');
+    }
+
     const { gsap, ScrollTrigger } = window;
     if (!gsap || !ScrollTrigger) return;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

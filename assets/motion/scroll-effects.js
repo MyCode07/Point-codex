@@ -74,7 +74,7 @@
       if (!pinBox.width || !photoBox.width || !photoBox.height) return null;
 
       const imageHeight = Math.max(photoBox.height, height);
-      const distance = Math.round(Math.max(360, height * 1.05));
+      const distance = Math.round(window.innerWidth < 640 ? height * .45 : Math.max(360, height * 1.05));
       const fromScale = Math.min(pinBox.width / pinWidth, pinBox.height / pinHeight);
       const toScale = Math.max(photoBox.width / pinWidth, imageHeight / pinHeight) * 2.7;
       const fromX = pinBox.left - photoBox.left + pinBox.width / 2;
@@ -195,7 +195,7 @@
         const geometry = [distance, progress, photoTop, photo.height, boardHeight];
         if (lastGeometry && geometry.every((value, index) => Math.abs(value - lastGeometry[index]) < .01)) return;
         lastGeometry = geometry;
-        const edge = (photoTop + photo.height) * (1 - progress);
+        const edge = (window.innerWidth < 640 ? boardHeight : photoTop + photo.height) * (1 - progress);
         scene.style.setProperty('--point-curtain-travel', `${distance + Math.round(height * 1.05)}px`);
         scene.style.setProperty('--point-curtain-edge', edge + 'px');
         scene.style.setProperty('--point-curtain-cover', 100 * clamp((edge - photoTop) / Math.max(1, photo.height)) + '%');
