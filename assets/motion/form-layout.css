@@ -220,3 +220,109 @@
     left: calc(50% - 595px) !important;
   }
 }
+
+@media (max-width: 639px) {
+  :is(#rec6580812501, #rec6589254301) [data-elem-type="form"] {
+    left: 16px !important;
+    width: calc(100% - 32px) !important;
+    max-width: 420px;
+  }
+
+  #rec6580812501 .t396__artboard { --point-form-min-height: 640px !important; }
+  #rec6580812501 .t396__artboard > :is([data-elem-type="text"], [data-elem-type="form"]) { translate: none; }
+  #rec6580812501 [data-elem-id="1796560923009"] { top: 130px !important; }
+  #rec6580812501 [data-elem-type="form"] { top: 264px !important; }
+  #rec6589254301 [data-elem-id="1796560923009"] { top: 80px !important; }
+  #rec6589254301 [data-elem-type="form"] { top: 214px !important; }
+
+  #rec6589254301 .t396__artboard { min-height: 830px; }
+  #rec6589254301 [data-elem-id="1796584033932"] {
+    inset: 510px 16px auto auto !important;
+    width: min(272px, calc(100% - 32px)) !important;
+    height: 240px !important;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-form__inputsbox {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-form__inputsbox > * {
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-input-group_nm { margin-bottom: 8px !important; }
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-input-group_ph { margin-bottom: 30px !important; }
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-input-group_cb { margin-bottom: 30px !important; }
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-input:not([type="checkbox"]) {
+    box-sizing: border-box;
+    height: 50px !important;
+    padding-inline: 16px !important;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-checkbox__control {
+    display: grid !important;
+    grid-template-columns: 20px 146px;
+    padding: 0 !important;
+    align-items: center;
+    column-gap: 10px;
+    max-width: 176px;
+    min-height: 28px;
+    font-size: 12px !important;
+    line-height: 14px !important;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-checkbox__indicator {
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) button.t-submit {
+    width: 130px !important;
+    height: 50px !important;
+  }
+}
+
+.point-discount-title-compact { display: none; }
+
+@media (max-width: 639px) {
+  #rec6580812501.point-discount-title-ready .point-discount-title-mobile,
+  #rec6580812501.point-discount-title-ready [data-elem-id="1796560923878"] { display: none !important; }
+  #rec6580812501 .point-discount-title-compact { display: inline; }
+  #rec6589254301 [data-elem-id="1796560923878"] { top: 137px !important; }
+
+  #rec6589254301 [data-elem-id="1796584033932"] img {
+    width: 100% !important;
+    height: 240px !important;
+    object-fit: contain;
+  }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-checkbox__labeltext {
+    box-sizing: border-box;
+    width: 146px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 14px !important;
+    letter-spacing: -.2px;
+  }
+}
+
+@media (max-width: 639px) {
+  #rec6580812501 .point-form-artwork--branch-mobile-right { bottom: -10px; right: -56px; }
+  #rec6580812501 .point-form-artwork--branch-mobile-right img { width: 203px; height: 250px; }
+  #rec6580812501 .point-form-artwork--decoration-mobile-left { bottom: -130px; }
+  #rec6580812501 .point-discount-title-compact { font-size: 30px; line-height: 28px; }
+}
+
+@media (max-width: 639px) {
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .tn-atom__form { display: block !important; }
+
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog)
+    :is(.tn-atom__form, .t-form, .t-input-block, .t-input:not([type="checkbox"])) {
+    box-sizing: border-box;
+    max-width: none !important;
+    width: 100% !important;
+  }
+}

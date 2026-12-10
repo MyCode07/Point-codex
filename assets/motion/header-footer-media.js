@@ -84,6 +84,11 @@
     root.classList.add('point-custom-menu');
 
     function positionPanel() {
+      if (window.innerWidth < 640) {
+        const board = header.querySelector('.t396__artboard');
+        menu.style.setProperty('--point-menu-top', `${Math.round(board?.getBoundingClientRect().bottom || 57)}px`);
+        return;
+      }
       const bottoms = [...header.querySelectorAll('a, img')]
         .map((node) => node.getBoundingClientRect()).filter((box) => box.height && box.bottom > 0);
       const bottom = Math.max(opener.getBoundingClientRect().bottom, ...bottoms.map((box) => box.bottom));

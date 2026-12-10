@@ -21,6 +21,17 @@
       artboard.prepend(branches);
       artboard.classList.add('point-form-artwork-ready');
     }
+    const illustration = document.querySelector('template[data-point-contact-illustration]')?.content.querySelector('svg');
+    if (illustration) {
+      const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(illustration));
+      const mobile = document.querySelector('#rec6589254301 [data-elem-id="1796584033932"] img');
+      if (mobile) {
+        mobile.src = url;
+        mobile.dataset.original = url;
+      }
+      const popup = document.querySelector('#point-contact-dialog .point-contact-illustration source');
+      if (popup) popup.srcset = url;
+    }
     const heading = discount?.querySelector('[data-elem-id="1796560923009"] .tn-atom');
     if (heading) {
       const mobile = document.createElement('span');
@@ -29,7 +40,10 @@
       const desktop = document.createElement('span');
       desktop.className = 'point-discount-title-desktop';
       desktop.innerHTML = 'Выберите свою точку<br>на карте со <span class="point-discount-title-emphasis">скидкой<br>до 3,3 млн. руб.</span>';
-      heading.append(mobile, desktop);
+      const compact = document.createElement('span');
+      compact.className = 'point-discount-title-compact';
+      compact.innerHTML = 'Выберите свою точку<br>на карте со скидкой<br>до 3,3 млн. руб.';
+      heading.append(mobile, compact, desktop);
       discount.classList.add('point-discount-title-ready');
     }
 
