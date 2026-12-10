@@ -73,6 +73,7 @@ html.point-contact-open {
 }
 
 #point-contact-dialog h2 span { color: #a8b2eb; }
+#point-contact-dialog h2[tabindex="-1"]:focus { outline: none; }
 
 #point-contact-dialog .point-contact-form-slot > [data-elem-type="form"] {
   position: relative !important;
