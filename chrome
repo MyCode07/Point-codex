@@ -1,0 +1,1 @@
+& "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --remote-debugging-address=127.0.0.1 --remote-debugging-port=9224 "--user-data-dir=$env:LOCALAPPDATA\Codex\Point Chrome" "https://tilda.ru/page/?pageid=447172609&projectid=12386949#review-8"
