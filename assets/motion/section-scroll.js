@@ -7,6 +7,25 @@
     'rec6588865901',
   ];
 
+  function prepareBackgrounds() {
+    const backgrounds = document.querySelectorAll(
+      '#rec6581430401 [data-elem-id="1796562492706"], '
+      + '#rec6588865901 :is([data-elem-id="1796582897305"], [data-elem-id="1796582937547"]), '
+      + '#rec6589254301 [data-elem-id="1796584032468"]',
+    );
+    for (const layer of backgrounds) {
+      const image = layer.querySelector('img[data-original]');
+      if (!image?.dataset.original) continue;
+      layer.classList.remove('t-animate', 't396__elem--anim-hidden');
+      layer.removeAttribute('data-animate-style');
+      layer.removeAttribute('data-animate-sbs-event');
+      layer.classList.add('point-static-scroll-photo');
+      // Tilda's lazy loader can leave a horizontal slide at its 20 px preview.
+      image.classList.remove('t-img');
+      image.src = image.dataset.original;
+    }
+  }
+
   function initializeSliders() {
     const sliders = document.querySelectorAll('#allrecords [data-group-organism-role-value="slider"]');
     // Tilda loads the Zero Block and slider libraries asynchronously.
@@ -69,6 +88,7 @@
   }
 
   function init() {
+    prepareBackgrounds();
     initializeSliders();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const presentation = document.getElementById('rec6581157301');
@@ -111,8 +131,6 @@
     let presentationHidden = false;
     let priorInert = false;
     let historyOverlay;
-    let horizontalTweens = [];
-    let horizontalGeometry;
 
     function fitHistoryHeadings() {
       if (!history || !historyHeadings.length) return;
@@ -149,27 +167,6 @@
       }
       fitHistoryHeadings();
       placeHistoryArtwork();
-      const layout = tracks.map(({ distance, top, after }) => [distance, top, after]).join('|');
-      if (window.gsap && window.ScrollTrigger && layout !== horizontalGeometry) {
-        horizontalGeometry = layout;
-        for (const tween of horizontalTweens) {
-          tween.scrollTrigger.kill();
-          tween.kill();
-        }
-        horizontalTweens = tracks.filter(({ distance }) => distance > 0).map((track) =>
-          window.gsap.fromTo(track.artboard, { scrollLeft: 0 }, {
-            scrollLeft: track.distance,
-            ease: 'none',
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: track.section,
-              start: () => `top ${track.top}px`,
-              end: () => `+=${track.distance}`,
-              scrub: true,
-            },
-          }));
-        window.ScrollTrigger.refresh(true);
-      }
     }
 
     function updateHistoryOverlay() {
@@ -214,7 +211,7 @@
         measure();
       }
 
-      const positions = (horizontalTweens.length ? [] : tracks).filter((track) => track.distance > 0).map((track) => {
+      const positions = tracks.filter((track) => track.distance > 0).map((track) => {
         const offset = track.top - track.section.getBoundingClientRect().top;
         return [track.artboard, Math.max(0, Math.min(track.distance, offset))];
       });

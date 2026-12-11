@@ -199,36 +199,32 @@
     complex.prepend(curtain);
     curtain.append(mask);
     let lastGeometry;
-    const mobileFrames = [
-      // Photo top, photo inset, silhouette top, heading rise.
-      [262, 378, 371, 0],
-      [218, 206, 284, 89],
-      [262, 96, 328, 291],
-      [111, 0, 177, 291],
-    ];
+    let mobileGeometry;
+
+    function showDetails(progress, rise) {
+      scene.style.setProperty('--point-complex-details', progress);
+      scene.style.setProperty('--point-complex-card-rise', (1 - progress) * rise + 'px');
+      const ready = progress >= 1;
+      scene.classList.toggle('point-complex-interactive', ready);
+      const covered = initialInert || !ready;
+      if (board.inert !== covered) board.inert = covered;
+    }
 
     function updateMobile(height) {
       const travel = Math.max(260, height * .66);
       const offset = -scene.getBoundingClientRect().top;
       const reveal = clamp(offset / travel);
-      const details = clamp((offset - travel) / Math.max(100, height * .24));
-      const step = reveal * (mobileFrames.length - 1);
-      const index = Math.min(mobileFrames.length - 2, Math.floor(step));
-      const [photoTop, photoInset, silhouetteTop, titleRise] = mobileFrames[index].map((value, i) =>
-        value + (mobileFrames[index + 1][i] - value) * (step - index));
+      const details = clamp((offset - travel) / Math.max(100, height * .20));
+      const geometry = [height, reveal, details];
+      if (mobileGeometry?.every((value, index) => value === geometry[index])) return;
+      mobileGeometry = geometry;
+      const photoInset = (1 - reveal) * 331;
       scene.style.setProperty('--point-curtain-travel', (travel + height * .48) + 'px');
-      scene.style.setProperty('--point-curtain-edge', Math.min(640, photoTop + photoInset) + 'px');
+      scene.style.setProperty('--point-curtain-edge', 111 + photoInset + 'px');
       scene.style.setProperty('--point-curtain-cover', photoInset + 'px');
-      scene.style.setProperty('--point-curtain-title-shift', -titleRise + 'px');
-      scene.style.setProperty('--point-complex-mobile-photo-top', photoTop + 'px');
-      scene.style.setProperty('--point-complex-mobile-silhouette-top', silhouetteTop + 'px');
-      scene.style.setProperty('--point-complex-mobile-details', details);
-      scene.style.setProperty('--point-complex-mobile-card-rise', (1 - details) * 120 + 'px');
-      scene.style.setProperty('--point-complex-mobile-photo-bottom', details * 47 + 'px');
+      scene.style.setProperty('--point-curtain-title-shift', -291 * reveal + 'px');
       scene.style.setProperty('--point-complex-card-shift', '0px');
-      const ready = details >= .99;
-      scene.classList.toggle('point-complex-interactive', ready);
-      board.inert = initialInert || !ready;
+      showDetails(details, 80);
       lastGeometry = undefined;
     }
 
@@ -238,12 +234,15 @@
           updateMobile(height);
           return;
         }
+        mobileGeometry = undefined;
         const distance = Math.max(240, Math.min(height, board.offsetHeight) * .62);
-        const progress = clamp(-scene.getBoundingClientRect().top / distance);
+        const offset = -scene.getBoundingClientRect().top;
+        const progress = clamp(offset / distance);
+        const details = clamp((offset - distance) / Math.max(100, height * .18));
         const photo = render.getBoundingClientRect();
         const photoTop = photo.top - board.getBoundingClientRect().top;
         const boardHeight = board.offsetHeight;
-        const geometry = [distance, progress, photoTop, photo.height, boardHeight];
+        const geometry = [height, distance, progress, details, photoTop, photo.height, boardHeight];
         if (lastGeometry && geometry.every((value, index) => Math.abs(value - lastGeometry[index]) < .01)) return;
         lastGeometry = geometry;
         const edge = (photoTop + photo.height) * (1 - progress);
@@ -252,13 +251,11 @@
         scene.style.setProperty('--point-curtain-cover', 100 * clamp((edge - photoTop) / Math.max(1, photo.height)) + '%');
         scene.style.setProperty('--point-curtain-title-shift', -boardHeight * progress + 'px');
         scene.style.setProperty('--point-complex-card-shift', Math.max(0, boardHeight - height) + 'px');
-        const ready = progress >= .78;
-        scene.classList.toggle('point-complex-interactive', ready);
-        const covered = initialInert || !ready;
-        if (board.inert !== covered) board.inert = covered;
+        showDetails(details, 40);
       },
       disable() {
         lastGeometry = undefined;
+        mobileGeometry = undefined;
         board.inert = initialInert;
       },
     };

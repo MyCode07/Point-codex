@@ -40,7 +40,7 @@
       const root = document.documentElement;
       let blocked = false;
       lenis = new Lenis({
-        lerp: 0.14,
+        lerp: 0.12,
         syncTouch: false,
         prevent: (element) => element.matches('dialog, .t-popup, input, textarea, select, [contenteditable]'),
         virtualScroll: ({ deltaX, deltaY, event }) => !reducedMotion.matches && !event.defaultPrevented
@@ -49,7 +49,7 @@
       });
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add((seconds) => lenis.raf(seconds * 1000));
-      gsap.ticker.lagSmoothing(0);
+      gsap.ticker.lagSmoothing(100, 34);
       const observer = new MutationObserver(() => {
         const nowBlocked = document.body.classList.contains('t-body_popupshowed')
           || root.matches('.point-menu-open, .point-contact-open, .point-map-open');

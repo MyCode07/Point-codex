@@ -16,6 +16,20 @@
   touch-action: pan-y pinch-zoom;
 }
 
+.point-static-scroll-photo :is(.tn-atom, .tn-atom__sbs-anim-wrapper, img) {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.point-static-scroll-photo {
+  opacity: 1 !important;
+  transition: none !important;
+  animation: none !important;
+}
+
 .point-history-scene--active {
   position: relative;
   overflow: clip;
