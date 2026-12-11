@@ -1,5 +1,6 @@
 .point-scroll-section {
   min-height: var(--point-scroll-height);
+  overflow-anchor: none;
   background-color: var(--point-scroll-background);
 }
 
@@ -104,6 +105,12 @@
 @media (prefers-reduced-motion: reduce) {
   #rec6581157301 .t396__artboard {
     transition: none;
+  }
+}
+
+@media (min-width: 640px) {
+  #rec6581430401 [data-elem-id="1796562500516"] .tn-atom {
+    translate: 0 var(--point-history-copy-shift, 0px);
   }
 }
 

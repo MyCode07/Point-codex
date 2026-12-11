@@ -193,14 +193,14 @@
           || Math.abs(event.deltaX) > Math.abs(event.deltaY) || isEditing(event.target)) return;
       const direction = Math.sign(event.deltaY);
       const now = performance.now();
+      const target = destination(direction);
       const scrollDistance = event.deltaY * (event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? viewportHeight : 1);
       if (event.cancelable && (travel || waitingForCards(direction, scrollDistance)
-          || (direction === lastWheelDirection && now - lastWheelTime < 155))) {
+          || (target !== null && direction === lastWheelDirection && now - lastWheelTime < 155))) {
         event.preventDefault();
         lastWheelTime = now;
         return;
       }
-      const target = destination(direction);
       if (target === null || !event.cancelable) return;
       event.preventDefault();
       lastWheelDirection = direction;
@@ -330,7 +330,7 @@
       scene.classList.toggle('point-intro--bird-visible', birdVisible);
       scene.classList.toggle('point-intro--copy-out', copyProgress === 1);
       scene.classList.toggle('point-intro--cards-raised', cardsRaised);
-      scene.classList.toggle('point-intro--form-covered', formProgress === 1);
+      scene.classList.toggle('point-intro--form-covered', formTop <= 0);
       hidePresentation(copyProgress >= 0.15 && formTop > 0);
     }
 

@@ -24,6 +24,7 @@
     const layer = artboard?.querySelector('[data-elem-id="1796562492316"]');
     const image = layer?.querySelector('img');
     const body = artboard?.querySelector('[data-elem-id="1796562500516"]');
+    const button = artboard?.querySelector('[data-elem-id="1796562501314"]');
     const introBottom = artboard?.querySelector('[data-elem-id="1796562496696"]');
     const titles = [...artboard?.querySelectorAll(':is([data-elem-id="1796562498416"], [data-elem-id="1796562499647"])') ?? []];
     if (!panel || !image || !body) return () => {};
@@ -42,6 +43,10 @@
       if (!desktop) artboard.parentElement.style.setProperty('--point-history-panel-width', `${orange.width / zoom}px`);
       if (!desktop && introBottom) artboard.style.setProperty('--point-history-bottom-copy-height', introBottom.offsetHeight + 'px');
       const story = body.getBoundingClientRect();
+      if (desktop && button) {
+        const shift = button.offsetTop + button.offsetHeight - body.offsetTop - body.offsetHeight;
+        body.style.setProperty('--point-history-copy-shift', `${shift}px`);
+      }
       const titleEnd = Math.max(0, ...titles.filter((title) => title.offsetWidth)
         .map((title) => (title.getBoundingClientRect().bottom - board.top) / zoom));
       const [x, y, width, height] = desktop ? [-139, 278, 545, 707] : [-51, 163, 200, 260];
@@ -57,7 +62,7 @@
       const fittedScale = Math.max(0, Math.min(scale, available / (desktop ? width : height)));
       artboard.parentElement.style.setProperty('--point-artwork-left', left + 'px');
       const top = desktop ? (story.bottom - board.top) / zoom - height * fittedScale * feet : minimumTop;
-      artboard.parentElement.style.setProperty('--point-artwork-top', top + 'px');
+      artboard.parentElement.style.setProperty('--point-artwork-top', (top + 50 / zoom) + 'px');
       artboard.parentElement.style.setProperty('--point-artwork-width', width * fittedScale + 'px');
       artboard.parentElement.style.setProperty('--point-artwork-height', height * fittedScale + 'px');
     };
@@ -160,9 +165,10 @@
               trigger: track.section,
               start: () => `top ${track.top}px`,
               end: () => `+=${track.distance}`,
-              scrub: track === history ? .45 : true,
+              scrub: true,
             },
           }));
+        window.ScrollTrigger.refresh(true);
       }
     }
 
@@ -276,12 +282,7 @@
     }
     const layoutObserver = new MutationObserver(resize);
     for (const { artboard } of tracks) {
-      layoutObserver.observe(artboard, {
-        attributes: true,
-        attributeFilter: ['class', 'style'],
-        childList: true,
-        subtree: true,
-      });
+      layoutObserver.observe(artboard, { childList: true });
     }
     if (window.ScrollTrigger) {
       window.ScrollTrigger.create({ start: 0, end: 'max', onUpdate: queue, onRefresh: queue });

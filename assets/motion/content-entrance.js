@@ -95,7 +95,10 @@
       if (!board) continue;
       clearNestedEntrance(board);
       board.classList.add('point-form-entrance');
-      if (id === '6589254301') watch([board], board.querySelector('[data-elem-id="1796560923009"]') || board);
+      if (id === '6589254301') {
+        const layers = [...board.querySelectorAll('[data-elem-type="text"], [data-elem-type="form"]')];
+        watch(layers, board.querySelector('[data-elem-id="1796560923009"]') || board);
+      }
     }
 
     const footer = '6589402801';

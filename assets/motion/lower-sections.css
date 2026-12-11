@@ -39,12 +39,6 @@
   height: 100% !important;
 }
 
-@media (max-width: 639px) {
-  #rec6588865901 + #rec6589254301 {
-    margin-top: calc(-1 * clamp(28px, 9vw, 42px));
-  }
-}
-
 #rec6588865901 .point-apartment-benefits {
   display: grid;
   justify-items: center;
