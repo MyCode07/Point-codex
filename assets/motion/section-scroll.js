@@ -57,7 +57,7 @@
       const board = artboard.getBoundingClientRect();
       const orange = panel.getBoundingClientRect();
       const zoom = board.width / artboard.offsetWidth || 1;
-      const desktop = window.innerWidth >= 768;
+      const desktop = window.innerWidth >= 1024;
       const scale = orange.width / (desktop ? 960 : 360) / zoom;
       if (!desktop) artboard.parentElement.style.setProperty('--point-history-panel-width', `${orange.width / zoom}px`);
       if (!desktop && introBottom) artboard.style.setProperty('--point-history-bottom-copy-height', introBottom.offsetHeight + 'px');
@@ -74,6 +74,16 @@
       const head = 214 / 1200;
       const feet = 1000 / 1200;
       const storyTop = (story.top - board.top) / zoom;
+      if (window.innerWidth >= 1024 && window.innerWidth < 1440) {
+        const available = Math.max(0, storyTop - titleEnd - 24);
+        const height = Math.min(orange.width / zoom * .78, available / (feet - head));
+        const panelLeft = (orange.left - board.left) / zoom + artboard.scrollLeft;
+        artboard.parentElement.style.setProperty('--point-artwork-left', panelLeft + 'px');
+        artboard.parentElement.style.setProperty('--point-artwork-top', (titleEnd + 12 - height * head) + 'px');
+        artboard.parentElement.style.setProperty('--point-artwork-width', height * 545 / 707 + 'px');
+        artboard.parentElement.style.setProperty('--point-artwork-height', height + 'px');
+        return;
+      }
       const minimumTop = desktop ? 0 : Math.max(y * scale, titleEnd + 10 - height * scale * head);
       const available = desktop
         ? (story.left - board.left) / zoom + artboard.scrollLeft - left - 16
@@ -99,6 +109,7 @@
       + '[data-group-organism-role-value="slider-arrow-next"], .point-amenity-nav button, .point-stationary-arrow';
     let sliderArrows = [...document.querySelectorAll(sliderSelector)];
     const residentsCopy = document.querySelector('#rec6583351001 [data-elem-id="1796567318417"]');
+    const comfort = document.getElementById('rec6583464201');
     const hideSections = hidePresentationIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -201,7 +212,7 @@
           && getComputedStyle(element).visibility !== 'hidden';
       };
       return sliderArrows.some(wouldCover)
-        || (!!residentsCopy && window.innerWidth >= 768 && window.innerWidth < 1024 && wouldCover(residentsCopy));
+        || (!!residentsCopy && window.innerWidth >= 1024 && window.innerWidth < 1024 && wouldCover(residentsCopy));
     }
 
     function update() {
@@ -215,13 +226,16 @@
         const offset = track.top - track.section.getBoundingClientRect().top;
         return [track.artboard, Math.max(0, Math.min(track.distance, offset))];
       });
-      const hidden = hideSections.some((section) => {
+      const comfortBounds = window.innerWidth >= 768 && window.innerWidth < 1920
+        ? comfort?.getBoundingClientRect() : null;
+      const overComfort = comfortBounds && comfortBounds.top < window.innerHeight && comfortBounds.bottom > 0;
+      const hidden = Boolean(overComfort) || hideSections.some((section) => {
         if (section.id === 'rec6580571501') {
           const intro = section.closest('.point-intro--active');
           if (intro) return intro.classList.contains('point-intro--hide-presentation');
         }
         const { top, bottom } = section.getBoundingClientRect();
-        const fillsMobileScreen = window.innerWidth < 768
+        const fillsMobileScreen = window.innerWidth < 1024
           && (section === history?.section || section.id === 'rec6588865901');
         const header = fillsMobileScreen ? document.querySelector('#rec6581015701 .t396__artboard') : null;
         const threshold = header ? Math.max(0, header.getBoundingClientRect().bottom) + 1 : 0;

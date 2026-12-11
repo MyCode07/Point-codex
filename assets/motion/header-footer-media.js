@@ -17,6 +17,37 @@
     image.src = url;
   }
 
+  function fitBranches() {
+    const branches = document.querySelectorAll(
+      '#allrecords img[data-original*="branch"], .point-form-artwork > [class*="--branch-"] img',
+    );
+    const content = new Map();
+    for (const branch of branches) {
+      const board = branch.closest('.t396__artboard');
+      if (!board || !branch.offsetWidth) continue;
+      if (!content.has(board)) {
+        const layers = board.querySelectorAll(':scope > :is([data-elem-type="text"], [data-elem-type="button"], [data-elem-type="form"])');
+        const boxes = [...layers].filter((layer) => layer.getClientRects().length)
+          .map((layer) => layer.getBoundingClientRect());
+        content.set(board, boxes);
+      }
+
+      const layer = branch.closest('[data-elem-id]');
+      const right = layer?.dataset.fieldAxisxValue === 'right'
+        || /right|-r\./.test(branch.dataset.original || branch.parentElement.className);
+      branch.style.setProperty('--point-branch-origin', (right ? 'right' : 'left') + ' center');
+      const max = window.innerWidth >= 1024 && window.innerWidth < 1440 ? .45
+        : branch.closest('#rec6583464201') && window.innerWidth >= 768 && window.innerWidth < 1920 ? .77 : 1;
+      const fit = [max, max * .75, max * .5, max * .3].some((scale) => {
+        branch.style.setProperty('--point-branch-scale', scale);
+        const box = branch.getBoundingClientRect();
+        return content.get(board).every((item) => box.right + 12 <= item.left || box.left - 12 >= item.right
+          || box.bottom + 28 <= item.top || box.top - 28 >= item.bottom);
+      });
+      if (!fit) branch.style.setProperty('--point-branch-scale', 0);
+    }
+  }
+
   function initMenu() {
     const root = document.documentElement;
     const header = document.getElementById('rec6581015701');
@@ -85,7 +116,7 @@
     root.classList.add('point-custom-menu');
 
     function positionPanel() {
-      if (window.innerWidth < 768) {
+      if (window.innerWidth < 1024) {
         const board = header.querySelector('.t396__artboard');
         menu.style.setProperty('--point-menu-top', `${Math.round(board?.getBoundingClientRect().bottom || 57)}px`);
         return;
@@ -146,6 +177,18 @@
 
 
   function init() {
+    let branchFrame = 0;
+    const refitBranches = () => {
+      if (branchFrame) return;
+      branchFrame = requestAnimationFrame(() => {
+        branchFrame = 0;
+        fitBranches();
+      });
+    };
+    refitBranches();
+    window.addEventListener('load', refitBranches, { once: true });
+    window.addEventListener('resize', refitBranches, { passive: true });
+    document.fonts?.ready.then(refitBranches);
     const logos = document.querySelectorAll(
       '#rec6581015701 :is([data-elem-id="1796561453942"], [data-elem-id="1796561454289"]) .tn-atom',
     );
@@ -171,7 +214,7 @@
       const picture = document.createElement('picture');
       picture.className = 'point-presentation-bird point-presentation-bird--default';
       const animated = document.createElement('source');
-      animated.media = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
+      animated.media = '(min-width: 1024px) and (prefers-reduced-motion: no-preference)';
       animated.srcset = presentationBirds.animated;
       const still = document.createElement('img');
       still.alt = '';

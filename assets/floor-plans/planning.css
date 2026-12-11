@@ -101,7 +101,7 @@
   letter-spacing: -.02em;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #rec6584241801 :is(.point-plan-name, .point-plan-specs dt) { font-size: 14px !important; }
   #rec6584241801 .point-plan-area { translate: 0 4px; }
   .point-plan-number { font-size: 30px; }
@@ -165,7 +165,7 @@
 .point-plan-arrow--next img { rotate: -90deg; }
 .point-plan-arrow:disabled { opacity: .45; cursor: default; }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .point-plan-gallery {
     inset-inline: auto;
     left: 50%;
@@ -273,7 +273,26 @@
 
 #rec6584241801 .point-plan-arrow { top: calc(var(--point-plan-drawing-height) / 2); }
 
-@media (max-width: 767px) {
+@media (min-width: 1024px) and (max-width: 1439px) {
+  #rec6584241801 [data-elem-id="1796569926715"] {
+    left: calc(50% + 24px) !important;
+    width: calc(50% - 48px) !important;
+  }
+
+  #rec6584241801 .point-plan-gallery {
+    left: 0;
+    width: 100%;
+    padding-inline: 0;
+    transform: none;
+  }
+
+  #rec6584241801 .point-plan-drawing {
+    width: calc(100% - 60px);
+    margin-inline: 30px;
+  }
+}
+
+@media (max-width: 1023px) {
   #rec6584241801 .point-plan-gallery {
     padding-inline: 48px;
   }
@@ -299,7 +318,7 @@
   bottom: auto !important;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   #rec6584241801 { --point-plan-drawing-height: 280px; }
 }
 
@@ -311,7 +330,7 @@
   #rec6584241801 { --point-plan-drawing-height: 350px; }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #rec6584241801 .t396__artboard { height: 1280px !important; }
   #rec6584241801 [data-elem-id="1796569924706"] { height: 640px !important; }
   #rec6584241801 [data-elem-id="1796569926992"] { top: 177px !important; }
@@ -348,7 +367,7 @@
   #rec6584241801 [data-elem-id="1796570001949"] { top: 1214px !important; width: 232px !important; left: calc(50% - 116px) !important; }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #rec6584241801 [data-elem-id="1796570141097"] {
     top: -50px !important;
     clip-path: inset(50px 0 0);

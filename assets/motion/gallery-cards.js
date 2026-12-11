@@ -78,6 +78,7 @@
     caption.append(copy, controls);
     carousel.append(caption);
     carousel.classList.add('point-stationary-slider');
+    const artboard = carousel.closest('.t396__artboard');
 
     const align = () => {
       const parent = carousel.getBoundingClientRect();
@@ -85,6 +86,8 @@
       const ratio = parent.width / carousel.offsetWidth || 1;
       caption.style.setProperty('--point-stationary-photo-bottom', `${(photo.bottom - parent.top) / ratio}px`);
       if (photoFrame) {
+        artboard?.style.setProperty('--point-gallery-slider-start',
+          `${(parent.top - artboard.getBoundingClientRect().top) / ratio}px`);
         Object.assign(photoFrame.style, {
           left: `${(photo.left - parent.left + viewport.scrollLeft * ratio) / ratio}px`,
           top: `${(photo.top - parent.top) / ratio}px`,

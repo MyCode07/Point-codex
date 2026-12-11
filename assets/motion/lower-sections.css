@@ -13,7 +13,7 @@
   translate: 0 calc(var(--point-finishing-bird-offset, 0px) + 10px);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #rec6585458701 [data-elem-id="1796572912161"] { --point-finishing-bird-center: 5px; }
 }
 
@@ -65,26 +65,27 @@
   background: #1b1229;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1024px) {
+  #rec6588865901 .point-apartment-benefits {
+    justify-items: start;
+  }
+
+  #rec6588865901 .point-apartment-benefits li {
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
   #rec6588865901 .point-apartment-benefits li::before {
     width: 8px;
     height: 8px;
+    margin-top: calc(.65em - 4px);
   }
 }
 
-@media (max-width: 767px) {
-  #rec6588865901 .point-apartment-benefits { justify-items: start; }
-  #rec6588865901 .point-apartment-benefits li {
-    align-items: start;
-    justify-content: start;
-    text-align: left;
-    font-size: 14px;
-    line-height: 1;
-  }
-  #rec6588865901 .point-apartment-benefits li::before { margin-top: 3px; }
-}
-
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #rec6588865901 :is([data-elem-id="1796582940579"], [data-elem-id="1796582941513"]),
   #rec6586161101 :is([data-elem-id="1796578110493"], [data-elem-id="1796578111662"]),
   #rec6589402801 :is([data-elem-id="1796584474999"], [data-elem-id="1796584475552"]) {
@@ -102,7 +103,7 @@
   #rec6589402801 [data-elem-id="1796584475552"] { inset: 0 -39px auto auto !important; }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #rec6588865901 :is(.t396__artboard, .t396__carrier, .t396__filter,
     [data-elem-id="1796582895000"], [data-elem-id="1796582896279"],
     [data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) { height: 100svh !important; }
@@ -112,8 +113,12 @@
     bottom: 20px !important;
   }
 
+  #rec6588865901 [data-elem-id="1796582945625"] { left: 4% !important; }
+  #rec6588865901 [data-elem-id="1796582950710"] { left: 193% !important; }
+
   #rec6588865901 :is([data-elem-id="1796582940579"], [data-elem-id="1796582941513"]) {
     left: var(--point-apartment-branch-left) !important;
+    top: -24px !important;
     clip-path: inset(0 var(--point-apartment-branch-crop, 51px) 0 0);
     overflow: hidden;
   }
@@ -130,7 +135,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #rec6588865901 .t396__artboard { padding-bottom: 0 !important; }
 
   #rec6588865901 :is([data-elem-id="1796582940579"], [data-elem-id="1796582941513"]),

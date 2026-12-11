@@ -18,7 +18,10 @@
     if (!viewport) return false;
     const counter = section.querySelector('[data-group-organism-role-value="slider-arrows-container"]');
     if (!counter) return false;
+    const board = viewport.closest('.t396__artboard');
+    const header = document.querySelector('#rec6581015701 .t396__artboard');
     let points = [];
+    let navShift = 0;
 
     function updateCounter() {
       if (!points.length) return;
@@ -30,6 +33,26 @@
 
     function measure() {
       document.documentElement.style.setProperty('--point-purchase-scrollbar', `${window.innerWidth - document.documentElement.clientWidth}px`);
+      if (window.innerWidth < 1920 && board && cards.length) {
+        const clearance = Math.max(0, header?.getBoundingClientRect().bottom || 0);
+        const nav = counter.getBoundingClientRect();
+        const controls = nav.height || 50;
+        const originalHeight = Math.max(1, ...cards.map((card) => card.offsetHeight));
+        const available = Math.max(100, window.innerHeight - clearance - controls - 64);
+        const scale = Math.min(1, available / originalHeight);
+        const viewHeight = Math.ceil(originalHeight * scale) + 24;
+        const boardTop = board.getBoundingClientRect().top;
+        const top = viewport.getBoundingClientRect().top - boardTop;
+        const navTop = nav.top - boardTop - navShift;
+        navShift = Math.round(top + viewHeight + 12 - navTop);
+        section.style.setProperty('--point-purchase-card-scale', scale.toFixed(5));
+        section.style.setProperty('--point-purchase-card-row', `${viewHeight}px`);
+        section.style.setProperty('--point-purchase-nav-shift', `${navShift}px`);
+        section.style.setProperty('--point-purchase-board-height', `${Math.ceil(top + viewHeight + controls) + 32}px`);
+        section.classList.add('point-purchase-fit');
+      } else {
+        navShift = 0;
+      }
       const left = viewport.getBoundingClientRect().left;
       const max = viewport.scrollWidth - viewport.clientWidth;
       const padding = parseFloat(getComputedStyle(viewport).scrollPaddingLeft) || 0;

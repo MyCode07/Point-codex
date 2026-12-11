@@ -21,7 +21,7 @@
     const mobile = imageUrl('1796584033932');
     if (mobile) {
       const source = document.createElement('source');
-      source.media = '(max-width: 767px)';
+      source.media = '(max-width: 1023px)';
       source.srcset = mobile;
       pic.append(source);
     }

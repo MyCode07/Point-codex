@@ -43,12 +43,13 @@
     const categoryGroup = dialog.querySelector('.point-map-categories');
     const filterToggle = dialog.querySelector('.point-map-filter-toggle');
     const filterLabel = filterToggle.querySelector('span');
-    const mobileLayout = matchMedia('(max-width: 767px)');
+    const mobileLayout = matchMedia('(max-width: 1023px)');
     const error = dialog.querySelector('.point-map-error');
     let trigger;
     let scrollPosition;
     let drag;
     let centered = false;
+    let closing = false;
 
     for (const [id, name] of categories) {
       const label = document.createElement('label');
@@ -94,7 +95,7 @@
       const width = viewport.clientWidth;
       const height = viewport.clientHeight;
       const artwork = image.getBoundingClientRect();
-      const narrow = width < 768;
+      const narrow = width < 1024;
       viewport.scrollTo({
         left: narrow ? artwork.width * .78 - width / 2 : artwork.width - width,
         top: narrow ? artwork.height * .554 - height / 2 : artwork.height * (620 / 2200),
@@ -134,7 +135,25 @@
       });
     }
 
-    close.addEventListener('click', () => dialog.close());
+    function dismiss() {
+      if (closing || !dialog.open) return;
+      const reveals = dialog.getAnimations().filter(
+        (animation) => ['point-dialog-reveal', 'point-overlay-enter'].includes(animation.animationName),
+      );
+      if (!reveals.length) {
+        dialog.close();
+        return;
+      }
+      closing = true;
+      for (const animation of reveals) animation.reverse();
+      Promise.allSettled(reveals.map((animation) => animation.finished)).then(() => dialog.close());
+    }
+
+    close.addEventListener('click', dismiss);
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      dismiss();
+    });
     window.addEventListener('keydown', (event) => {
       if (!dialog.open || event.key !== 'Escape') return;
       event.preventDefault();
@@ -142,9 +161,10 @@
       if (filterToggle.getAttribute('aria-expanded') === 'true') {
         showFilters(false);
         filterToggle.focus({ preventScroll: true });
-      } else dialog.close();
+      } else dismiss();
     }, true);
     dialog.addEventListener('close', () => {
+      closing = false;
       showFilters(false);
       document.documentElement.classList.remove('point-map-open');
       window.scrollTo(scrollPosition.left, scrollPosition.top);

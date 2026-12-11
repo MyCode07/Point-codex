@@ -29,11 +29,22 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #rec6588058701 [data-group-organism-role-value="slider-arrows-container"]::after {
     font-size: 14px;
   }
 }
 #rec6588058701 [data-elem-id="1796580636733000051"] img {
   scale: -1 1;
+}
+
+@media (max-width: 1919px) {
+  #rec6588058701.point-purchase-fit .t396__artboard { height: var(--point-purchase-board-height) !important; }
+  #rec6588058701.point-purchase-fit .t-zero-slider__viewport { height: var(--point-purchase-card-row) !important; }
+  #rec6588058701.point-purchase-fit [data-group-organism-role-value="slider-slide"] {
+    zoom: var(--point-purchase-card-scale);
+  }
+  #rec6588058701.point-purchase-fit [data-group-organism-role-value="slider-arrows-container"] {
+    translate: 0 var(--point-purchase-nav-shift);
+  }
 }
