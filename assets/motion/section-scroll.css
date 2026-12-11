@@ -110,7 +110,8 @@
 @media (max-width: 639px) {
   #rec6581430401 [data-elem-id="1796562500516"] {
     margin-left: 2px;
-    top: 407px !important;
+    top: auto !important;
+    bottom: 60px !important;
     width: calc(var(--point-history-panel-width, 360px) - 40px) !important;
   }
 }
@@ -154,5 +155,16 @@
   #rec6581628901 [data-elem-id="1796562887899"] img {
     object-fit: contain;
     translate: 0 5%;
+  }
+}
+
+@media (max-width: 639px) {
+  #rec6581430401 [data-elem-id="1796562496696"] {
+    top: auto !important;
+    bottom: 60px !important;
+  }
+  #rec6581430401 [data-elem-id="1796562495892"] {
+    top: auto !important;
+    bottom: calc(80px + var(--point-history-bottom-copy-height, 85px)) !important;
   }
 }

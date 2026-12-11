@@ -65,9 +65,6 @@
     gallery.tabIndex = 0;
     const drawing = document.createElement('div');
     drawing.className = 'point-plan-drawing';
-    const counter = document.createElement('output');
-    counter.className = 'point-plan-counter';
-    counter.setAttribute('aria-live', 'polite');
     const originalArrow = document.querySelector(
       '#rec6582701801 [data-group-organism-role-value="slider-arrow-next"] img',
     );
@@ -91,10 +88,7 @@
 
     const prev = arrow('prev', 'Предыдущая планировка');
     const next = arrow('next', 'Следующая планировка');
-    const status = document.createElement('div');
-    status.className = 'point-plan-status';
-    status.append(counter);
-    gallery.append(drawing, prev, next, status);
+    gallery.append(drawing, prev, next);
     image.append(gallery);
     image.classList.add('point-plan-image');
     const tablist = document.createElement('div');
@@ -127,7 +121,6 @@
         <path class="point-plan-walls" d="${plan.walls}"/>${labels}</svg>`;
       gallery.setAttribute('aria-label', `Вариант ${variant + 1} из ${variants.length}`);
       gallery.setAttribute('aria-labelledby', tabs[type].id);
-      counter.value = `${variant + 1} / ${variants.length}`;
       prev.disabled = next.disabled = variants.length < 2;
     }
 

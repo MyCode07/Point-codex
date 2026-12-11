@@ -138,7 +138,7 @@
 }
 
 @media (max-width: 639px) {
-  .point-intro--active.point-intro--form-in > #rec6580571501 {
-    clip-path: inset(0 0 max(0px, calc(100% - var(--point-form-edge, 100%))) 0);
+  .point-intro--active.point-intro--form-covered > #rec6580571501 {
+    visibility: hidden;
   }
 }

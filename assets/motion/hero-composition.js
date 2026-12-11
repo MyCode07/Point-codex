@@ -303,8 +303,6 @@
 
       const heroTop = hero.getBoundingClientRect().top;
       const formTop = form.getBoundingClientRect().top;
-      const cardTop = advantages.getBoundingClientRect().top;
-      scene.style.setProperty('--point-form-edge', Math.max(0, formTop - cardTop) + 'px');
       const copyProgress = clamp(-heroTop / Math.min(350, viewportHeight * 0.39));
       const formProgress = clamp(1 - formTop / viewportHeight);
       const radius = maxRadius * clamp(formTop / (viewportHeight * (520 / 960)));
@@ -332,7 +330,7 @@
       scene.classList.toggle('point-intro--bird-visible', birdVisible);
       scene.classList.toggle('point-intro--copy-out', copyProgress === 1);
       scene.classList.toggle('point-intro--cards-raised', cardsRaised);
-      scene.classList.toggle('point-intro--form-in', formProgress > 0);
+      scene.classList.toggle('point-intro--form-covered', formProgress === 1);
       hidePresentation(copyProgress >= 0.15 && formTop > 0);
     }
 

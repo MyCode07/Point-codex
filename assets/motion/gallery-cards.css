@@ -350,3 +350,17 @@
   #rec6583464201 .point-stationary-controls { bottom: calc(100% + 74px); }
   #rec6583464201 .t396__artboard { height: 1110px !important; }
 }
+
+/* Arrow geometry from the 44 px Figma slider controller. */
+:is(.point-stationary-arrow, .point-plan-arrow, #rec6586161101 .point-amenity-nav button)::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2214%2014%2016%2016%22%3E%3Cpath%20d%3D%22M26.281%2020.3351C27.6708%2021.0932%2027.6708%2023.0887%2026.281%2023.8467L20.0445%2027.2484C18.5917%2028.0409%2016.8598%2026.8266%2017.1098%2025.1906L17.5372%2022.393C17.5678%2022.1928%2017.5678%2021.9891%2017.5372%2021.7889L17.1098%2018.9912C16.8598%2017.3552%2018.5917%2016.1409%2020.0445%2016.9334L26.281%2020.3351Z%22%20fill%3D%22%231B1229%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+:is(.point-stationary-arrow--prev, .point-plan-arrow--prev, .point-amenity-prev)::before { rotate: 180deg; }
+:is(.point-stationary-arrow, .point-plan-arrow, #rec6586161101 .point-amenity-nav button) img { display: none; }
+
+#rec6586161101 .point-amenity-nav { gap: 16px; }
+#rec6586161101 .point-amenity-nav button { background-color: #fff; }

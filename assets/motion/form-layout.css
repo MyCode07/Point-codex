@@ -332,3 +332,13 @@
 @media (min-width: 640px) and (max-width: 1199px) {
   #rec6580812501 [data-elem-id="1796560923878"] .tn-atom { color: #fff !important; }
 }
+
+@media (max-width: 639px) {
+  #rec6580812501 .t396__artboard { --point-form-min-height: 560px !important; }
+
+  #rec6589254301 .t396__artboard { background-color: #fff !important; }
+  #rec6589254301 :is(.t396__carrier, .t396__filter) { background-image: none !important; }
+  #rec6589254301 :is([data-elem-id="1796584031674"], [data-elem-id="1796584033669"]) {
+    display: none !important;
+  }
+}

@@ -24,6 +24,7 @@
     const layer = artboard?.querySelector('[data-elem-id="1796562492316"]');
     const image = layer?.querySelector('img');
     const body = artboard?.querySelector('[data-elem-id="1796562500516"]');
+    const introBottom = artboard?.querySelector('[data-elem-id="1796562496696"]');
     const titles = [...artboard?.querySelectorAll(':is([data-elem-id="1796562498416"], [data-elem-id="1796562499647"])') ?? []];
     if (!panel || !image || !body) return () => {};
 
@@ -39,6 +40,7 @@
       const desktop = window.innerWidth >= 640;
       const scale = orange.width / (desktop ? 960 : 360) / zoom;
       if (!desktop) artboard.parentElement.style.setProperty('--point-history-panel-width', `${orange.width / zoom}px`);
+      if (!desktop && introBottom) artboard.style.setProperty('--point-history-bottom-copy-height', introBottom.offsetHeight + 'px');
       const story = body.getBoundingClientRect();
       const titleEnd = Math.max(0, ...titles.filter((title) => title.offsetWidth)
         .map((title) => (title.getBoundingClientRect().bottom - board.top) / zoom));
