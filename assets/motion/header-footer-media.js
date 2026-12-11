@@ -5,7 +5,8 @@
   const footerCat = 'https://static.tildacdn.com/tila3337-3763-4135-a137-646563623331/footer-cat-web.gif';
   const footerCatStill = 'https://static.tildacdn.com/tila6338-3363-4334-a632-663363373538/footer-cat-still.png';
   const presentationBirds = {
-    default: 'https://static.tildacdn.com/tila3066-3037-4432-b337-613232326566/presentation-illustr.svg',
+    still: 'https://static.tildacdn.com/tila3066-3037-4432-b337-613232326566/presentation-illustr.svg',
+    animated: 'https://static.tildacdn.com/tila3730-6531-4664-b963-366537393736/Point_Parrot_480.gif',
     hover: 'https://static.tildacdn.com/tila3237-3037-4136-b066-336330623030/presentation-hover.svg',
   };
 
@@ -167,13 +168,21 @@
 
     const presentation = document.querySelector('#rec6581157301 [data-elem-id="1796561832578"] .tn-atom');
     if (presentation) {
-      for (const [state, src] of Object.entries(presentationBirds)) {
-        const bird = document.createElement('img');
-        bird.className = `point-presentation-bird point-presentation-bird--${state}`;
-        bird.alt = '';
-        bird.src = src;
-        presentation.append(bird);
-      }
+      const picture = document.createElement('picture');
+      picture.className = 'point-presentation-bird point-presentation-bird--default';
+      const animated = document.createElement('source');
+      animated.media = '(min-width: 640px) and (prefers-reduced-motion: no-preference)';
+      animated.srcset = presentationBirds.animated;
+      const still = document.createElement('img');
+      still.alt = '';
+      still.src = presentationBirds.still;
+      picture.append(animated, still);
+
+      const hover = document.createElement('img');
+      hover.className = 'point-presentation-bird point-presentation-bird--hover';
+      hover.alt = '';
+      hover.src = presentationBirds.hover;
+      presentation.append(picture, hover);
     }
     const video = document.querySelector('#rec6587461801 [data-elem-type="video"]');
     const surface = video?.querySelector('.tn-atom[data-atom-video-has-cover]');
