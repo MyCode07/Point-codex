@@ -90,15 +90,10 @@
     watch(block(presentation, '[data-elem-id="1796567318129"]'));
     watch(block(presentation, '[data-elem-id="1796567318417"]'), null, 60);
 
-    for (const id of ['6580812501', '6589254301']) {
-      const [board] = block(id, '.t396__artboard');
-      if (!board) continue;
-      clearNestedEntrance(board);
-      board.classList.add('point-form-entrance');
-      if (id === '6589254301') {
-        const layers = [...board.querySelectorAll('[data-elem-type="text"], [data-elem-type="form"]')];
-        watch(layers, board.querySelector('[data-elem-id="1796560923009"]') || board);
-      }
+    const [discountBoard] = block('6580812501', '.t396__artboard');
+    if (discountBoard) {
+      clearNestedEntrance(discountBoard);
+      discountBoard.classList.add('point-form-entrance');
     }
 
     const footer = '6589402801';
