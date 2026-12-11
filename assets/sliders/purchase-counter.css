@@ -21,7 +21,7 @@
   content: attr(data-point-purchase-counter);
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   #rec6588058701 .t-zero-slider__viewport {
     padding-left: 30px !important;
     padding-right: calc(30px + var(--point-purchase-scrollbar, 0px)) !important;
@@ -29,7 +29,7 @@
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6588058701 [data-group-organism-role-value="slider-arrows-container"]::after {
     font-size: 14px;
   }

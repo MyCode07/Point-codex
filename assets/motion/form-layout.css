@@ -77,15 +77,15 @@
 .point-form-artwork--decoration-mobile-left { bottom: -130px; left: -99px; }
 .point-form-artwork--decoration-mobile-right { top: -106px; left: 185px; rotate: -127.68deg; }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .point-form-artwork > [class*="-mobile-"] { display: none; }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   .point-form-artwork > [class*="-desktop-"] { display: none; }
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   #rec6580812501 [data-elem-id="1796561109751"] {
     inset: auto auto -25px -134px !important;
     width: 519px !important;
@@ -108,7 +108,7 @@
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6580812501 [data-elem-id="1796561110395"] {
     inset: auto auto -88px -28px !important;
     width: 112px !important;
@@ -142,7 +142,7 @@
   font-weight: 500 !important;
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6576645801 [data-elem-id="1796552165992"] a.tn-atom {
     --point-hero-button-blur: 70px;
     --point-hero-button-radius: 6px;
@@ -156,7 +156,7 @@
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-form__inputsbox {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -188,7 +188,7 @@
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   #rec6580812501.point-discount-title-ready .point-discount-title-desktop {
     display: inline;
     font-size: 60px;
@@ -221,7 +221,7 @@
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   :is(#rec6580812501, #rec6589254301) [data-elem-type="form"] {
     left: 16px !important;
     width: calc(100% - 32px) !important;
@@ -287,7 +287,7 @@
 
 .point-discount-title-compact { display: none; }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6580812501.point-discount-title-ready .point-discount-title-mobile,
   #rec6580812501.point-discount-title-ready [data-elem-id="1796560923878"] { display: none !important; }
   #rec6580812501 .point-discount-title-compact { display: inline; }
@@ -309,14 +309,14 @@
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6580812501 .point-form-artwork--branch-mobile-right { bottom: -10px; right: -56px; }
   #rec6580812501 .point-form-artwork--branch-mobile-right img { width: 203px; height: 250px; }
   #rec6580812501 .point-form-artwork--decoration-mobile-left { bottom: -130px; }
   #rec6580812501 .point-discount-title-compact { font-size: 30px; line-height: 28px; }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .tn-atom__form { display: block !important; }
 
   :is(#rec6580812501, #rec6589254301, #point-contact-dialog)
@@ -329,11 +329,11 @@
 
 #rec6580812501 .point-discount-title-emphasis { color: #fff; }
 
-@media (min-width: 640px) and (max-width: 1199px) {
+@media (min-width: 768px) and (max-width: 1439px) {
   #rec6580812501 [data-elem-id="1796560923878"] .tn-atom { color: #fff !important; }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6580812501 .t396__artboard { --point-form-min-height: 560px !important; }
 
   #rec6589254301 .t396__artboard { background-color: #fff !important; }

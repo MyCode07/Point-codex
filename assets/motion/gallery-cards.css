@@ -171,7 +171,7 @@
   right: -89px !important;
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
 
   :is(#rec6582701801, #rec6585118001) .point-stationary-caption {
     grid-template-columns: 1fr;
@@ -278,7 +278,7 @@
 
 #rec6586161101 .point-amenity-prev img { transform: rotate(90deg); }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6586161101 .point-amenity-nav { font-size: 14px; }
   #rec6586161101 .point-amenity-nav output { width: 24px; text-align: center; }
   #rec6586161101 .point-amenity-nav button { width: 44px; height: 44px; }
@@ -288,7 +288,7 @@
   #rec6586161101 .point-amenity-track { transition: none; }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   :is(#rec6582701801, #rec6585118001) {
     --point-gallery-mobile-height: calc(100vw * 2 / 3);
     --point-gallery-mobile-extra: max(0px, calc(var(--point-gallery-mobile-height) - 240px));
@@ -332,7 +332,7 @@
   #rec6583464201 .point-stationary-copy h3 { white-space: pre-line; }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   :is(#rec6582701801, #rec6585118001) .point-stationary-copy { min-height: 46px; }
 }
 
@@ -342,7 +342,7 @@
 #rec6584241801 .point-plan-arrow,
 #rec6586161101 .point-amenity-nav button { background-color: transparent; }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   :is(#rec6582701801, #rec6585118001) .point-stationary-caption { text-align: center; }
   #rec6583464201 [data-elem-id="1796567672551"] { top: -50px !important; }
   #rec6583464201 [data-elem-id="1796567675750"] { top: 220px !important; }
@@ -366,7 +366,7 @@
 #rec6586161101 .point-amenity-nav { gap: 16px; }
 #rec6586161101 .point-amenity-nav button { background-color: #fff; }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   :is(#rec6582701801, #rec6585118001) .point-stationary-caption {
     width: min(800px, calc(100% - 32px), calc(100vw - 48px));
   }

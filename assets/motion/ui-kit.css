@@ -82,7 +82,7 @@
 
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #allrecords :is(
     [data-elem-id="1796562501314"], [data-elem-id="1796563877838"],
     [data-elem-id="1796570001949"], [data-elem-id="1796582945625"],

@@ -15,7 +15,7 @@
 
     return {
       update(height) {
-        const endRadius = window.innerWidth < 640 ? radius[0] : radius[1];
+        const endRadius = window.innerWidth < 768 ? radius[0] : radius[1];
         for (const photo of photos) {
           const box = photo.getBoundingClientRect();
           if (!box.height) continue;
@@ -74,7 +74,7 @@
       if (!pinBox.width || !photoBox.width || !photoBox.height) return null;
 
       const imageHeight = Math.max(photoBox.height, height);
-      const distance = Math.round(window.innerWidth < 640 ? height * .45 : Math.max(360, height * 1.05));
+      const distance = Math.round(window.innerWidth < 768 ? height * .45 : Math.max(360, height * 1.05));
       const fromScale = Math.min(pinBox.width / pinWidth, pinBox.height / pinHeight);
       const toScale = Math.max(photoBox.width / pinWidth, imageHeight / pinHeight) * 2.7;
       const fromX = pinBox.left - photoBox.left + pinBox.width / 2;
@@ -170,7 +170,7 @@
     if (!mask || !render || mask.nextElementSibling !== complex) return null;
 
     const image = render.querySelector('img');
-    const mobileLayout = matchMedia('(max-width: 639px)');
+    const mobileLayout = matchMedia('(max-width: 767px)');
     const desktopPhoto = image?.dataset.original || image?.getAttribute('src');
     const mobilePhoto = 'https://static.tildacdn.com/tila6236-3636-4863-a336-313464613133/complex-storyboard-t.jpg';
     if (image && desktopPhoto) {
@@ -230,7 +230,7 @@
 
     return {
       update(height) {
-        if (window.innerWidth < 640) {
+        if (window.innerWidth < 768) {
           updateMobile(height);
           return;
         }

@@ -98,7 +98,7 @@ html.point-contact-open {
   margin: clamp(38px, 9vh, 90px) auto 0;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   #point-contact-dialog h2 { margin-block: clamp(30px, 4.5vh, 48px); }
   #point-contact-dialog .point-contact-illustration img {
     max-height: min(34vh, 320px);
@@ -112,7 +112,7 @@ html.point-contact-open {
   pointer-events: none;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   #rec6581157301 .t396__artboard {
     bottom: 16px !important;
   }
@@ -132,7 +132,7 @@ html.point-contact-open {
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #point-contact-dialog { padding: 30px 16px; scrollbar-width: none; }
   #point-contact-dialog .point-contact-close { box-sizing: border-box; width: 40px; height: 40px; }
   #point-contact-dialog h2 { margin: 50px auto; font-size: 30px; line-height: 28px; }
@@ -207,7 +207,7 @@ html.point-contact-open {
 
 #point-infrastructure-map .point-map-close::after { content: none; }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   :is(#point-contact-dialog .point-contact-close, #point-infrastructure-map .point-map-close)::before {
     width: 20px;
     height: 20px;

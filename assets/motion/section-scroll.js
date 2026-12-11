@@ -57,7 +57,7 @@
       const board = artboard.getBoundingClientRect();
       const orange = panel.getBoundingClientRect();
       const zoom = board.width / artboard.offsetWidth || 1;
-      const desktop = window.innerWidth >= 640;
+      const desktop = window.innerWidth >= 768;
       const scale = orange.width / (desktop ? 960 : 360) / zoom;
       if (!desktop) artboard.parentElement.style.setProperty('--point-history-panel-width', `${orange.width / zoom}px`);
       if (!desktop && introBottom) artboard.style.setProperty('--point-history-bottom-copy-height', introBottom.offsetHeight + 'px');
@@ -141,7 +141,7 @@
       const boardTop = history.artboard.getBoundingClientRect().top;
       const headingTop = Math.min(...historyHeadings.filter((layer) => layer.offsetWidth)
         .map((layer) => layer.getBoundingClientRect().top - boardTop));
-      const gap = window.innerWidth >= 960
+      const gap = window.innerWidth >= 1024
         ? Math.min(86, Math.max(18, (window.innerHeight - 640) / 3))
         : 16;
       const shift = Math.max(0, headerBottom + gap - history.top - headingTop);
@@ -201,7 +201,7 @@
           && getComputedStyle(element).visibility !== 'hidden';
       };
       return sliderArrows.some(wouldCover)
-        || (!!residentsCopy && window.innerWidth >= 640 && window.innerWidth < 960 && wouldCover(residentsCopy));
+        || (!!residentsCopy && window.innerWidth >= 768 && window.innerWidth < 1024 && wouldCover(residentsCopy));
     }
 
     function update() {
@@ -221,7 +221,7 @@
           if (intro) return intro.classList.contains('point-intro--hide-presentation');
         }
         const { top, bottom } = section.getBoundingClientRect();
-        const fillsMobileScreen = window.innerWidth < 640
+        const fillsMobileScreen = window.innerWidth < 768
           && (section === history?.section || section.id === 'rec6588865901');
         const header = fillsMobileScreen ? document.querySelector('#rec6581015701 .t396__artboard') : null;
         const threshold = header ? Math.max(0, header.getBoundingClientRect().bottom) + 1 : 0;

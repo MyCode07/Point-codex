@@ -382,7 +382,7 @@
         const board = carousel.closest('.t396__artboard')?.getBoundingClientRect();
         if (board) {
           const origin = first.left + viewport.scrollLeft * scale;
-          const columnStart = board.left + (window.innerWidth >= 960 ? board.width / 2 : 0);
+          const columnStart = board.left + (window.innerWidth >= 1024 ? board.width / 2 : 0);
           leftLimit = columnStart + 12 - origin;
           rightLimit = board.right - 12 - origin;
         }

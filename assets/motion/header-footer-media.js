@@ -85,7 +85,7 @@
     root.classList.add('point-custom-menu');
 
     function positionPanel() {
-      if (window.innerWidth < 640) {
+      if (window.innerWidth < 768) {
         const board = header.querySelector('.t396__artboard');
         menu.style.setProperty('--point-menu-top', `${Math.round(board?.getBoundingClientRect().bottom || 57)}px`);
         return;
@@ -171,7 +171,7 @@
       const picture = document.createElement('picture');
       picture.className = 'point-presentation-bird point-presentation-bird--default';
       const animated = document.createElement('source');
-      animated.media = '(min-width: 640px) and (prefers-reduced-motion: no-preference)';
+      animated.media = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
       animated.srcset = presentationBirds.animated;
       const still = document.createElement('img');
       still.alt = '';

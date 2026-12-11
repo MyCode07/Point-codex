@@ -43,7 +43,7 @@
     const categoryGroup = dialog.querySelector('.point-map-categories');
     const filterToggle = dialog.querySelector('.point-map-filter-toggle');
     const filterLabel = filterToggle.querySelector('span');
-    const mobileLayout = matchMedia('(max-width: 639px)');
+    const mobileLayout = matchMedia('(max-width: 767px)');
     const error = dialog.querySelector('.point-map-error');
     let trigger;
     let scrollPosition;
@@ -94,7 +94,7 @@
       const width = viewport.clientWidth;
       const height = viewport.clientHeight;
       const artwork = image.getBoundingClientRect();
-      const narrow = width < 640;
+      const narrow = width < 768;
       viewport.scrollTo({
         left: narrow ? artwork.width * .78 - width / 2 : artwork.width - width,
         top: narrow ? artwork.height * .554 - height / 2 : artwork.height * (620 / 2200),

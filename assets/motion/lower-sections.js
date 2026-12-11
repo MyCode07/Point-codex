@@ -27,7 +27,7 @@
     ];
     if (apartments) {
       const layoutBranches = () => {
-        if (window.innerWidth >= 640) return;
+        if (window.innerWidth >= 768) return;
         const board = apartments.getBoundingClientRect();
         const zoom = board.width / apartments.offsetWidth || 1;
         for (const [background, artwork] of panels) {

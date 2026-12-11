@@ -79,7 +79,7 @@
 .point-plan-unit { font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
 .point-plan-unit sup { font-size: 16px; vertical-align: super; }
 
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .point-plan-number { font-size: 60px; }
 }
 
@@ -101,7 +101,7 @@
   letter-spacing: -.02em;
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6584241801 :is(.point-plan-name, .point-plan-specs dt) { font-size: 14px !important; }
   #rec6584241801 .point-plan-area { translate: 0 4px; }
   .point-plan-number { font-size: 30px; }
@@ -165,7 +165,7 @@
 .point-plan-arrow--next img { rotate: -90deg; }
 .point-plan-arrow:disabled { opacity: .45; cursor: default; }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   .point-plan-gallery {
     inset-inline: auto;
     left: 50%;
@@ -174,7 +174,7 @@
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .point-plan-gallery { padding-inline: 0; }
   .point-plan-arrow { width: 50px; height: 50px; }
   .point-plan-arrow--prev { inset-inline-start: -60px; }
@@ -208,7 +208,7 @@
 }
 
 /* Desktop Figma frame 661:1751: 960px panel, with 60px gutters and a 490px drawing. */
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   #rec6584241801 {
     --point-plan-panel-width: min(50vw, 960px);
     --point-plan-gutter: 60px;
@@ -273,13 +273,13 @@
 
 #rec6584241801 .point-plan-arrow { top: calc(var(--point-plan-drawing-height) / 2); }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6584241801 .point-plan-gallery {
     padding-inline: 48px;
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   #rec6584241801 [data-elem-id="1796569926715"] {
     top: 390px !important;
     height: 350px !important;
@@ -299,19 +299,19 @@
   bottom: auto !important;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   #rec6584241801 { --point-plan-drawing-height: 280px; }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   #rec6584241801 { --point-plan-drawing-height: 262px; }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   #rec6584241801 { --point-plan-drawing-height: 350px; }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6584241801 .t396__artboard { height: 1280px !important; }
   #rec6584241801 [data-elem-id="1796569924706"] { height: 640px !important; }
   #rec6584241801 [data-elem-id="1796569926992"] { top: 177px !important; }
@@ -348,7 +348,7 @@
   #rec6584241801 [data-elem-id="1796570001949"] { top: 1214px !important; width: 232px !important; left: calc(50% - 116px) !important; }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   #rec6584241801 [data-elem-id="1796570141097"] {
     top: -50px !important;
     clip-path: inset(50px 0 0);
