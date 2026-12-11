@@ -159,6 +159,7 @@
       go(current + (event.key === 'ArrowRight' ? 1 : -1));
     });
     render(0);
+    document.dispatchEvent(new Event("point:slider-visibility"));
   }
 
   function connectPhotoFrame(frame, viewport, firstImage, slides, urls, motion, updateCaption) {

@@ -279,7 +279,8 @@
 #rec6586161101 .point-amenity-prev img { transform: rotate(90deg); }
 
 @media (max-width: 639px) {
-  #rec6586161101 .point-amenity-nav { gap: 12px; font-size: 16px; }
+  #rec6586161101 .point-amenity-nav { font-size: 14px; }
+  #rec6586161101 .point-amenity-nav output { width: 24px; text-align: center; }
   #rec6586161101 .point-amenity-nav button { width: 44px; height: 44px; }
 }
 
@@ -364,3 +365,9 @@
 
 #rec6586161101 .point-amenity-nav { gap: 16px; }
 #rec6586161101 .point-amenity-nav button { background-color: #fff; }
+
+@media (min-width: 640px) {
+  :is(#rec6582701801, #rec6585118001) .point-stationary-caption {
+    width: min(800px, calc(100% - 32px), calc(100vw - 48px));
+  }
+}
