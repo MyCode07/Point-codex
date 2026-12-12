@@ -34,16 +34,7 @@
     }
     const heading = discount?.querySelector('[data-elem-id="1796560923009"] .tn-atom');
     if (heading) {
-      const mobile = document.createElement('span');
-      mobile.className = 'point-discount-title-mobile';
-      mobile.append(...heading.childNodes);
-      const desktop = document.createElement('span');
-      desktop.className = 'point-discount-title-desktop';
-      desktop.innerHTML = 'Выберите свою точку<br>на карте <span class="point-discount-title-emphasis">со скидкой<br>до 3,3 млн. руб.</span>';
-      const compact = document.createElement('span');
-      compact.className = 'point-discount-title-compact';
-      compact.innerHTML = 'Выберите свою точку<br>на карте <span class="point-discount-title-emphasis">со скидкой<br>до 3,3 млн. руб.</span>';
-      heading.append(mobile, compact, desktop);
+      heading.innerHTML = 'Выберите свою точку<br>на карте <span class="point-discount-title-emphasis">со скидкой<br>до 3,3 млн. руб.</span>';
       discount.classList.add('point-discount-title-ready');
     }
 
@@ -54,10 +45,11 @@
         const visible = layers.filter((layer) => layer.getClientRects().length);
         if (!visible.length || !artboard.offsetHeight) return;
         const frame = artboard.getBoundingClientRect();
+        const appliedShift = window.innerWidth >= 1024 ? shift : 0;
         const scale = frame.height / artboard.offsetHeight || 1;
         const boxes = visible.map((layer) => layer.getBoundingClientRect());
-        const start = (Math.min(...boxes.map((box) => box.top)) - frame.top) / scale - shift;
-        const end = (Math.max(...boxes.map((box) => box.bottom)) - frame.top) / scale - shift;
+        const start = (Math.min(...boxes.map((box) => box.top)) - frame.top) / scale - appliedShift;
+        const end = (Math.max(...boxes.map((box) => box.bottom)) - frame.top) / scale - appliedShift;
         const minimum = Math.ceil(end - start + 64);
         const nextShift = Math.round((Math.max(frame.height / scale, minimum) - start - end) / 2);
         artboard.style.setProperty('--point-form-min-height', `${minimum}px`);

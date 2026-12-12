@@ -57,9 +57,8 @@
       const board = artboard.getBoundingClientRect();
       const orange = panel.getBoundingClientRect();
       const zoom = board.width / artboard.offsetWidth || 1;
-      const desktop = window.innerWidth >= 1024;
+      const desktop = window.innerWidth >= 1440;
       const scale = orange.width / (desktop ? 960 : 360) / zoom;
-      if (!desktop) artboard.parentElement.style.setProperty('--point-history-panel-width', `${orange.width / zoom}px`);
       if (!desktop && introBottom) artboard.style.setProperty('--point-history-bottom-copy-height', introBottom.offsetHeight + 'px');
       const panelLeft = (orange.left - board.left) / zoom + artboard.scrollLeft;
       artboard.parentElement.style.setProperty('--point-history-panel-left', `${panelLeft}px`);
@@ -69,44 +68,52 @@
         body.style.setProperty('--point-history-copy-shift', `${shift}px`);
       }
       const titleEnd = Math.max(0, ...titles.filter((title) => title.offsetWidth)
-        .map((title) => (title.getBoundingClientRect().bottom - board.top) / zoom));
+        .map((title) => desktop ? (title.getBoundingClientRect().bottom - board.top) / zoom : title.offsetTop + title.offsetHeight));
       const storyBox = window.innerWidth < 1920 ? body.querySelector('.tn-atom') : body;
       const story = (storyBox || body).getBoundingClientRect();
-      const [x, y, width, height] = desktop ? [-139, 278, 545, 707] : [-51, 163, 200, 260];
-      const left = (orange.left - board.left) / zoom + artboard.scrollLeft + x * scale + (desktop ? 20 / zoom : 0);
+      const [width, height] = [545, 707];
+      const left = panelLeft - 139 * scale + 20 / zoom;
       // The source GIF has transparent margins above and below the character.
       const head = 214 / 1200;
       const feet = 1000 / 1200;
-      const storyTop = (story.top - board.top) / zoom;
+      if (!desktop) {
+        const ratio = 924 / 1200;
+        const storyTop = body.offsetTop;
+        const gap = Math.max(24, Math.min(32, window.innerWidth * .03));
+        const visibleHeight = Math.max(0, storyTop - titleEnd - gap * 2);
+        const fittedHeight = Math.min(260 * Math.min(scale, 1.65), visibleHeight / (feet - head));
+        const fittedWidth = fittedHeight * ratio;
+        const center = panelLeft + orange.width / zoom / 2;
+        const visibleCenter = (200 + 700) / (2 * 924);
+        artboard.parentElement.style.setProperty('--point-artwork-left', `${center - fittedWidth * visibleCenter}px`);
+        artboard.parentElement.style.setProperty('--point-artwork-top', `${(titleEnd + storyTop - fittedHeight * (head + feet)) / 2}px`);
+        artboard.parentElement.style.setProperty('--point-artwork-width', `${fittedWidth}px`);
+        artboard.parentElement.style.setProperty('--point-artwork-height', `${fittedHeight}px`);
+        return;
+      }
       if (window.innerWidth < 1920) {
         const ratio = 924 / 1200;
         const hand = 200 / 924;
         const figureWidth = (700 - 200) / 924;
         const copyLeft = (story.left - board.left) / zoom + artboard.scrollLeft;
         const copyBottom = (story.bottom - board.top) / zoom;
-        const lowerEdge = desktop ? copyBottom : storyTop - 8;
-        const preferredHeight = desktop && window.innerWidth >= 1440
-          ? (copyLeft - panelLeft - 20) / ratio
-          : Math.min(orange.width / zoom * .78, (storyTop - titleEnd - 24) / (feet - head));
+        const preferredHeight = (copyLeft - panelLeft - 20) / ratio;
         const fittedHeight = Math.max(0, Math.min(
           preferredHeight * 1.22,
-          (lowerEdge - titleEnd - 8) / (feet - head),
-          desktop ? (copyLeft - panelLeft - 12) / (figureWidth * ratio) : Infinity,
+          (copyBottom - titleEnd - 8) / (feet - head),
+          (copyLeft - panelLeft - 12) / (figureWidth * ratio),
         ));
         const fittedWidth = fittedHeight * ratio;
         artboard.parentElement.style.setProperty('--point-artwork-left', (panelLeft - fittedWidth * hand) + 'px');
-        artboard.parentElement.style.setProperty('--point-artwork-top', (lowerEdge - fittedHeight * feet) + 'px');
+        artboard.parentElement.style.setProperty('--point-artwork-top', (copyBottom - fittedHeight * feet) + 'px');
         artboard.parentElement.style.setProperty('--point-artwork-width', fittedWidth + 'px');
         artboard.parentElement.style.setProperty('--point-artwork-height', fittedHeight + 'px');
         return;
       }
-      const minimumTop = desktop ? 0 : Math.max(y * scale, titleEnd + 10 - height * scale * head);
-      const available = desktop
-        ? (story.left - board.left) / zoom + artboard.scrollLeft - left - 16
-        : (storyTop - minimumTop - 10) / feet;
-      const fittedScale = Math.max(0, Math.min(scale, available / (desktop ? width : height)));
+      const available = (story.left - board.left) / zoom + artboard.scrollLeft - left - 16;
+      const fittedScale = Math.max(0, Math.min(scale, available / width));
       artboard.parentElement.style.setProperty('--point-artwork-left', left + 'px');
-      const top = desktop ? (story.bottom - board.top) / zoom - height * fittedScale * feet : minimumTop;
+      const top = (story.bottom - board.top) / zoom - height * fittedScale * feet;
       artboard.parentElement.style.setProperty('--point-artwork-top', (top + 50 / zoom) + 'px');
       artboard.parentElement.style.setProperty('--point-artwork-width', width * fittedScale + 'px');
       artboard.parentElement.style.setProperty('--point-artwork-height', height * fittedScale + 'px');
@@ -124,7 +131,10 @@
     const sliderSelector = '[data-group-organism-role-value="slider-arrow-prev"], '
       + '[data-group-organism-role-value="slider-arrow-next"], .point-amenity-nav button, .point-stationary-arrow';
     let sliderArrows = [...document.querySelectorAll(sliderSelector)];
-    const residentsCopy = document.querySelector('#rec6583351001 [data-elem-id="1796567318417"]');
+    const compactPresentationTargets = [...document.querySelectorAll(
+      '#rec6583351001 [data-elem-id="1796567318417"], #rec6587461801 [data-elem-type="video"], '
+      + '#rec6589402801 :is(a[href], [data-elem-id="1796584484932"])',
+    )];
     const comfort = document.getElementById('rec6583464201');
     const hideSections = hidePresentationIds
       .map((id) => document.getElementById(id))
@@ -138,7 +148,7 @@
     const placeHistoryArtwork = historyArtwork(history?.artboard);
     const headerLayers = [...document.querySelectorAll('#rec6581015701 .t396__elem')];
     const historyHeadings = history ? [...history.artboard.querySelectorAll(
-      '[data-elem-id="1796562493114"], [data-elem-id="1796562494093"], [data-elem-id="1796562498416"]',
+      '[data-elem-id="1796562493114"], [data-elem-id="1796562494093"], [data-elem-id="1796562498416"], [data-elem-id="1796562499647"]',
     )] : [];
     const architecture = document.getElementById('rec6581628901');
     let historyScene;
@@ -228,7 +238,7 @@
           && getComputedStyle(element).visibility !== 'hidden';
       };
       return sliderArrows.some(wouldCover)
-        || (!!residentsCopy && window.innerWidth >= 1024 && window.innerWidth < 1024 && wouldCover(residentsCopy));
+        || (window.innerWidth < 1440 && compactPresentationTargets.some(wouldCover));
     }
 
     function update() {
@@ -306,6 +316,9 @@
     if (typeof ResizeObserver === 'function') {
       const observer = new ResizeObserver(resize);
       for (const { artboard } of tracks) observer.observe(artboard);
+      for (const layer of history?.artboard.querySelectorAll(
+        ':is([data-elem-id="1796562498416"], [data-elem-id="1796562499647"], [data-elem-id="1796562500516"], [data-elem-id="1796562496696"])',
+      ) || []) observer.observe(layer);
     }
     const layoutObserver = new MutationObserver(resize);
     for (const { artboard } of tracks) {
