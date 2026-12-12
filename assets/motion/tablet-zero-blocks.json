@@ -205,23 +205,23 @@
   },
   {
     "recordid": 6586161101,
-    "artboard": {"ab_height-res-768":2592},
+    "artboard": {"ab_height-res-768":2522},
     "update_elements": [
-      {"elem_id": "1796578100139", "left-res-768": 0, "top-res-768": 544, "width-res-768": 100, "height-res-768": 2048},
-      {"elem_id": "1796578101526", "left-res-768": 0, "top-res-768": 544, "width-res-768": 100, "height-res-768": 524},
-      {"elem_id": "1796578103436", "left-res-768": 0, "top-res-768": 1650, "width-res-768": 100, "height-res-768": 524},
+      {"elem_id": "1796578100139", "left-res-768": 0, "top-res-768": 474, "width-res-768": 100, "height-res-768": 2048},
+      {"elem_id": "1796578101526", "left-res-768": 0, "top-res-768": 474, "width-res-768": 100, "height-res-768": 600},
+      {"elem_id": "1796578103436", "left-res-768": 0, "top-res-768": 1498, "width-res-768": 100, "height-res-768": 682},
       {"elem_id": "1796578105520", "left-res-768": 272.5, "top-res-768": 294, "width-res-768": 223, "height-res-768": 200},
       {"elem_id": "1796578106455", "left-res-768": 220, "top-res-768": 160, "width-res-768": 328, "fontsize-res-768": 30},
-      {"elem_id": "1796578173600", "left-res-768": 16, "top-res-768": 1194, "width-res-768": 736, "fontsize-res-768": 24},
-      {"elem_id": "1796578176003", "left-res-768": 154, "top-res-768": 1237, "width-res-768": 460, "fontsize-res-768": 14},
-      {"elem_id": "1796578177265", "left-res-768": 321, "top-res-768": 1355, "width-res-768": 126, "fontsize-res-768": 14},
-      {"elem_id": "1796578178473", "left-res-768": 371, "top-res-768": 1381, "width-res-768": 26, "fontsize-res-768": 24},
-      {"elem_id": "1796578179903", "left-res-768": 291.5, "top-res-768": 1454, "width-res-768": 185, "height-res-768": 28, "fontsize-res-768": 14},
-      {"elem_id": "1796578181561", "left-res-768": 232.5, "top-res-768": 1490, "width-res-768": 303, "height-res-768": 28, "fontsize-res-768": 14},
-      {"elem_id": "1796578182779", "left-res-768": 16, "top-res-768": 2300, "width-res-768": 736, "fontsize-res-768": 24},
-      {"elem_id": "1796578183746", "left-res-768": 154, "top-res-768": 2343, "width-res-768": 460, "fontsize-res-768": 14},
-      {"elem_id": "1796578184693", "left-res-768": 278, "top-res-768": 2478, "width-res-768": 212, "height-res-768": 28, "fontsize-res-768": 14},
-      {"elem_id": "1796578185817", "left-res-768": 326.5, "top-res-768": 2514, "width-res-768": 115, "height-res-768": 28, "fontsize-res-768": 14}
+      {"elem_id": "1796578173600", "left-res-768": 16, "top-res-768": 1124, "width-res-768": 736, "fontsize-res-768": 24, "lineheight-res-768": 0.95},
+      {"elem_id": "1796578176003", "left-res-768": 154, "top-res-768": 1167, "width-res-768": 460, "fontsize-res-768": 14},
+      {"elem_id": "1796578177265", "left-res-768": 321, "top-res-768": 1285, "width-res-768": 126, "fontsize-res-768": 14, "lineheight-res-768": 1},
+      {"elem_id": "1796578178473", "left-res-768": 371, "top-res-768": 1311, "width-res-768": 26, "fontsize-res-768": 24, "lineheight-res-768": 0.95},
+      {"elem_id": "1796578179903", "left-res-768": 291.5, "top-res-768": 1384, "width-res-768": 185, "height-res-768": 28, "fontsize-res-768": 14},
+      {"elem_id": "1796578181561", "left-res-768": 232.5, "top-res-768": 1420, "width-res-768": 303, "height-res-768": 28, "fontsize-res-768": 14},
+      {"elem_id": "1796578182779", "left-res-768": 16, "top-res-768": 2230, "width-res-768": 736, "fontsize-res-768": 24, "lineheight-res-768": 0.95},
+      {"elem_id": "1796578183746", "left-res-768": 154, "top-res-768": 2273, "width-res-768": 460, "fontsize-res-768": 14, "text": "Для сезонных вещей, спортивного инвентаря<br class=\"point-amenities-tablet-break\" style=\"display:none\" /> и туристического снаряжения есть келлеры на&nbsp;этаже.<br class=\"point-amenities-original-break\" /> А в первой секции дополнительно предусмотрены 124&nbsp;индивидуальные колясочные на жилых этажах — нужные вещи хранятся прямо у квартиры, но не занимают полезную площадь&nbsp;дома."},
+      {"elem_id": "1796578184693", "left-res-768": 278, "top-res-768": 2408, "width-res-768": 212, "height-res-768": 28, "fontsize-res-768": 14},
+      {"elem_id": "1796578185817", "left-res-768": 326.5, "top-res-768": 2444, "width-res-768": 115, "height-res-768": 28, "fontsize-res-768": 14}
     ]
   },
   {

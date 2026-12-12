@@ -318,10 +318,32 @@
     height: 145px !important;
   }
   #allrecords #rec6586161101 { --point-amenities-delta: 0px; }
-  #allrecords #rec6586161101 .t396__artboard { height: 2592px !important; }
+  #allrecords #rec6586161101 .t396__artboard { height: 2522px !important; }
   #allrecords #rec6586161101 [data-elem-id="1796578100139"] { height: 2048px !important; }
-  #allrecords #rec6586161101 :is([data-elem-id="1796578101526"],[data-elem-id="1796578103436"]) { height: 524px !important; }
-  #allrecords #rec6586161101 [data-elem-id="1796578103436"] { top: 1650px !important; }
+  #allrecords #rec6586161101 [data-elem-id="1796578101526"] { height: 600px !important; }
+  #allrecords #rec6586161101 [data-elem-id="1796578103436"] {
+    top: 1498px !important;
+    height: 682px !important;
+  }
+  #allrecords #rec6586161101 .point-amenity-nav { bottom: 16px; }
+  #rec6586161101 [data-elem-id="1796578105520"] .tn-atom {
+    position: relative;
+    overflow: hidden;
+  }
+  #rec6586161101 [data-elem-id="1796578105520"] img { visibility: hidden; }
+  #rec6586161101 [data-elem-id="1796578105520"] .tn-atom::before {
+    content: "";
+    position: absolute;
+    inset: -17.59% 0 auto;
+    height: 135.17%;
+    background: url("https://raw.githubusercontent.com/MyCode07/Point-codex/4fdc061ae3428dea25b0ac0c8f2b3007e0165d7e/assets/amenities/amenities-parrot.gif") center / 100% 100% no-repeat;
+  }
+  #rec6586161101 :is([data-elem-id="1796578176003"], [data-elem-id="1796578183746"]) .tn-atom {
+    letter-spacing: -.28px;
+    text-wrap: wrap;
+  }
+  #rec6586161101 .point-amenities-original-break { display: none; }
+  #rec6586161101 .point-amenities-tablet-break { display: initial !important; }
 
   #allrecords #rec6587461801 .t396__artboard { height: 1024px !important; }
   #allrecords #rec6587461801 [data-elem-id="1796579392321"] { top: 160px !important; }
