@@ -370,20 +370,28 @@
 
 @media (min-width: 1024px) and (max-width: 1439px) {
   #rec6589254301 .t396__artboard { height: max(630px, 100svh) !important; }
+  #rec6589254301 :is([data-elem-id="1796584032468"], [data-elem-id="1796584033669"]) { display: block !important; }
+  #rec6589254301 :is([data-elem-id="1796560923009"], [data-elem-id="1796560923878"],
+    [data-elem-id="1796584033932"]) { display: none !important; }
   #rec6589254301 [data-elem-id="1796584032468"] { height: 100% !important; }
   #rec6589254301 [data-elem-id="1796584031674"] {
+    display: table !important;
     top: calc(50% - 190px) !important;
     left: 40px !important;
     width: calc(100% - 80px) !important;
     height: 380px !important;
   }
 
-  #rec6589254301 :is([data-elem-id="1796560923009"], [data-elem-id="1796560923878"]) {
+  #rec6589254301 [data-elem-id="1797102000000000001"] {
+    display: table !important;
     left: 76px !important;
     width: min(27%, 305px) !important;
+    top: calc(50% - 154px) !important;
   }
-  #rec6589254301 [data-elem-id="1796560923009"] { top: calc(50% - 154px) !important; }
-  #rec6589254301 [data-elem-id="1796560923878"] { top: calc(50% - 75px) !important; }
+  #rec6589254301 [data-elem-id="1797102000000000001"] .tn-atom {
+    font-size: 32px !important;
+    line-height: 35px !important;
+  }
   #rec6589254301 [data-elem-type="form"] {
     top: calc(50% - 154px) !important;
     left: 54% !important;

@@ -536,8 +536,9 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
   }
 
   #rec6587461801 [data-elem-id="1796579396161"] {
+    display: block !important;
     left: calc(50% - 426px) !important;
-    top: 162px !important;
+    top: 376px !important;
     width: 145px !important;
     height: auto !important;
     z-index: 20 !important;
