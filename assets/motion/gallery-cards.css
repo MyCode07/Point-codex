@@ -503,7 +503,16 @@
 #rec6583464201 .point-stationary-caption { left: var(--point-comfort-caption-left, 50%); }
 
 @media (min-width: 1024px) and (max-width: 1439px) {
-  #rec6583464201 .t396__artboard { height: var(--point-comfort-height, 1250px) !important; }
+  #rec6583464201 {
+    --point-comfort-bottom-space: 48px;
+    background-color: #fff;
+    /* Keep fractional artboard edges opaque where they meet. */
+    box-shadow: 0 2px #fff;
+  }
+  #rec6584241801 { background-color: #fff; }
+  #rec6583464201 .t396__artboard {
+    height: calc(var(--point-comfort-height, 1220px) + var(--point-comfort-bottom-space)) !important;
+  }
   #rec6583464201 .point-stationary-slider { top: 590px !important; }
 
   #rec6583464201 :is([data-elem-id="1796567675750"], [data-elem-id="1796567677299"]) {
@@ -515,7 +524,7 @@
   #rec6583464201 [data-elem-id="1796567677299"] { top: 344px !important; }
 
   #rec6583464201 [data-elem-id="1796567671820"] {
-    inset: auto auto 0 -12px !important;
+    inset: auto auto var(--point-comfort-bottom-space) -12px !important;
     width: 181px !important;
     height: 300px !important;
   }
