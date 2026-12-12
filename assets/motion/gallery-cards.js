@@ -420,7 +420,7 @@
         } else {
           carousel.style.removeProperty('--point-comfort-deck-bottom');
           if (board && window.innerWidth >= 768 && window.innerWidth < 1440) {
-            let fit = Math.min(1.4, Math.min(560, board.width - 80) / deckWidth);
+            let fit = Math.min(1.4, Math.min(window.innerWidth < 1024 ? 280 : 560, board.width - 80) / deckWidth);
             if (window.innerWidth >= 1024) {
               const header = document.querySelector('#rec6581015701 .t396__artboard');
               const captionSpace = (caption?.offsetHeight || 140) * ratio + 34;

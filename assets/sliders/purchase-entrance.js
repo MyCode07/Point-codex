@@ -38,13 +38,14 @@
         const nav = counter.getBoundingClientRect();
         const controls = nav.height || 50;
         const originalHeight = Math.max(1, ...cards.map((card) => card.offsetHeight));
-        const available = Math.max(100, window.innerHeight - clearance - controls - 64);
+        const tablet = window.innerWidth >= 768 && window.innerWidth < 1024;
+        const available = tablet ? 370 : Math.max(100, window.innerHeight - clearance - controls - 64);
         const scale = Math.min(1, available / originalHeight);
         const viewHeight = Math.ceil(originalHeight * scale) + 24;
         const boardTop = board.getBoundingClientRect().top;
         const top = viewport.getBoundingClientRect().top - boardTop;
         const navTop = nav.top - boardTop - navShift;
-        navShift = Math.round(top + viewHeight + 12 - navTop);
+        navShift = Math.round((tablet ? 675 : top + viewHeight + 12) - navTop);
         section.style.setProperty('--point-purchase-card-scale', scale.toFixed(5));
         section.style.setProperty('--point-purchase-card-row', `${viewHeight}px`);
         section.style.setProperty('--point-purchase-nav-shift', `${navShift}px`);
