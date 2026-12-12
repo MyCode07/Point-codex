@@ -48,8 +48,8 @@
         section.style.setProperty('--point-purchase-card-scale', scale.toFixed(5));
         section.style.setProperty('--point-purchase-card-row', `${viewHeight}px`);
         section.style.setProperty('--point-purchase-nav-shift', `${navShift}px`);
-        const bottomSpacing = window.innerWidth >= 1440 ? 104 : 32;
-        section.style.setProperty('--point-purchase-board-height', `${Math.ceil(top + viewHeight + controls) + bottomSpacing}px`);
+        const bottomSpacing = window.innerWidth >= 1440 ? 92 : window.innerWidth >= 768 ? 64 : 48;
+        section.style.setProperty('--point-purchase-board-height', `${Math.ceil(top + viewHeight + 12 + controls) + bottomSpacing}px`);
         section.classList.add('point-purchase-fit');
       } else {
         navShift = 0;

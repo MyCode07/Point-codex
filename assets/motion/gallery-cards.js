@@ -392,43 +392,42 @@
         }
         let deckLeft = first.left - rail.left + viewport.scrollLeft * scale;
         let deckTop = first.top - rail.top;
-        if (board && window.innerWidth >= 1024 && window.innerWidth < 1920) {
+        carousel.style.removeProperty('--point-comfort-caption-left');
+        if (board && window.innerWidth >= 1440 && window.innerWidth < 1920) {
           const header = document.querySelector('#rec6581015701 .t396__artboard');
           const safeTop = (header?.getBoundingClientRect().bottom || 0) + 24;
           deckTop = safeTop - (rail.top - board.top);
           const room = window.innerHeight - safeTop - 188;
-          const preferredScale = window.innerWidth >= 1440 ? .77 : 1;
-          const fit = Math.max(.25, Math.min(preferredScale, room / deckHeight));
+          const fit = Math.max(.25, Math.min(.77, room / deckHeight));
           deckLeft += deckWidth * (1 - fit) / 2;
           leftLimit -= deckWidth * (1 - fit) / 2;
           rightLimit -= deckWidth * (1 - fit) / 2;
           deckWidth *= fit;
           deckHeight *= fit;
-          if (window.innerWidth >= 1440) {
-            const caption = carousel.querySelector('.point-stationary-caption');
-            const captionSpace = (caption?.offsetHeight || 120) + 34;
-            const center = (safeTop + board.height - 24) / 2;
-            deckTop = center - (deckHeight + captionSpace) / 2 - (rail.top - board.top);
-            const heading = artboard.querySelector('[data-elem-id="1796567674167"]');
-            const body = artboard.querySelector('[data-elem-id="1796567677299"]');
-            if (heading && body) {
-              const previousShift = parseFloat(artboard.style.getPropertyValue('--point-comfort-copy-shift')) || 0;
-              const copyTop = heading.offsetTop;
-              const copyBottom = body.offsetTop + body.offsetHeight;
-              artboard.style.setProperty('--point-comfort-copy-shift', `${previousShift + center - (copyTop + copyBottom) / 2}px`);
-            }
+          const caption = carousel.querySelector('.point-stationary-caption');
+          const captionSpace = (caption?.offsetHeight || 120) + 34;
+          const center = (safeTop + board.height - 24) / 2;
+          deckTop = center - (deckHeight + captionSpace) / 2 - (rail.top - board.top);
+          const heading = artboard.querySelector('[data-elem-id="1796567674167"]');
+          const body = artboard.querySelector('[data-elem-id="1796567677299"]');
+          if (heading && body) {
+            const previousShift = parseFloat(artboard.style.getPropertyValue('--point-comfort-copy-shift')) || 0;
+            const copyTop = heading.offsetTop;
+            const copyBottom = body.offsetTop + body.offsetHeight;
+            artboard.style.setProperty('--point-comfort-copy-shift', `${previousShift + center - (copyTop + copyBottom) / 2}px`);
           }
           carousel.style.setProperty('--point-comfort-deck-bottom', `${(deckTop + deckHeight) / ratio}px`);
         } else {
           carousel.style.removeProperty('--point-comfort-deck-bottom');
-          if (window.innerWidth >= 768 && window.innerWidth < 1024) {
-            const fit = 1.4;
-            const extra = deckWidth * (fit - 1) / 2;
-            deckLeft -= extra;
-            leftLimit += extra;
-            rightLimit += extra;
+          if (board && window.innerWidth >= 768 && window.innerWidth < 1440) {
+            const fit = Math.min(1.4, Math.min(560, board.width - 80) / deckWidth);
             deckWidth *= fit;
             deckHeight *= fit;
+            const centeredLeft = (board.width - deckWidth) / 2;
+            deckLeft = board.left + centeredLeft - rail.left;
+            leftLimit = 12 - centeredLeft;
+            rightLimit = board.width - 12 - centeredLeft;
+            carousel.style.setProperty('--point-comfort-caption-left', `${(deckLeft + deckWidth / 2) / ratio}px`);
             carousel.style.setProperty('--point-comfort-deck-bottom', `${(deckTop + deckHeight) / ratio}px`);
           }
         }

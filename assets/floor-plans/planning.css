@@ -388,3 +388,14 @@
   #rec6584241801 [data-elem-id="1796570082637"] { top: 1215px !important; }
   #rec6584241801 [data-elem-id="1796570001949"] { top: 1269px !important; }
 }
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  #rec6584241801 [data-elem-id="1796570140030"] {
+    inset: auto 50% 0 auto !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  #rec6584241801 [data-elem-id="1796570141097"] { width: 126px !important; height: 155px !important; }
+  #rec6584241801 [data-elem-id="1796570142134"] { top: 488px !important; right: 0 !important; }
+}
