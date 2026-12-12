@@ -12,19 +12,22 @@
     display: grid;
     grid-template-columns: 1fr minmax(0, 362px);
     grid-template-rows: 287px 1fr;
-    border-radius: 6px;
+    background: transparent;
   }
-  .point-menu-photo { grid-column: 2; height: 287px; border-radius: 6px 6px 0 0; }
+  .point-menu-photo { grid-column: 2; height: 287px; border-radius: 8px 8px 0 0; }
   .point-menu-character { inset: auto auto 0 calc(50% - 133px); width: 177px; height: 400px; }
   .point-menu-offer > div {
     grid-column: 2;
     display: grid;
     justify-items: center;
     align-content: start;
-    row-gap: 30px;
-    padding: 58px 16px 60px;
+    row-gap: 50px;
+    padding: 60px 30px;
+    background: #fff;
+    border-radius: 0 0 8px 8px;
   }
-  .point-menu-offer p { width: 184px; max-width: 100%; margin: 0; }
+  .point-menu-offer p { width: max-content; max-width: 100%; margin: 0; line-height: 23px; }
+  .point-menu-offer .point-menu-tablet-break { display: initial !important; }
   .point-menu-offer .point-menu-callback {
     box-sizing: border-box;
     width: 174px;
@@ -32,6 +35,7 @@
     height: 50px;
     min-height: 0;
     padding: 0 12px;
+    border-radius: 6px;
   }
 
   #rec6581157301 {
@@ -84,7 +88,11 @@
   #rec6576645801 [data-elem-id="1796552165992"] a.tn-atom { padding-inline: 16px; }
   .point-intro--active > #rec6580571501 > .t396 { padding-top: 0; }
 
-  #rec6580812501 .t396__artboard { height: 1024px !important; }
+  #allrecords #rec6580812501 .t396__artboard {
+    height: 1024px !important;
+    min-height: 1024px;
+  }
+  #rec6580812501 .point-form-artwork { display: none; }
   #rec6580812501.point-discount-title-ready [data-elem-id="1796560923009"] {
     inset: 351px auto auto calc(50% - 170px) !important;
     width: 340px !important;
@@ -147,7 +155,11 @@
   #point-contact-dialog .point-contact-content .t-form__inputsbox > .t-input-group_nm { margin-bottom: 12px !important; }
   #point-contact-dialog .point-contact-content .t-form__inputsbox > .t-input-group_ph { margin-bottom: 40px !important; }
   #point-contact-dialog .point-contact-content .t-form__inputsbox .t-submit { width: 152px !important; }
-  #point-contact-dialog .point-contact-illustration img { width: 340px; height: min(300px,30dvh); margin: clamp(24px,15.4dvh,157px) -142px 0 auto; }
+  #point-contact-dialog .point-contact-illustration img {
+    width: 340px;
+    height: min(300px, 30dvh);
+    margin: clamp(24px, 15.4dvh, 157px) auto 0;
+  }
 
   #rec6581430401 { --point-history-inset: 16px; --point-history-bottom: 80px; --point-history-min-height: 1024px; }
   #rec6581430401 :is([data-elem-id="1796562493114"],[data-elem-id="1796562494093"]) {
@@ -162,13 +174,37 @@
   #rec6581430401 [data-elem-id="1796562499647"] .tn-atom { font-size: 20px !important; }
   #rec6581430401 [data-elem-id="1796562501314"] { left: 102.0833% !important; width: 232px !important; height: 50px !important; }
   #rec6581430401 [data-elem-id="1796562491928"] img { width: 1538px !important; top: -263px; left: -769px; }
+  #allrecords #rec6581430401 .point-history-artwork {
+    inset: 261px auto auto calc(var(--point-history-panel-left, 1268px) - 112px) !important;
+    width: 431.2px !important;
+    height: 560px !important;
+  }
   .point-history-scene > #rec6581628901 { --point-architecture-start-offset: 0px; }
 
-  #rec6581883801 [data-elem-id="1796563474022"] .tn-atom { font-size: 64px !important; }
-  #rec6581883801 [data-elem-id="1796563472522"] {
-    inset: auto auto 0 calc(50% - 798px) !important;
-    width: 1468px !important;
+  #allrecords #rec6581883801 :is([data-elem-id="1796563471999"], [data-elem-id="1796563472522"],
+     [data-elem-id="1796563473005"]) { display: none !important; }
+  #allrecords #rec6581883801 [data-elem-id="1796563474022"] {
+    inset: 392px 0 auto !important;
+    width: min(700px, 100%) !important;
+    margin-inline: auto;
+    translate: 0 var(--point-curtain-title-shift, 0px);
+  }
+  #allrecords #rec6581883801 [data-elem-id="1796563474022"] .tn-atom {
+    font-size: 64px !important;
+    line-height: .95 !important;
+    letter-spacing: -.64px !important;
+    text-wrap: balance;
+  }
+  #allrecords #rec6581883801 :is([data-elem-id="1797312300000000005"], [data-elem-id="1797312300000000006"]) {
+    inset: 446px auto auto calc(50% - 384px) !important;
+    width: 768px !important;
     height: 578px !important;
+  }
+  #allrecords #rec6581883801 [data-elem-id="1797312300000000005"] { opacity: calc(1 - var(--point-tablet-mask-blend, 0)); }
+  #allrecords #rec6581883801 [data-elem-id="1797312300000000006"] { opacity: var(--point-tablet-mask-blend, 0); }
+  #allrecords .point-complex-curtain > #rec6581883801 {
+    background-color: #fff !important;
+    clip-path: inset(0 0 max(0px, calc(100% - var(--point-curtain-edge, 100%))));
   }
   #allrecords #rec6582012001 > .t396 > .t396__artboard { height: 1024px !important; }
   #allrecords #rec6582012001 [data-elem-id="1796563760618"],
@@ -176,17 +212,42 @@
     display: block !important;
     inset: 57px auto auto 0 !important;
     width: 100% !important;
-    height: 707px !important;
+    height: calc(707px + var(--point-tablet-photo-extension, 0px)) !important;
   }
-  #allrecords .point-complex-curtain-scene #rec6582012001 [data-elem-id="1796563760618"] {
-    clip-path: inset(calc(var(--point-curtain-cover, 331px) * (707 / 331)) 0 0);
+  #allrecords #rec6582012001 [data-elem-id="1796563760618"] .tn-atom { position: relative; overflow: hidden; }
+  #allrecords #rec6582012001 [data-elem-id="1796563760618"] img { visibility: hidden; }
+  #allrecords #rec6582012001 [data-elem-id="1796563760618"] .tn-atom::before {
+    content: "";
+    position: absolute;
+    inset: auto auto -100.37px calc(50% - 785px);
+    width: 1425.64px;
+    height: 807.37px;
+    background: url("https://static.tildacdn.com/tila3162-6366-4536-a237-386566376131/ca212ca8187d6747.png") center / 100% 100% no-repeat;
   }
-  #allrecords #rec6582012001 [data-elem-id="1796563760618"] img { height: 707px !important; object-fit: cover; }
-  #allrecords .point-complex-curtain #rec6581883801 [data-elem-id="1796563474022"] { top: 50% !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    #allrecords .point-complex-curtain-scene #rec6582012001 [data-elem-id="1796563760618"] {
+      clip-path: inset(var(--point-curtain-cover, 100%) 0 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #allrecords .point-complex-curtain > #rec6581883801 { display: none !important; }
+  }
+  #allrecords #rec6582012001 [data-elem-id="1796563827268"] {
+    display: block !important;
+    inset: 197.93px auto auto calc(50% - 342px) !important;
+    width: 253.87px !important;
+    height: 441.6px !important;
+  }
+  #allrecords #rec6582012001 [data-elem-id="1796563827573"] { display: none !important; }
+  #allrecords #rec6582012001 [data-elem-id="1796563860580"] { display: none !important; }
+  #allrecords #rec6582012001 :is([data-elem-id="1796563827844"], [data-elem-id="1796563828120"]) {
+    width: 49px !important;
+    height: 60px !important;
+  }
   #rec6582012001 [data-elem-id="1796563827844"] { left: calc(50% - 257px) !important; top: 126px !important; }
-  #rec6582012001 [data-elem-id="1796563862163"] { left: calc(50% - 257px) !important; top: 139px !important; }
+  #rec6582012001 [data-elem-id="1796563862163"] { left: calc(50% - 250.5px) !important; top: 139px !important; }
   #rec6582012001 [data-elem-id="1796563828120"] { left: calc(50% + 178px) !important; top: 176px !important; }
-  #rec6582012001 [data-elem-id="1796563862891"] { left: calc(50% + 178px) !important; top: 189px !important; }
+  #rec6582012001 [data-elem-id="1796563862891"] { left: calc(50% + 184.5px) !important; top: 189px !important; }
   #rec6582012001 [data-elem-id="1796563860967"] { top: 681px !important; }
   #rec6582012001 :is([data-elem-id="1796563861370"],[data-elem-id="1796563861776"],
     [data-elem-id="1796563872614"],[data-elem-id="1796563874341"],[data-elem-id="1796563875743"]) { top: 705px !important; }
@@ -226,6 +287,8 @@
 
   #allrecords #rec6584241801 .t396__artboard { height: 2048px !important; }
   #rec6584241801 [data-elem-id="1796569924706"] { height: 1024px !important; }
+  #allrecords #rec6584241801 :is([data-elem-id="1796570141097"], [data-elem-id="1796570142134"],
+    [data-elem-id="1796570140030"], [data-elem-id="1796570138984"]) { display: none !important; }
   #rec6584241801 [data-elem-id="1796569926992"] { top: 160px !important; }
   #rec6584241801 [data-elem-id="1796569928437"] { top: 274px !important; }
   #rec6584241801 [data-elem-id="1796569926439"] {
@@ -292,10 +355,24 @@
     [data-elem-id="1796582895000"],[data-elem-id="1796582896279"],
     [data-elem-id="1796582897305"],[data-elem-id="1796582937547"]) { height: 1024px !important; }
   #rec6588865901 [data-elem-id="1796582896279"] .tn-atom { background: #d9865a !important; }
-  #rec6588865901 [data-elem-id="1796582945625"] { left: 2.0833% !important; top: 892px !important; bottom: auto !important; }
-  #rec6588865901 [data-elem-id="1796582950710"] { left: 167.1875% !important; top: 894px !important; bottom: auto !important; }
+  #allrecords #rec6588865901 :is([data-elem-id="1796582938721"], [data-elem-id="1796582939645"],
+    [data-elem-id="1796582940579"], [data-elem-id="1796582941513"]) { display: none !important; }
+  #rec6588865901 [data-elem-id="1797312300000000009"] { left: calc(65.1042% - 175px) !important; }
+  #rec6588865901 [data-elem-id="1797312300000000010"] { left: calc(230.2083% - 175px) !important; }
+  #rec6588865901 :is([data-elem-id="1796582942455"], [data-elem-id="1796582944250"],
+    [data-elem-id="1796582945625"]) { left: 16px !important; }
+  #rec6588865901 :is([data-elem-id="1796582947621"], [data-elem-id="1796582949314"],
+    [data-elem-id="1796582950710"]) { left: calc(165.1042% + 16px) !important; }
+  #rec6588865901 :is([data-elem-id="1796582942455"], [data-elem-id="1796582947621"]) { width: 274px !important; }
+  #rec6588865901 [data-elem-id="1796582942455"] { top: 420px !important; }
+  #rec6588865901 [data-elem-id="1796582947621"] { top: 400px !important; }
+  #rec6588865901 [data-elem-id="1796582944250"] { top: 526px !important; width: 383px !important; }
+  #rec6588865901 [data-elem-id="1796582949314"] { top: 506px !important; width: 280px !important; }
+  #rec6588865901 [data-elem-id="1796582945625"] { top: 738px !important; bottom: auto !important; }
+  #rec6588865901 [data-elem-id="1796582950710"] { top: 760px !important; bottom: auto !important; }
   #rec6588865901 .point-apartment-benefits { justify-items: start; gap: 12px; }
-  #rec6588865901 .point-apartment-benefits li { line-height: 14px; }
+  #rec6588865901 .point-apartment-benefits li { align-items: center; line-height: 14px; }
+  #rec6588865901 .point-apartment-benefits li::before { margin-top: 0; }
 
   #rec6589402801 [data-elem-id="1796584484932"] .tn-atom { font-size: 12px !important; line-height: 14px !important; }
   #point-infrastructure-map .point-map-image { width: max(1538px,150dvh); }
@@ -307,6 +384,6 @@
     width: calc(100% - 32px);
     bottom: 80px;
     padding: 12px 16px;
-    border-radius: 8px;
+    border-radius: 64px;
   }
 }

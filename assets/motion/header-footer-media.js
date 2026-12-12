@@ -24,7 +24,8 @@
     const content = new Map();
     for (const branch of branches) {
       const board = branch.closest('.t396__artboard');
-      if (!board || !branch.offsetWidth) continue;
+      const tabletArtwork = /\/(?:blue|plan|apartments)-tablet-/.test(branch.dataset.original || '');
+      if (!board || !branch.offsetWidth || tabletArtwork) continue;
       if (!content.has(board)) {
         const layers = board.querySelectorAll(':scope > :is([data-elem-type="text"], [data-elem-type="button"], [data-elem-type="form"])');
         const boxes = [...layers].filter((layer) => layer.getClientRects().length)
@@ -70,7 +71,7 @@
         <div class="point-menu-offer">
           <img class="point-menu-photo" src="${poster}" alt="">
           <img class="point-menu-character" src="${menuCharacter}" alt="">
-          <div><p>Квартиры в <em>обжитом</em> районе<br>от 3 млн.</p>
+          <div><p>Квартиры в <br class="point-menu-tablet-break" style="display:none"><em>обжитом</em> районе<br>от 3 млн.</p>
             <button class="point-menu-callback" type="button" aria-haspopup="dialog">Заказать звонок</button>
           </div>
         </div>

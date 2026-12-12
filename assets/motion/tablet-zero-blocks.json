@@ -52,7 +52,21 @@
     "artboard": {"ab_height-res-768":1024},
     "update_elements": [
       {"elem_id": "1796560923009", "left-res-768": 214, "top-res-768": 351, "width-res-768": 340, "fontsize-res-768": 30},
-      {"elem_id": "1796560924583", "left-res-768": 214, "top-res-768": 485, "width-res-768": 340}
+      {"elem_id": "1796560924583", "left-res-768": 214, "top-res-768": 485, "width-res-768": 340},
+      {"elem_id": "1796561108907", "hidden-res-768": "y"},
+      {"elem_id": "1796561109329", "hidden-res-768": "y"},
+      {"elem_id": "1796561109751", "hidden-res-768": "y"},
+      {"elem_id": "1796561110043", "hidden-res-768": "y"},
+      {"elem_id": "1796561110395", "hidden-res-768": "y"},
+      {"elem_id": "1796561110658", "hidden-res-768": "y"},
+      {"elem_id": "1796561110924", "hidden-res-768": "y"},
+      {"elem_id": "1796561111191", "hidden-res-768": "y"}
+    ],
+    "add_elements": [
+      {"elem_id": "1797312300000000001", "left-res-768": 0, "top-res-768": 0, "width-res-768": 242, "height-res-768": 358, "hidden": "y", "hidden-res-360": "y", "hidden-res-768": "n", "hidden-res-1024": "y", "hidden-res-1440": "y", "elem_type": "image", "layer": "Планшет · верхний фоновый шейп", "container": "window", "axisx": "left", "axisy": "top", "img": "https://static.tildacdn.com/tila3035-3234-4661-b934-363434623239/blue-tablet-shape-to.svg", "imagefit": "fill", "imageposition": "center center", "pevent": "none", "zindex": "6", "leftunits": "px", "topunits": "px", "widthunits": "px", "heightunits": "px", "widthmode": "fixed", "heightmode": "fixed", "filewidth": "242", "fileheight": "358", "left": 0, "top": 0, "width": 242, "height": 358},
+      {"elem_id": "1797312300000000002", "left-res-768": 0, "top-res-768": 813.5, "width-res-768": 264, "height-res-768": 211, "hidden": "y", "hidden-res-360": "y", "hidden-res-768": "n", "hidden-res-1024": "y", "hidden-res-1440": "y", "elem_type": "image", "layer": "Планшет · нижний фоновый шейп", "container": "window", "axisx": "right", "axisy": "top", "img": "https://static.tildacdn.com/tila3236-3965-4362-b337-366634636437/blue-tablet-shape-bo.svg", "imagefit": "fill", "imageposition": "center center", "pevent": "none", "zindex": "6", "leftunits": "px", "topunits": "px", "widthunits": "px", "heightunits": "px", "widthmode": "fixed", "heightmode": "fixed", "filewidth": "264", "fileheight": "211", "left": 0, "top": 813.5, "width": 264, "height": 211},
+      {"elem_id": "1797312300000000003", "left-res-768": 0, "top-res-768": 0, "width-res-768": 175, "height-res-768": 300, "hidden": "y", "hidden-res-360": "y", "hidden-res-768": "n", "hidden-res-1024": "y", "hidden-res-1440": "y", "elem_type": "image", "layer": "Планшет · верхняя ветка", "container": "window", "axisx": "right", "axisy": "top", "img": "https://static.tildacdn.com/tila3430-3138-4466-b565-376166613139/blue-tablet-branch-t.svg", "imagefit": "fill", "imageposition": "center center", "pevent": "none", "zindex": "8", "leftunits": "px", "topunits": "px", "widthunits": "px", "heightunits": "px", "widthmode": "fixed", "heightmode": "fixed", "filewidth": "175", "fileheight": "300", "left": 0, "top": 0, "width": 175, "height": 300},
+      {"elem_id": "1797312300000000004", "left-res-768": 0, "top-res-768": 744, "width-res-768": 185, "height-res-768": 280, "hidden": "y", "hidden-res-360": "y", "hidden-res-768": "n", "hidden-res-1024": "y", "hidden-res-1440": "y", "elem_type": "image", "layer": "Планшет · нижняя ветка", "container": "window", "axisx": "left", "axisy": "top", "img": "https://static.tildacdn.com/tila3665-3766-4366-a466-303138663431/blue-tablet-branch-b.svg", "imagefit": "fill", "imageposition": "center center", "pevent": "none", "zindex": "8", "leftunits": "px", "topunits": "px", "widthunits": "px", "heightunits": "px", "widthmode": "fixed", "heightmode": "fixed", "filewidth": "185", "fileheight": "280", "left": 0, "top": 744, "width": 185, "height": 280}
     ]
   },
   {
@@ -68,7 +82,8 @@
       {"elem_id": "1796562496696", "left-res-768": 2.0833, "top-res-768": 876, "width-res-768": 52.0833, "fontsize-res-768": 14},
       {"elem_id": "1796562499647", "left-res-768": 167.1875, "top-res-768": 160, "width-res-768": 42.96875, "fontsize-res-768": 20},
       {"elem_id": "1796562500516", "left-res-768": 167.1875, "top-res-768": 842, "width-res-768": 52.0833, "fontsize-res-768": 14},
-      {"elem_id": "1796562501314", "left-res-768": 102.0833, "top-res-768": 894, "width-res-768": 232, "height-res-768": 50, "fontsize-res-768": 16}
+      {"elem_id": "1796562501314", "left-res-768": 102.0833, "top-res-768": 894, "width-res-768": 232, "height-res-768": 50, "fontsize-res-768": 16},
+      {"elem_id": "1796562492316", "left-res-768": 1156, "top-res-768": 261, "width-res-768": 431.2, "height-res-768": 560, "leftunits-res-768": "px", "container-res-768": "window"}
     ]
   },
   {
@@ -87,8 +102,14 @@
     "recordid": 6581883801,
     "artboard": {"ab_height-res-768":1024},
     "update_elements": [
-      {"elem_id": "1796563472522", "left-res-768": -414, "top-res-768": 446, "width-res-768": 1468, "height-res-768": 578},
-      {"elem_id": "1796563474022", "left-res-768": 34, "top-res-768": 392, "width-res-768": 700, "fontsize-res-768": 64}
+      {"elem_id": "1796563472522", "left-res-768": -414, "top-res-768": 446, "width-res-768": 1468, "height-res-768": 578, "hidden-res-768": "y"},
+      {"elem_id": "1796563474022", "left-res-768": 34, "top-res-768": 392, "width-res-768": 700, "fontsize-res-768": 64, "hidden-res-768": "n"},
+      {"elem_id": "1796563471999", "hidden-res-768": "y"},
+      {"elem_id": "1796563473005", "hidden-res-768": "y"}
+    ],
+    "add_elements": [
+      {"elem_id": "1797312300000000005", "left-res-768": 0, "top-res-768": 446, "width-res-768": 768, "height-res-768": 578, "hidden": "y", "hidden-res-360": "y", "hidden-res-768": "n", "hidden-res-1024": "y", "hidden-res-1440": "y", "elem_type": "image", "layer": "Планшет · маска ЖК", "container": "window", "axisx": "left", "axisy": "top", "img": "https://static.tildacdn.com/tila3363-6437-4230-b933-663962353863/complex-tablet-mask.svg", "imagefit": "fill", "imageposition": "center center", "pevent": "none", "zindex": "3", "leftunits": "px", "topunits": "px", "widthunits": "px", "heightunits": "px", "widthmode": "fixed", "heightmode": "fixed", "filewidth": "768", "fileheight": "578", "left": 0, "top": 446, "width": 768, "height": 578},
+      {"elem_id": "1797312300000000006", "left-res-768": 0, "top-res-768": 446, "width-res-768": 768, "height-res-768": 578, "hidden": "y", "hidden-res-360": "y", "hidden-res-768": "n", "hidden-res-1024": "y", "hidden-res-1440": "y", "elem_type": "image", "layer": "Планшет · маска ЖК при раскрытии", "container": "window", "axisx": "left", "axisy": "top", "img": "https://static.tildacdn.com/tila6633-3061-4637-a362-383830636233/complex-tablet-mask-.svg", "imagefit": "fill", "imageposition": "center center", "pevent": "none", "zindex": "4", "leftunits": "px", "topunits": "px", "widthunits": "px", "heightunits": "px", "widthmode": "fixed", "heightmode": "fixed", "filewidth": "768", "fileheight": "578", "left": 0, "top": 446, "width": 768, "height": 578}
     ]
   },
   {
@@ -99,7 +120,12 @@
       {"elem_id": "1796563827844", "left-res-768": 127, "top-res-768": 126, "width-res-768": 49, "height-res-768": 60},
       {"elem_id": "1796563828120", "left-res-768": 562, "top-res-768": 176, "width-res-768": 49, "height-res-768": 60},
       {"elem_id": "1796563860967", "left-res-768": 220, "top-res-768": 681, "width-res-768": 328, "height-res-768": 167},
-      {"elem_id": "1796563877838", "left-res-768": 297, "top-res-768": 778, "width-res-768": 174, "height-res-768": 50}
+      {"elem_id": "1796563877838", "left-res-768": 297, "top-res-768": 778, "width-res-768": 174, "height-res-768": 50},
+      {"elem_id": "1796563827268", "left-res-768": 42, "top-res-768": 197.93, "width-res-768": 253.87, "height-res-768": 441.6, "hidden-res-768": "n"},
+      {"elem_id": "1796563827573", "hidden-res-768": "y"},
+      {"elem_id": "1796563862163", "left-res-768": 133.5, "top-res-768": 139, "width-res-768": 36},
+      {"elem_id": "1796563862891", "left-res-768": 568.5, "top-res-768": 189, "width-res-768": 36},
+      {"elem_id": "1796563860580", "hidden-res-768": "y"}
     ]
   },
   {
@@ -148,7 +174,15 @@
       {"elem_id": "1796570079760", "left-res-768": 162, "top-res-768": 1838, "width-res-768": 111, "fontsize-res-768": 14},
       {"elem_id": "1796570080682", "left-res-768": 285, "top-res-768": 1838, "width-res-768": 86, "fontsize-res-768": 14},
       {"elem_id": "1796570081627", "left-res-768": 383, "top-res-768": 1838, "width-res-768": 59, "fontsize-res-768": 14},
-      {"elem_id": "1796570082637", "left-res-768": 454, "top-res-768": 1838, "width-res-768": 151, "fontsize-res-768": 14}
+      {"elem_id": "1796570082637", "left-res-768": 454, "top-res-768": 1838, "width-res-768": 151, "fontsize-res-768": 14},
+      {"elem_id": "1796570142134", "hidden-res-768": "y"},
+      {"elem_id": "1796570141097", "hidden-res-768": "y"},
+      {"elem_id": "1796570140030", "hidden-res-768": "y"},
+      {"elem_id": "1796570138984", "hidden-res-768": "y"}
+    ],
+    "add_elements": [
+      {"elem_id": "1797312300000000007", "left-res-768": 0, "top-res-768": 0, "width-res-768": 176, "height-res-768": 300, "hidden": "y", "hidden-res-360": "y", "hidden-res-768": "n", "hidden-res-1024": "y", "hidden-res-1440": "y", "elem_type": "image", "layer": "Планшет · верхняя ветка", "container": "window", "axisx": "left", "axisy": "top", "img": "https://static.tildacdn.com/tila3266-3263-4237-b932-346237323935/plan-tablet-branch-t.svg", "imagefit": "fill", "imageposition": "center center", "pevent": "none", "zindex": "6", "leftunits": "px", "topunits": "px", "widthunits": "px", "heightunits": "px", "widthmode": "fixed", "heightmode": "fixed", "filewidth": "176", "fileheight": "300", "left": 0, "top": 0, "width": 176, "height": 300},
+      {"elem_id": "1797312300000000008", "left-res-768": 0, "top-res-768": 724, "width-res-768": 176, "height-res-768": 300, "hidden": "y", "hidden-res-360": "y", "hidden-res-768": "n", "hidden-res-1024": "y", "hidden-res-1440": "y", "elem_type": "image", "layer": "Планшет · нижняя ветка", "container": "window", "axisx": "right", "axisy": "top", "img": "https://static.tildacdn.com/tila3638-3730-4336-a533-366566663539/plan-tablet-branch-b.svg", "imagefit": "fill", "imageposition": "center center", "pevent": "none", "zindex": "6", "leftunits": "px", "topunits": "px", "widthunits": "px", "heightunits": "px", "widthmode": "fixed", "heightmode": "fixed", "filewidth": "176", "fileheight": "300", "left": 0, "top": 724, "width": 176, "height": 300}
     ]
   },
   {
@@ -203,7 +237,16 @@
   },
   {
     "recordid": 6588058701,
-    "artboard": {"ab_height-res-768":799}
+    "artboard": {"ab_height-res-768":799},
+    "update_elements": [
+      {"elem_id": "1796645048270000001", "width-res-768": 16, "height-res-768": 16},
+      {"elem_id": "1796645050144000002", "width-res-768": 16, "height-res-768": 16}
+    ],
+    "update_groups": [
+      {"id": "1796580579674000006", "width-res-768": 144, "height-res-768": 44, "left-res-768": 312, "flexgapx-res-768": 56},
+      {"id": "1796580579673000003", "width-res-768": 44, "height-res-768": 44, "left-res-768": 312, "borderradius-res-768": "1000px 1000px 1000px 1000px"},
+      {"id": "1796580579673000005", "width-res-768": 44, "height-res-768": 44, "left-res-768": 412, "borderradius-res-768": "1000px 1000px 1000px 1000px"}
+    ]
   },
   {
     "recordid": 6588865901,
@@ -213,12 +256,20 @@
       {"elem_id": "1796582896279", "left-res-768": 165.1042, "top-res-768": 0, "width-res-768": 65.1042, "height-res-768": 1024},
       {"elem_id": "1796582897305", "left-res-768": 65.1042, "top-res-768": 0, "width-res-768": 100, "height-res-768": 1024},
       {"elem_id": "1796582937547", "left-res-768": 230.2083, "top-res-768": 0, "width-res-768": 100, "height-res-768": 1024},
-      {"elem_id": "1796582942455", "left-res-768": 2.0833, "top-res-768": 160, "width-res-768": 35.6771, "fontsize-res-768": 30},
-      {"elem_id": "1796582944250", "left-res-768": 2.0833, "top-res-768": 680, "width-res-768": 49.8698, "fontsize-res-768": 14},
-      {"elem_id": "1796582945625", "left-res-768": 2.0833, "top-res-768": 892, "width-res-768": 232, "height-res-768": 50, "fontsize-res-768": 16},
-      {"elem_id": "1796582947621", "left-res-768": 167.1875, "top-res-768": 160, "width-res-768": 35.6771, "fontsize-res-768": 30},
-      {"elem_id": "1796582949314", "left-res-768": 167.1875, "top-res-768": 640, "width-res-768": 36.4583, "fontsize-res-768": 14},
-      {"elem_id": "1796582950710", "left-res-768": 167.1875, "top-res-768": 894, "width-res-768": 232, "height-res-768": 50, "fontsize-res-768": 16}
+      {"elem_id": "1796582942455", "left-res-768": 2.0833, "top-res-768": 420, "width-res-768": 35.6771, "fontsize-res-768": 30},
+      {"elem_id": "1796582944250", "left-res-768": 2.0833, "top-res-768": 526, "width-res-768": 49.8698, "fontsize-res-768": 14},
+      {"elem_id": "1796582945625", "left-res-768": 2.0833, "top-res-768": 738, "width-res-768": 232, "height-res-768": 50, "fontsize-res-768": 16},
+      {"elem_id": "1796582947621", "left-res-768": 167.1875, "top-res-768": 400, "width-res-768": 35.6771, "fontsize-res-768": 30},
+      {"elem_id": "1796582949314", "left-res-768": 167.1875, "top-res-768": 506, "width-res-768": 36.4583, "fontsize-res-768": 14},
+      {"elem_id": "1796582950710", "left-res-768": 167.1875, "top-res-768": 760, "width-res-768": 232, "height-res-768": 50, "fontsize-res-768": 16},
+      {"elem_id": "1796582938721", "hidden-res-768": "y"},
+      {"elem_id": "1796582939645", "hidden-res-768": "y"},
+      {"elem_id": "1796582940579", "hidden-res-768": "y"},
+      {"elem_id": "1796582941513", "hidden-res-768": "y"}
+    ],
+    "add_elements": [
+      {"elem_id": "1797312300000000009", "left-res-768": 325, "top-res-768": 0, "width-res-768": 176, "height-res-768": 300, "hidden": "y", "hidden-res-360": "y", "hidden-res-768": "n", "hidden-res-1024": "y", "hidden-res-1440": "y", "elem_type": "image", "layer": "Планшет · ветка секции «Для жизни»", "container": "window", "axisx": "left", "axisy": "top", "img": "https://static.tildacdn.com/tila3638-6135-4733-b831-663563353762/apartments-tablet-br.svg", "imagefit": "fill", "imageposition": "center center", "pevent": "none", "zindex": "7", "leftunits": "px", "topunits": "px", "widthunits": "px", "heightunits": "px", "widthmode": "fixed", "heightmode": "fixed", "filewidth": "176", "fileheight": "300", "left": 325, "top": 0, "width": 176, "height": 300},
+      {"elem_id": "1797312300000000010", "left-res-768": 1593, "top-res-768": 0, "width-res-768": 176, "height-res-768": 300, "hidden": "y", "hidden-res-360": "y", "hidden-res-768": "n", "hidden-res-1024": "y", "hidden-res-1440": "y", "elem_type": "image", "layer": "Планшет · ветка секции «Для инвестиций»", "container": "window", "axisx": "left", "axisy": "top", "img": "https://static.tildacdn.com/tila3638-6135-4733-b831-663563353762/apartments-tablet-br.svg", "imagefit": "fill", "imageposition": "center center", "pevent": "none", "zindex": "7", "leftunits": "px", "topunits": "px", "widthunits": "px", "heightunits": "px", "widthmode": "fixed", "heightmode": "fixed", "filewidth": "176", "fileheight": "300", "left": 1593, "top": 0, "width": 176, "height": 300}
     ]
   },
   {
