@@ -33,10 +33,13 @@
       }
 
       const layer = branch.closest('[data-elem-id]');
+      const corner = layer && window.innerWidth >= 768 && window.innerWidth < 1440
+        && layer.matches('#rec6582701801 .tn-elem, #rec6585118001 .tn-elem, #rec6589402801 .tn-elem, #rec6583351001 .tn-elem, #rec6584241801 .tn-elem, #rec6583464201 .tn-elem, #rec6587461801 .tn-elem');
       const right = layer?.dataset.fieldAxisxValue === 'right'
         || /right|-r\./.test(branch.dataset.original || branch.parentElement.className);
-      branch.style.setProperty('--point-branch-origin', (right ? 'right' : 'left') + ' center');
-      const max = window.innerWidth >= 1024 && window.innerWidth < 1440 ? .45
+      const bottom = layer?.matches('[data-elem-id="1796570140030"], [data-elem-id="1796567671820"], [data-elem-id="1796567315938"], [data-elem-id="1796567317386"], [data-elem-id="1796579390220"], [data-elem-id="1796579391567"]');
+      branch.style.setProperty('--point-branch-origin', (right ? 'right' : 'left') + (corner ? bottom ? ' bottom' : ' top' : ' center'));
+      const max = window.innerWidth >= 1024 && window.innerWidth < 1440 ? .5175
         : branch.closest('#rec6583464201') && window.innerWidth >= 768 && window.innerWidth < 1920 ? .77 : 1;
       const fit = [max, max * .75, max * .5, max * .3].some((scale) => {
         branch.style.setProperty('--point-branch-scale', scale);
