@@ -412,9 +412,10 @@
             const heading = artboard.querySelector('[data-elem-id="1796567674167"]');
             const body = artboard.querySelector('[data-elem-id="1796567677299"]');
             if (heading && body) {
+              const previousShift = parseFloat(artboard.style.getPropertyValue('--point-comfort-copy-shift')) || 0;
               const copyTop = heading.offsetTop;
               const copyBottom = body.offsetTop + body.offsetHeight;
-              artboard.style.setProperty('--point-comfort-copy-shift', `${center - (copyTop + copyBottom) / 2}px`);
+              artboard.style.setProperty('--point-comfort-copy-shift', `${previousShift + center - (copyTop + copyBottom) / 2}px`);
             }
           }
           carousel.style.setProperty('--point-comfort-deck-bottom', `${(deckTop + deckHeight) / ratio}px`);
