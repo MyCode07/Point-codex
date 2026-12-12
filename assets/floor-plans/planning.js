@@ -104,6 +104,7 @@
     function render() {
       const variants = options[kinds[type]];
       const plan = variants[variant];
+      gallery.dataset.tabletDefault = String(type === 0 && variant === 0);
       fields[0].textContent = plan.title;
       amount.textContent = plan.area;
       const values = [plan.section, plan.floor, plan.bathrooms, plan.ceiling];
