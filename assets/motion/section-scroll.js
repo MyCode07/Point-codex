@@ -101,15 +101,8 @@
     if (!panel || !image || !body) return () => {};
 
     const original = 'https://raw.githubusercontent.com/MyCode07/Point-codex/c3383906d6cb55ec3722c0f2c3aad8bc81489b0d/assets/history/history-illustration.gif';
-    const tablet = matchMedia('(min-width: 768px) and (max-width: 1023px)');
-    const tabletGif = 'https://static.tildacdn.com/tila6634-3164-4438-b165-303030613561/history-illustration.gif';
-    const selectArtwork = () => {
-      const source = tablet.matches ? tabletGif : original;
-      image.dataset.original = source;
-      image.src = source;
-    };
-    tablet.addEventListener('change', selectArtwork);
-    selectArtwork();
+    image.dataset.original = original;
+    image.src = original;
     layer.classList.add('point-history-artwork');
 
     return () => {
