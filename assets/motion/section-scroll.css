@@ -245,4 +245,48 @@
     left: calc(150% - 124.5px) !important;
     width: 249px !important;
   }
+
+  .point-history-scene > #rec6581628901 {
+    --point-architecture-height: max(700px, 100svh);
+    --point-architecture-start-offset: calc(var(--point-architecture-height) - 840px);
+  }
+
+  .point-history-scene > #rec6581628901 .t396__artboard {
+    height: var(--point-architecture-height) !important;
+  }
+
+  #rec6581628901 [data-elem-id="1796562881875"] {
+    left: calc(50% - 232px) !important;
+    top: 316px !important;
+    width: 464px !important;
+    height: 508px !important;
+  }
+
+  #rec6581628901 :is([data-elem-id="1796562882615"], [data-elem-id="1796562883803"],
+    [data-elem-id="1796562886222"], [data-elem-id="1796562887226"]) {
+    display: table !important;
+    left: calc(50% - 208px) !important;
+    width: 416px !important;
+  }
+
+  #rec6581628901 :is([data-elem-id="1796562884574"], [data-elem-id="1796562885342"]) { display: none !important; }
+  #rec6581628901 [data-elem-id="1796562882615"] { top: 383px !important; }
+  #rec6581628901 [data-elem-id="1796562883803"] { top: 479px !important; }
+  #rec6581628901 [data-elem-id="1796562886222"] { top: 626px !important; }
+  #rec6581628901 [data-elem-id="1796562887226"] { top: 688px !important; }
+
+  #rec6581628901 :is([data-elem-id="1796562882615"], [data-elem-id="1796562883803"]) .tn-atom {
+    font-size: 48px !important;
+  }
+
+  #rec6581628901 :is([data-elem-id="1796562886222"], [data-elem-id="1796562887226"]) .tn-atom {
+    font-size: 16px !important;
+  }
+
+  #rec6581628901 [data-elem-id="1796562887899"] {
+    left: calc(50% - 110px) !important;
+    top: 147px !important;
+    width: 220px !important;
+    height: 226px !important;
+  }
 }

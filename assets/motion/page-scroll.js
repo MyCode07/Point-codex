@@ -62,6 +62,7 @@
       observer.observe(document.body, options);
     }
     document.addEventListener('point:intro-travel', stopWheelScroll);
+  document.addEventListener('point:horizontal-scroll', stopWheelScroll);
     document.addEventListener('point:menu-open', stopWheelScroll);
     window.addEventListener('click', navigateFromMenu, true);
     for (const type of ['pointerdown', 'touchstart', 'keydown', 'popstate']) {

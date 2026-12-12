@@ -38,6 +38,58 @@
     });
   }
 
+  function connectApartmentScroll(track, update) {
+    if (!track) return;
+    const { section, artboard } = track;
+    let touch;
+
+    function move(amount, event) {
+      if (!track.distance || !amount || !event.cancelable) return;
+      const start = window.scrollY + section.getBoundingClientRect().top - track.top;
+      const current = Math.max(0, Math.min(track.distance, window.scrollY - start));
+      const next = Math.max(0, Math.min(track.distance, current + amount));
+      if (next === current) return;
+      event.preventDefault();
+      document.dispatchEvent(new Event('point:horizontal-scroll'));
+      window.scrollTo({ top: start + next, behavior: 'instant' });
+      update();
+    }
+
+    artboard.addEventListener('wheel', (event) => {
+      if (event.ctrlKey || event.defaultPrevented) return;
+      const side = event.shiftKey ? event.deltaX || event.deltaY : event.deltaX;
+      if (!event.shiftKey && Math.abs(side) <= Math.abs(event.deltaY)) return;
+      const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? artboard.clientWidth : 1;
+      move(side * scale, event);
+    }, { passive: false });
+
+    artboard.addEventListener('touchstart', (event) => {
+      touch = track.distance && event.touches.length === 1
+        ? { x: event.touches[0].clientX, y: event.touches[0].clientY, sideways: false } : null;
+    }, { passive: true });
+
+    artboard.addEventListener('touchmove', (event) => {
+      if (!touch || event.touches.length !== 1) return;
+      const finger = event.touches[0];
+      const dx = touch.x - finger.clientX;
+      const dy = touch.y - finger.clientY;
+      if (!touch.sideways) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
+        if (Math.abs(dx) <= Math.abs(dy)) {
+          touch = null;
+          return;
+        }
+        touch.sideways = true;
+      }
+      touch.x = finger.clientX;
+      move(dx, event);
+    }, { passive: false });
+
+    for (const type of ['touchend', 'touchcancel']) {
+      artboard.addEventListener(type, () => { touch = null; }, { passive: true });
+    }
+  }
+
   function historyArtwork(artboard) {
     const panel = artboard?.querySelector('[data-elem-id="1796562490061"]');
     const layer = artboard?.querySelector('[data-elem-id="1796562492316"]');
@@ -335,6 +387,7 @@
       queue();
     });
     reducedMotion.addEventListener('change', resize);
+    connectApartmentScroll(tracks.find(({ section }) => section.id === 'rec6588865901'), queue);
     resize();
   }
 
