@@ -536,11 +536,15 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
   }
 
   #rec6587461801 [data-elem-id="1796579396161"] {
-    left: max(16px, calc(50% - 470px)) !important;
-    top: 365px !important;
+    left: calc(50% - 426px) !important;
+    top: 162px !important;
     width: 145px !important;
     height: auto !important;
+    z-index: 20 !important;
+    pointer-events: none;
   }
 
   #rec6587461801 .tn-atom__video-play-icon { width: 75px; height: 75px; }
+  #rec6589402801 [data-elem-id="1796584473872"] { left: -36px !important; }
+  #rec6589402801 [data-elem-id="1796584474429"] { right: -36px !important; }
 }

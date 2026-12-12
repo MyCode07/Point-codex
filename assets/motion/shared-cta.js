@@ -9,10 +9,12 @@
     dialog.id = 'point-contact-dialog';
     dialog.setAttribute('aria-labelledby', 'point-contact-dialog-title');
     dialog.innerHTML = `
-      <button class="point-contact-close" type="button" aria-label="Закрыть форму"></button>
-      <h2 id="point-contact-dialog-title" tabindex="-1" autofocus>Ваш новый<br>Поинт на карте<br><span>от 4 млн. руб.</span></h2>
-      <div class="point-contact-form-slot"></div>
-      <picture class="point-contact-illustration" aria-hidden="true"></picture>`;
+      <div class="point-contact-content">
+        <button class="point-contact-close" type="button" aria-label="Закрыть форму"></button>
+        <h2 id="point-contact-dialog-title" tabindex="-1" autofocus>Ваш новый<br>Поинт на карте<br><span>от 4 млн. руб.</span></h2>
+        <div class="point-contact-form-slot"></div>
+        <picture class="point-contact-illustration" aria-hidden="true"></picture>
+      </div>`;
     board.append(dialog);
 
     const pic = dialog.querySelector('picture');
@@ -47,6 +49,7 @@
       formLayer.before(place);
       slot.append(formLayer);
       dialog.showModal();
+      dialog.scrollTop = 0;
       document.documentElement.classList.add('point-contact-open');
       if (window.gsap && !reducedMotion.matches) {
         entrance = window.gsap.fromTo(dialog, { clipPath: 'inset(100% 0 0 0)' }, {

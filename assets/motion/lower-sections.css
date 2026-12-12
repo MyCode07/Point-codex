@@ -65,6 +65,22 @@
   background: #1b1229;
 }
 
+#allrecords #rec6588865901 :is([data-elem-id="1796582945625"], [data-elem-id="1796582950710"]) .tn-atom__button-content {
+  display: grid !important;
+  place-items: center;
+  width: 100%;
+  padding: 0 !important;
+}
+
+#allrecords #rec6588865901 :is([data-elem-id="1796582945625"], [data-elem-id="1796582950710"]) .tn-atom__button-text {
+  text-align: center;
+  translate: none;
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  #rec6588865901 [data-elem-id="1796582949314"] { width: 40% !important; }
+}
+
 @media (max-width: 1024px) {
   #rec6588865901 .point-apartment-benefits {
     justify-items: start;

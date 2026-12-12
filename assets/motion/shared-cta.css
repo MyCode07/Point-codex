@@ -17,7 +17,7 @@ html.point-contact-open {
   max-width: none;
   max-height: none;
   margin: auto;
-  padding: 30px clamp(16px, 9vw, 120px) 25px;
+  padding: clamp(16px, 3.125dvh, 30px) 16px;
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-color: #1b1229 #f7f5f0;
@@ -26,6 +26,23 @@ html.point-contact-open {
   background: #fff;
   color: #1b1229;
   font-family: var(--t-text-font, Geist, sans-serif);
+}
+
+#point-contact-dialog[open] { display: flex; flex-direction: column; }
+
+#point-contact-dialog .point-contact-content {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-block: auto;
+  --point-contact-section-gap: clamp(24px, 6.25dvh, 60px);
+  --point-contact-field-height: clamp(44px, 6.25dvh, 60px);
+}
+
+#point-contact-dialog .point-contact-form-slot {
+  width: min(100%, 420px);
+  margin-inline: auto;
 }
 
 #point-contact-dialog::backdrop {
@@ -58,8 +75,9 @@ html.point-contact-open {
 
 #point-contact-dialog .point-contact-close {
   display: block;
-  width: 50px;
-  height: 50px;
+  width: clamp(40px, 5.2dvh, 50px);
+  height: clamp(40px, 5.2dvh, 50px);
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 0;
   border: 1px solid #1b12294d;
@@ -71,9 +89,9 @@ html.point-contact-open {
 }
 
 #point-contact-dialog h2 {
-  margin: clamp(32px, 6vh, 62px) auto clamp(30px, 6vh, 60px);
+  margin: var(--point-contact-section-gap) auto;
   text-align: center;
-  font: 300 34px/1 var(--t-headline-font, Georgia, serif);
+  font: 300 clamp(28px, 3.54dvh, 34px)/1 var(--t-headline-font, Georgia, serif);
 }
 
 #point-contact-dialog h2 span { color: #a8b2eb; }
@@ -93,19 +111,19 @@ html.point-contact-open {
 
 #point-contact-dialog .point-contact-illustration img {
   display: block;
-  width: min(58%, 235px);
-  height: auto;
-  margin: clamp(38px, 9vh, 90px) auto 0;
+  width: min(100%, 340px);
+  height: clamp(100px, calc(46dvh - 142px), 300px);
+  margin: clamp(24px, 9.69dvh, 93px) auto 0;
+  object-fit: contain;
 }
 
-@media (min-width: 1024px) {
-  #point-contact-dialog h2 { margin-block: clamp(30px, 4.5vh, 48px); }
-  #point-contact-dialog .point-contact-illustration img {
-    max-height: min(34vh, 320px);
-    margin-top: clamp(28px, 5.5vh, 60px);
-    object-fit: contain;
-  }
+#point-contact-dialog .point-contact-content .t-form__inputsbox .t-input:not([type="checkbox"]),
+#point-contact-dialog .point-contact-content .t-form__inputsbox button.t-submit {
+  height: var(--point-contact-field-height) !important;
 }
+
+#point-contact-dialog .point-contact-content .t-form__inputsbox > .t-input-group_nm { margin-bottom: clamp(8px, 1.25dvh, 12px) !important; }
+#point-contact-dialog .point-contact-content .t-form__inputsbox > .t-input-group_ph { margin-bottom: clamp(20px, 4.17dvh, 40px) !important; }
 
 #rec6581157301 [data-elem-type="image"],
 #rec6581157301 [data-elem-type="image"] .tn-atom {
@@ -133,12 +151,25 @@ html.point-contact-open {
 }
 
 @media (max-width: 1023px) {
-  #point-contact-dialog { padding: 30px 16px; scrollbar-width: none; }
+  #point-contact-dialog { scrollbar-width: none; }
   #point-contact-dialog .point-contact-close { box-sizing: border-box; width: 40px; height: 40px; }
-  #point-contact-dialog h2 { margin: 50px auto; font-size: 30px; line-height: 28px; }
-  #point-contact-dialog .point-contact-illustration img { width: min(100%, 272px); height: 240px; object-fit: contain; margin: 30px 0 0 auto; }
+  #point-contact-dialog .point-contact-content {
+    --point-contact-section-gap: clamp(20px, 6.25dvh, 50px);
+    --point-contact-field-height: clamp(40px, 6.25dvh, 50px);
+  }
+  #point-contact-dialog h2 { font-size: 30px; line-height: 28px; }
+  #point-contact-dialog .point-contact-illustration img {
+    width: min(100%, 272px);
+    height: clamp(90px, calc(53.3dvh - 188px), 240px);
+    margin: clamp(16px, 3.75dvh, 30px) auto 0;
+  }
   #point-contact-dialog .point-contact-form-slot {
     width: min(100%, 328px);
+  }
+
+  #point-contact-dialog .point-contact-content .t-form__inputsbox > .t-input-group_nm { margin-bottom: 8px !important; }
+  #point-contact-dialog .point-contact-content .t-form__inputsbox > :is(.t-input-group_ph, .t-input-group_cb) {
+    margin-bottom: clamp(14px, 3.75dvh, 30px) !important;
   }
 
   #point-contact-dialog :is(.t-form__inputsbox, .t-form__inputsbox > .t-input-group) {
@@ -184,6 +215,14 @@ html.point-contact-open {
     transform: none !important;
     translate: none !important;
     line-height: 1 !important;
+  }
+}
+
+@media (max-height: 540px) {
+  #point-contact-dialog .point-contact-content { --point-contact-section-gap: clamp(16px, 4dvh, 24px); }
+  #point-contact-dialog .point-contact-illustration img {
+    height: clamp(45px, calc(34dvh - 94px), 100px);
+    margin-top: clamp(14px, 3.8dvh, 24px);
   }
 }
 
