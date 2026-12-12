@@ -382,7 +382,8 @@
         step = Math.abs(second.left - first.left) || first.width || 1;
         deckWidth = first.width || 1;
         deckHeight = first.height || 1;
-        const board = carousel.closest('.t396__artboard')?.getBoundingClientRect();
+        const artboard = carousel.closest('.t396__artboard');
+        const board = artboard?.getBoundingClientRect();
         if (board) {
           const origin = first.left + viewport.scrollLeft * scale;
           const columnStart = board.left + (window.innerWidth >= 1024 ? board.width / 2 : 0);
@@ -403,6 +404,19 @@
           rightLimit -= deckWidth * (1 - fit) / 2;
           deckWidth *= fit;
           deckHeight *= fit;
+          if (window.innerWidth >= 1440) {
+            const caption = carousel.querySelector('.point-stationary-caption');
+            const captionSpace = (caption?.offsetHeight || 120) + 34;
+            const center = (safeTop + board.height - 24) / 2;
+            deckTop = center - (deckHeight + captionSpace) / 2 - (rail.top - board.top);
+            const heading = artboard.querySelector('[data-elem-id="1796567674167"]');
+            const body = artboard.querySelector('[data-elem-id="1796567677299"]');
+            if (heading && body) {
+              const copyTop = heading.offsetTop;
+              const copyBottom = body.offsetTop + body.offsetHeight;
+              artboard.style.setProperty('--point-comfort-copy-shift', `${center - (copyTop + copyBottom) / 2}px`);
+            }
+          }
           carousel.style.setProperty('--point-comfort-deck-bottom', `${(deckTop + deckHeight) / ratio}px`);
         } else {
           carousel.style.removeProperty('--point-comfort-deck-bottom');

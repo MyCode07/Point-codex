@@ -128,6 +128,13 @@
   }
 }
 
+@media (min-width: 1024px) and (max-width: 1439px) {
+  #rec6581430401 [data-elem-id="1796562500516"] {
+    left: calc(var(--point-history-panel-left, 100%) + var(--point-history-panel-width, 50%) * .34) !important;
+    width: calc(var(--point-history-panel-width, 50%) * .60) !important;
+  }
+}
+
 @media (max-width: 1023px) {
   #rec6581430401 [data-elem-id="1796562500516"] {
     margin-left: 2px;

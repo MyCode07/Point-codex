@@ -61,41 +61,43 @@
       const scale = orange.width / (desktop ? 960 : 360) / zoom;
       if (!desktop) artboard.parentElement.style.setProperty('--point-history-panel-width', `${orange.width / zoom}px`);
       if (!desktop && introBottom) artboard.style.setProperty('--point-history-bottom-copy-height', introBottom.offsetHeight + 'px');
-      const story = body.getBoundingClientRect();
+      const panelLeft = (orange.left - board.left) / zoom + artboard.scrollLeft;
+      artboard.parentElement.style.setProperty('--point-history-panel-left', `${panelLeft}px`);
+      artboard.parentElement.style.setProperty('--point-history-panel-width', `${orange.width / zoom}px`);
       if (desktop && button) {
         const shift = button.offsetTop + button.offsetHeight - body.offsetTop - body.offsetHeight;
         body.style.setProperty('--point-history-copy-shift', `${shift}px`);
       }
       const titleEnd = Math.max(0, ...titles.filter((title) => title.offsetWidth)
         .map((title) => (title.getBoundingClientRect().bottom - board.top) / zoom));
+      const storyBox = window.innerWidth < 1920 ? body.querySelector('.tn-atom') : body;
+      const story = (storyBox || body).getBoundingClientRect();
       const [x, y, width, height] = desktop ? [-139, 278, 545, 707] : [-51, 163, 200, 260];
       const left = (orange.left - board.left) / zoom + artboard.scrollLeft + x * scale + (desktop ? 20 / zoom : 0);
       // The source GIF has transparent margins above and below the character.
       const head = 214 / 1200;
       const feet = 1000 / 1200;
       const storyTop = (story.top - board.top) / zoom;
-      if (window.innerWidth >= 1440 && window.innerWidth < 1920) {
-        const panelLeft = (orange.left - board.left) / zoom + artboard.scrollLeft;
+      if (window.innerWidth < 1920) {
+        const ratio = 924 / 1200;
+        const hand = 200 / 924;
+        const figureWidth = (700 - 200) / 924;
         const copyLeft = (story.left - board.left) / zoom + artboard.scrollLeft;
         const copyBottom = (story.bottom - board.top) / zoom;
+        const lowerEdge = desktop ? copyBottom : storyTop - 8;
+        const preferredHeight = desktop && window.innerWidth >= 1440
+          ? (copyLeft - panelLeft - 20) / ratio
+          : Math.min(orange.width / zoom * .78, (storyTop - titleEnd - 24) / (feet - head));
         const fittedHeight = Math.max(0, Math.min(
-          (copyLeft - panelLeft - 20) * 707 / 545,
-          (copyBottom - titleEnd - 16) / (feet - head),
+          preferredHeight * 1.22,
+          (lowerEdge - titleEnd - 8) / (feet - head),
+          desktop ? (copyLeft - panelLeft - 12) / (figureWidth * ratio) : Infinity,
         ));
-        artboard.parentElement.style.setProperty('--point-artwork-left', panelLeft + 'px');
-        artboard.parentElement.style.setProperty('--point-artwork-top', (copyBottom - fittedHeight * feet) + 'px');
-        artboard.parentElement.style.setProperty('--point-artwork-width', fittedHeight * 545 / 707 + 'px');
+        const fittedWidth = fittedHeight * ratio;
+        artboard.parentElement.style.setProperty('--point-artwork-left', (panelLeft - fittedWidth * hand) + 'px');
+        artboard.parentElement.style.setProperty('--point-artwork-top', (lowerEdge - fittedHeight * feet) + 'px');
+        artboard.parentElement.style.setProperty('--point-artwork-width', fittedWidth + 'px');
         artboard.parentElement.style.setProperty('--point-artwork-height', fittedHeight + 'px');
-        return;
-      }
-      if (window.innerWidth < 1440) {
-        const available = Math.max(0, storyTop - titleEnd - 24);
-        const height = Math.min(orange.width / zoom * .78, available / (feet - head));
-        const panelLeft = (orange.left - board.left) / zoom + artboard.scrollLeft;
-        artboard.parentElement.style.setProperty('--point-artwork-left', panelLeft + 'px');
-        artboard.parentElement.style.setProperty('--point-artwork-top', (titleEnd + 12 - height * head) + 'px');
-        artboard.parentElement.style.setProperty('--point-artwork-width', height * 545 / 707 + 'px');
-        artboard.parentElement.style.setProperty('--point-artwork-height', height + 'px');
         return;
       }
       const minimumTop = desktop ? 0 : Math.max(y * scale, titleEnd + 10 - height * scale * head);
