@@ -239,3 +239,10 @@
   #rec6581430401 { --point-history-min-height: 700px; }
   .point-history-scene > #rec6581628901 { --point-architecture-start-offset: -180px; }
 }
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  #rec6581430401 [data-elem-id="1796562501314"] {
+    left: calc(150% - 124.5px) !important;
+    width: 249px !important;
+  }
+}

@@ -503,7 +503,7 @@
 #rec6583464201 .point-stationary-caption { left: var(--point-comfort-caption-left, 50%); }
 
 @media (min-width: 1024px) and (max-width: 1439px) {
-  #rec6583464201 .t396__artboard { height: 1487px !important; }
+  #rec6583464201 .t396__artboard { height: var(--point-comfort-height, 1250px) !important; }
   #rec6583464201 .point-stationary-slider { top: 590px !important; }
 
   #rec6583464201 :is([data-elem-id="1796567675750"], [data-elem-id="1796567677299"]) {
@@ -520,7 +520,13 @@
     height: 300px !important;
   }
 
-  #rec6583464201 [data-elem-id="1796567670918"] { inset: 0 -38px auto auto !important; }
+  #rec6583464201 [data-elem-id="1796567670918"] {
+    inset: 0 0 auto auto !important;
+    width: 210px !important;
+    height: auto !important;
+  }
+  #allrecords #rec6583464201 [data-elem-id="1796567670918"] img { scale: .82; }
+  #rec6583464201 .point-stationary-copy { min-height: 140px; }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {

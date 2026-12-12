@@ -140,6 +140,9 @@
 }
 
 @media (min-width: 1024px) and (max-width: 1439px) {
+  .point-intro .point-intro__card-layer { scale: var(--point-card-fit, 1); }
+  .point-intro--measuring .point-intro__card-layer { scale: none; }
+
   .point-intro--active::after {
     content: "";
     display: block;

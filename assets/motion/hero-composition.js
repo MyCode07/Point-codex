@@ -263,30 +263,39 @@
       const imageStyle = getComputedStyle(carrier);
       const active = !reducedMotion.matches && imageStyle.backgroundImage !== 'none';
       scene.classList.toggle('point-intro--active', active);
-      if (!active) return;
-
-      const filterImage = getComputedStyle(filter).backgroundImage;
-      backdrop.style.backgroundImage = filterImage === 'none'
-        ? imageStyle.backgroundImage
-        : `${filterImage}, ${imageStyle.backgroundImage}`;
-      backdrop.style.backgroundPosition = imageStyle.backgroundPosition;
-      viewportHeight = Math.min(window.innerHeight, backdrop.getBoundingClientRect().height);
-      maxRadius = Math.min(500, scene.clientWidth * (500 / 1920));
-      scene.style.setProperty('--point-card-top', `${Math.min(0, viewportHeight - advantages.offsetHeight)}px`);
+      const compactCards = window.innerWidth >= 1024 && window.innerWidth < 1440;
+      if (active) {
+        const filterImage = getComputedStyle(filter).backgroundImage;
+        backdrop.style.backgroundImage = filterImage === 'none'
+          ? imageStyle.backgroundImage
+          : `${filterImage}, ${imageStyle.backgroundImage}`;
+        backdrop.style.backgroundPosition = imageStyle.backgroundPosition;
+        viewportHeight = Math.min(window.innerHeight, backdrop.getBoundingClientRect().height);
+        maxRadius = Math.min(500, scene.clientWidth * (500 / 1920));
+        scene.style.setProperty('--point-card-top', `${Math.min(0, viewportHeight - advantages.offsetHeight)}px`);
+      }
+      if (!active && !compactCards) return;
 
       // Every layer rotates around the center of its own card background.
+      const header = document.querySelector('#rec6581015701 .t396__artboard');
+      const room = Math.max(120, window.innerHeight - (header?.getBoundingClientRect().bottom || 0) - 64);
       scene.classList.add('point-intro--measuring');
       const pivots = cards.flatMap((layers) => {
         const cover = layers[0].getBoundingClientRect();
+        const height = cover.height + cover.width * Math.sin(Math.PI / 90);
+        const fit = compactCards && height ? Math.min(1, room / height) : 1;
         return layers.filter((layer) => layer.offsetWidth > 0).map((layer) => {
           const rect = layer.getBoundingClientRect();
           const scale = rect.width / layer.offsetWidth || 1;
           const x = (cover.left + cover.width / 2 - rect.left) / scale;
           const y = (cover.top + cover.height / 2 - rect.top) / scale;
-          return [layer, `${x}px ${y}px`];
+          return [layer, `${x}px ${y}px`, fit];
         });
       });
-      for (const [layer, pivot] of pivots) layer.style.transformOrigin = pivot;
+      for (const [layer, pivot, fit] of pivots) {
+        layer.style.transformOrigin = pivot;
+        layer.style.setProperty('--point-card-fit', fit);
+      }
       scene.classList.remove('point-intro--measuring');
     }
 

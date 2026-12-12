@@ -83,9 +83,7 @@
         const visibleHeight = Math.max(0, storyTop - titleEnd - gap * 2);
         const fittedHeight = Math.min(260 * Math.min(scale, 1.65), visibleHeight / (feet - head));
         const fittedWidth = fittedHeight * ratio;
-        const center = panelLeft + orange.width / zoom / 2;
-        const visibleCenter = (200 + 700) / (2 * 924);
-        artboard.parentElement.style.setProperty('--point-artwork-left', `${center - fittedWidth * visibleCenter}px`);
+        artboard.parentElement.style.setProperty('--point-artwork-left', `${panelLeft - fittedWidth * 200 / 924}px`);
         artboard.parentElement.style.setProperty('--point-artwork-top', `${(titleEnd + storyTop - fittedHeight * (head + feet)) / 2}px`);
         artboard.parentElement.style.setProperty('--point-artwork-width', `${fittedWidth}px`);
         artboard.parentElement.style.setProperty('--point-artwork-height', `${fittedHeight}px`);
@@ -112,7 +110,7 @@
       }
       const available = (story.left - board.left) / zoom + artboard.scrollLeft - left - 16;
       const fittedScale = Math.max(0, Math.min(scale, available / width));
-      artboard.parentElement.style.setProperty('--point-artwork-left', left + 'px');
+      artboard.parentElement.style.setProperty('--point-artwork-left', (panelLeft - width * fittedScale * 200 / 924) + 'px');
       const top = (story.bottom - board.top) / zoom - height * fittedScale * feet;
       artboard.parentElement.style.setProperty('--point-artwork-top', (top + 50 / zoom) + 'px');
       artboard.parentElement.style.setProperty('--point-artwork-width', width * fittedScale + 'px');

@@ -326,6 +326,7 @@
       viewport.classList.add('point-comfort-viewport');
       viewport.parentElement.classList.add('point-comfort-slides');
       renderStationaryCaption(carousel, true);
+      const caption = carousel.querySelector('.point-stationary-caption');
 
       let frame = 0;
       let scale = 1;
@@ -404,7 +405,6 @@
           rightLimit -= deckWidth * (1 - fit) / 2;
           deckWidth *= fit;
           deckHeight *= fit;
-          const caption = carousel.querySelector('.point-stationary-caption');
           const captionSpace = (caption?.offsetHeight || 120) + 34;
           const center = (safeTop + board.height - 24) / 2;
           deckTop = center - (deckHeight + captionSpace) / 2 - (rail.top - board.top);
@@ -420,7 +420,16 @@
         } else {
           carousel.style.removeProperty('--point-comfort-deck-bottom');
           if (board && window.innerWidth >= 768 && window.innerWidth < 1440) {
-            const fit = Math.min(1.4, Math.min(560, board.width - 80) / deckWidth);
+            let fit = Math.min(1.4, Math.min(560, board.width - 80) / deckWidth);
+            if (window.innerWidth >= 1024) {
+              const header = document.querySelector('#rec6581015701 .t396__artboard');
+              const captionSpace = (caption?.offsetHeight || 140) * ratio + 34;
+              const safeSpace = (header?.getBoundingClientRect().bottom || 0) + 88;
+              const available = Math.max(100, window.innerHeight - safeSpace - captionSpace);
+              fit = Math.min(fit, available / deckHeight);
+              const bottom = rail.top - board.top + deckTop + deckHeight * fit + captionSpace + 48;
+              artboard.style.setProperty('--point-comfort-height', `${Math.ceil(bottom)}px`);
+            }
             deckWidth *= fit;
             deckHeight *= fit;
             const centeredLeft = (board.width - deckWidth) / 2;
@@ -471,7 +480,9 @@
         }
       }, { passive: true });
       viewport.addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
-      new ResizeObserver(measure).observe(carousel);
+      const observer = new ResizeObserver(measure);
+      observer.observe(carousel);
+      if (caption) observer.observe(caption);
       window.addEventListener('resize', measure, { passive: true });
       window.addEventListener('load', measure, { once: true });
       measure();
