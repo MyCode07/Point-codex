@@ -78,7 +78,9 @@
 }
 
 @media (min-width: 1024px) and (max-width: 1439px) {
-  #rec6588865901 [data-elem-id="1796582949314"] { width: 40% !important; }
+  #rec6588865901 :is([data-elem-id="1796582944250"], [data-elem-id="1796582949314"]) {
+    width: var(--point-apartment-list-width, 33%) !important;
+  }
 }
 
 @media (max-width: 1024px) {

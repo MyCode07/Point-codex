@@ -21,28 +21,37 @@
     }
 
     const apartments = document.querySelector('#rec6588865901 .t396__artboard');
-    const panels = [
-      ['1796582895000', '1796582940579'],
-      ['1796582896279', '1796582941513'],
-    ];
     if (apartments) {
-      const layoutBranches = () => {
-        if (window.innerWidth >= 1024) return;
+      const getLayer = (id) => apartments.querySelector(`[data-elem-id="${id}"]`);
+      const panels = [
+        ['1796582895000', '1796582940579', '1796582944250'],
+        ['1796582896279', '1796582941513', '1796582949314'],
+      ].map((ids) => ids.map(getLayer));
+
+      const layoutPanels = () => {
+        if (window.innerWidth >= 1440) return;
         const board = apartments.getBoundingClientRect();
         const zoom = board.width / apartments.offsetWidth || 1;
-        for (const [background, artwork] of panels) {
-          const panel = apartments.querySelector('[data-elem-id="' + background + '"]');
-          const branch = apartments.querySelector('[data-elem-id="' + artwork + '"]');
-          if (!panel || !branch) continue;
+        const stacked = window.innerWidth < 1024;
+        for (const [panel, branch, description] of panels) {
+          if (!panel) continue;
           const box = panel.getBoundingClientRect();
-          const offset = Math.max(0, box.width / zoom - 111);
+          const panelWidth = box.width / zoom;
+          if (!stacked) {
+            description?.style.setProperty('--point-apartment-list-width', `${panelWidth * .66}px`);
+            continue;
+          }
+          if (!branch) continue;
+          const offset = Math.max(0, panelWidth - 111);
           const left = (box.left - board.left) / zoom + apartments.scrollLeft + offset;
           branch.style.setProperty('--point-apartment-branch-left', left + 'px');
           branch.style.setProperty('--point-apartment-branch-crop', '51px');
         }
       };
-      new ResizeObserver(layoutBranches).observe(apartments);
-      layoutBranches();
+      const observer = new ResizeObserver(layoutPanels);
+      observer.observe(apartments);
+      for (const [panel] of panels) if (panel) observer.observe(panel);
+      layoutPanels();
     }
 
     const benefitLists = document.querySelectorAll(
