@@ -217,7 +217,7 @@
       const picture = document.createElement('picture');
       picture.className = 'point-presentation-bird point-presentation-bird--default';
       const animated = document.createElement('source');
-      animated.media = '(min-width: 1024px) and (prefers-reduced-motion: no-preference)';
+      animated.media = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
       animated.srcset = presentationBirds.animated;
       const still = document.createElement('img');
       still.alt = '';
