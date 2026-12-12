@@ -406,8 +406,8 @@
 
   #allrecords #rec6589254301 .t396__artboard > [data-elem-type="form"] .t-form__inputsbox { grid-template-columns: minmax(0, 1fr); }
   #allrecords #rec6589254301 .t396__artboard > [data-elem-type="form"] .t-form__inputsbox > .t-input-group_nm { margin-bottom: 8px !important; }
-  #allrecords #rec6589254301 .t396__artboard > [data-elem-type="form"] .t-form__inputsbox > .t-input-group_ph { margin-bottom: 20px !important; }
-  #allrecords #rec6589254301 .t396__artboard > [data-elem-type="form"] .t-form__inputsbox > .t-input-group_cb { grid-area: auto; margin-bottom: 20px !important; }
+  #allrecords #rec6589254301 .t396__artboard > [data-elem-type="form"] .t-form__inputsbox > .t-input-group_ph { margin-bottom: 30px !important; }
+  #allrecords #rec6589254301 .t396__artboard > [data-elem-type="form"] .t-form__inputsbox > .t-input-group_cb { grid-area: auto; margin-bottom: 30px !important; }
   #allrecords #rec6589254301 .t396__artboard > [data-elem-type="form"] .t-form__inputsbox > .tn-form__submit { grid-area: auto; justify-self: start; }
 }
 
