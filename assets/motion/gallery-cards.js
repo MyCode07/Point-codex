@@ -389,11 +389,39 @@
           leftLimit = columnStart + 12 - origin;
           rightLimit = board.right - 12 - origin;
         }
+        let deckLeft = first.left - rail.left + viewport.scrollLeft * scale;
+        let deckTop = first.top - rail.top;
+        if (board && window.innerWidth >= 1024 && window.innerWidth < 1920) {
+          const header = document.querySelector('#rec6581015701 .t396__artboard');
+          const safeTop = (header?.getBoundingClientRect().bottom || 0) + 24;
+          deckTop = safeTop - (rail.top - board.top);
+          const room = window.innerHeight - safeTop - 188;
+          const preferredScale = window.innerWidth >= 1440 ? .77 : 1;
+          const fit = Math.max(.25, Math.min(preferredScale, room / deckHeight));
+          deckLeft += deckWidth * (1 - fit) / 2;
+          leftLimit -= deckWidth * (1 - fit) / 2;
+          rightLimit -= deckWidth * (1 - fit) / 2;
+          deckWidth *= fit;
+          deckHeight *= fit;
+          carousel.style.setProperty('--point-comfort-deck-bottom', `${(deckTop + deckHeight) / ratio}px`);
+        } else {
+          carousel.style.removeProperty('--point-comfort-deck-bottom');
+          if (window.innerWidth >= 768 && window.innerWidth < 1024) {
+            const fit = 1.4;
+            const extra = deckWidth * (fit - 1) / 2;
+            deckLeft -= extra;
+            leftLimit += extra;
+            rightLimit += extra;
+            deckWidth *= fit;
+            deckHeight *= fit;
+            carousel.style.setProperty('--point-comfort-deck-bottom', `${(deckTop + deckHeight) / ratio}px`);
+          }
+        }
         Object.assign(deck.style, {
-          left: (first.left - rail.left + viewport.scrollLeft * scale) / ratio + 'px',
-          top: (first.top - rail.top) / ratio + 'px',
-          width: first.width / ratio + 'px',
-          height: first.height / ratio + 'px',
+          left: deckLeft / ratio + 'px',
+          top: deckTop / ratio + 'px',
+          width: deckWidth / ratio + 'px',
+          height: deckHeight / ratio + 'px',
         });
         position();
       }

@@ -167,9 +167,15 @@
 }
 
 @media (min-width: 1440px) and (max-width: 1919px) {
+  #rec6589402801 [data-elem-id="1796584484669"] { bottom: 122px !important; }
+
   #rec6589402801 [data-elem-id="1796584484932"] {
     width: min(1080px, calc(100% - 676px)) !important;
   }
+}
+
+#rec6587461801 :is([data-elem-id="1796579389697"], [data-elem-id="1796579390944"]) {
+  inset: 0 auto auto 0 !important;
 }
 
 @media (max-width: 1023px) {
@@ -469,7 +475,7 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
     height: 200px !important;
   }
 
-  #rec6587461801 [data-elem-id="1796579390944"] { inset: 0 auto auto -40px !important; }
+  #rec6587461801 [data-elem-id="1796579390944"] { width: 194.4px !important; height: 240px !important; }
   #rec6587461801 [data-elem-id="1796579391567"] { inset: 488px -50px auto auto !important; }
 }
 

@@ -74,7 +74,21 @@
       const head = 214 / 1200;
       const feet = 1000 / 1200;
       const storyTop = (story.top - board.top) / zoom;
-      if (window.innerWidth >= 1024 && window.innerWidth < 1440) {
+      if (window.innerWidth >= 1440 && window.innerWidth < 1920) {
+        const panelLeft = (orange.left - board.left) / zoom + artboard.scrollLeft;
+        const copyLeft = (story.left - board.left) / zoom + artboard.scrollLeft;
+        const copyBottom = (story.bottom - board.top) / zoom;
+        const fittedHeight = Math.max(0, Math.min(
+          (copyLeft - panelLeft - 20) * 707 / 545,
+          (copyBottom - titleEnd - 16) / (feet - head),
+        ));
+        artboard.parentElement.style.setProperty('--point-artwork-left', panelLeft + 'px');
+        artboard.parentElement.style.setProperty('--point-artwork-top', (copyBottom - fittedHeight * feet) + 'px');
+        artboard.parentElement.style.setProperty('--point-artwork-width', fittedHeight * 545 / 707 + 'px');
+        artboard.parentElement.style.setProperty('--point-artwork-height', fittedHeight + 'px');
+        return;
+      }
+      if (window.innerWidth < 1440) {
         const available = Math.max(0, storyTop - titleEnd - 24);
         const height = Math.min(orange.width / zoom * .78, available / (feet - head));
         const panelLeft = (orange.left - board.left) / zoom + artboard.scrollLeft;

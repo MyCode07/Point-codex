@@ -70,6 +70,13 @@
 }
 
 .point-form-artwork--branch-desktop-left { bottom: 0; left: 0; }
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .point-form-artwork--branch-desktop-left img {
+    width: 269.5px;
+    height: auto;
+  }
+}
 .point-form-artwork--branch-desktop-right { top: 0; right: 0; }
 .point-form-artwork--decoration-desktop-left { top: -7.6%; left: -10.93%; }
 .point-form-artwork--decoration-desktop-right { top: 65.52%; right: -293px; }
@@ -341,4 +348,9 @@
   #rec6589254301 :is([data-elem-id="1796584031674"], [data-elem-id="1796584033669"]) {
     display: none !important;
   }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  #rec6580812501 .point-discount-title-compact { font-size: 42px; line-height: .96; }
+  #rec6589254301 [data-elem-id="1796560923878"] { top: 154px !important; }
 }

@@ -377,3 +377,14 @@
     clip-path: inset(0 0 48px);
   }
 }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  #rec6584241801 { --point-plan-drawing-height: 218px; }
+  #rec6584241801 .t396__artboard { height: 1340px !important; }
+  #rec6584241801 .point-plan-gallery { width: min(460px, calc(100vw - 48px)); }
+  #rec6584241801 .point-plan-specs { width: min(460px, calc(100vw - 48px)); }
+  #rec6584241801 :is([data-elem-id="1796570079760"], [data-elem-id="1796570080682"],
+    [data-elem-id="1796570081627"]) { top: 1189px !important; }
+  #rec6584241801 [data-elem-id="1796570082637"] { top: 1215px !important; }
+  #rec6584241801 [data-elem-id="1796570001949"] { top: 1269px !important; }
+}
