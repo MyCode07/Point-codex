@@ -171,6 +171,7 @@
 
     const image = render.querySelector('img');
     const mobileLayout = matchMedia('(max-width: 1023px)');
+    const tabletLayout = matchMedia('(min-width: 768px) and (max-width: 1023px)');
     const desktopPhoto = image?.dataset.original || image?.getAttribute('src');
     const mobilePhoto = 'https://static.tildacdn.com/tila6236-3636-4863-a336-313464613133/complex-storyboard-t.jpg';
     if (image && desktopPhoto) {
@@ -200,6 +201,7 @@
     curtain.append(mask);
     let lastGeometry;
     let mobileGeometry;
+    let tabletGeometry;
 
     function showDetails(progress, rise) {
       scene.style.setProperty('--point-complex-details', progress);
@@ -228,8 +230,36 @@
       lastGeometry = undefined;
     }
 
+    function updateTablet(height) {
+      const distance = Math.max(240, height * .62);
+      const offset = -scene.getBoundingClientRect().top;
+      const reveal = clamp(offset / distance);
+      const details = clamp((offset - distance) / Math.max(100, height * .18));
+      const geometry = [height, reveal, details];
+      if (tabletGeometry?.every((value, index) => value === geometry[index])) return;
+      tabletGeometry = geometry;
+      const photoTop = 57;
+      const edge = 1024 + (photoTop - 1024) * reveal;
+      // Figma's intermediate frame shows 410 px of photo below the mask.
+      const intermediate = (1024 - 614) / (1024 - photoTop);
+      const lift = clamp((reveal - intermediate) / (1 - intermediate));
+      scene.style.setProperty('--point-curtain-travel', distance + Math.round(height * 1.05) + 'px');
+      scene.style.setProperty('--point-curtain-edge', edge + 'px');
+      scene.style.setProperty('--point-curtain-cover', (edge - photoTop) + 'px');
+      scene.style.setProperty('--point-curtain-title-shift', -352 * clamp(reveal / intermediate) + 'px');
+      scene.style.setProperty('--point-tablet-photo-extension', 260 * (1 - lift) + 'px');
+      scene.style.setProperty('--point-tablet-mask-blend', clamp(reveal / intermediate));
+      scene.style.setProperty('--point-complex-card-shift', '0px');
+      showDetails(details, 40);
+    }
+
     return {
       update(height) {
+        if (tabletLayout.matches) {
+          updateTablet(height);
+          return;
+        }
+        tabletGeometry = undefined;
         if (window.innerWidth < 1024) {
           updateMobile(height);
           return;
@@ -256,6 +286,8 @@
       disable() {
         lastGeometry = undefined;
         mobileGeometry = undefined;
+        tabletGeometry = undefined;
+        if (tabletLayout.matches) scene.style.removeProperty('--point-tablet-photo-extension');
         board.inert = initialInert;
       },
     };
