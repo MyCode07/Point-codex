@@ -302,7 +302,7 @@
         const offset = track.top - track.section.getBoundingClientRect().top;
         return [track.artboard, Math.max(0, Math.min(track.distance, offset))];
       });
-      const comfortBounds = window.innerWidth >= 768 && window.innerWidth < 1920
+      const comfortBounds = window.innerWidth >= 1024 && window.innerWidth < 1920
         ? comfort?.getBoundingClientRect() : null;
       const overComfort = comfortBounds && comfortBounds.top < window.innerHeight && comfortBounds.bottom > 0;
       const hidden = Boolean(overComfort) || hideSections.some((section) => {

@@ -43,7 +43,7 @@
     const categoryGroup = dialog.querySelector('.point-map-categories');
     const filterToggle = dialog.querySelector('.point-map-filter-toggle');
     const filterLabel = filterToggle.querySelector('span');
-    const mobileLayout = matchMedia('(max-width: 1023px)');
+    const mobileLayout = matchMedia('(max-width: 767px)');
     const error = dialog.querySelector('.point-map-error');
     let trigger;
     let scrollPosition;
