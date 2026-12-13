@@ -93,7 +93,8 @@
     "recordid": 6589402801,
     "update_elements": [
       {"elem_id": "1796584474999", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
-      {"elem_id": "1796584475552", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200}
+      {"elem_id": "1796584475552", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
+      {"elem_id": "1796584483897", "img": "https://static.tildacdn.com/tila3337-3763-4135-a137-646563623331/footer-cat-web.gif", "filewidth": 1136, "fileheight": 838}
     ]
   }
 ]

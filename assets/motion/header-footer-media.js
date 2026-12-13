@@ -288,11 +288,38 @@
     const catSelector = '#rec6589402801 [data-elem-id="1796584483897"] img';
     const cat = document.querySelector(catSelector);
     if (cat) {
-      cat.loading = 'lazy';
+      cat.classList.remove('t-img');
+      cat.loading = 'eager';
+      useImage(catSelector, footerCatStill);
       const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const syncCat = () => useImage(catSelector, motion.matches ? footerCatStill : footerCat);
+      let nearFooter = false;
+      let animation;
+      const syncCat = async () => {
+        if (motion.matches) {
+          useImage(catSelector, footerCatStill);
+          return;
+        }
+        if (!nearFooter) return;
+        if (!animation) {
+          animation = new Image();
+          animation.src = footerCat;
+        }
+        try {
+          await animation.decode();
+        } catch {
+          animation = undefined;
+          return;
+        }
+        if (!motion.matches) useImage(catSelector, footerCat);
+      };
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        nearFooter = true;
+        observer.disconnect();
+        syncCat();
+      }, { rootMargin: '800px 0px' });
+      observer.observe(cat);
       motion.addEventListener('change', syncCat);
-      syncCat();
     }
 
     initMenu();
