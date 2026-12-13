@@ -163,6 +163,7 @@
     });
     render(0);
     document.dispatchEvent(new Event("point:slider-visibility"));
+    return go;
   }
 
   function connectPhotoFrame(frame, viewport, firstImage, slides, urls, motion, updateCaption) {
@@ -325,8 +326,10 @@
       for (const photo of photos) photo.classList.add('point-comfort-source');
       viewport.classList.add('point-comfort-viewport');
       viewport.parentElement.classList.add('point-comfort-slides');
-      renderStationaryCaption(carousel, true);
+      const go = renderStationaryCaption(carousel, true);
       const caption = carousel.querySelector('.point-stationary-caption');
+      const iPhone = document.documentElement.classList.contains('point-iphone');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
       let frame = 0;
       let scale = 1;
@@ -339,15 +342,21 @@
       let displayed;
       let outgoing;
       let crossfade;
+      let revealFrom = -1;
+      let reveal;
       function position() {
         const current = Number(carousel.dataset.pointSlide) || 0;
-        if (current !== displayed && cards[displayed] && window.gsap
-            && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const previous = displayed;
+        const changed = current !== previous && cards[previous];
+        const animate = changed && !motion.matches;
+        if (iPhone && changed) {
+          reveal?.cancel();
+          revealFrom = animate ? previous : -1;
+        } else if (animate && window.gsap) {
           crossfade?.kill();
           outgoing?.remove();
-          const previous = cards[displayed];
-          const overlay = previous.cloneNode(false);
-          overlay.style.transform = getComputedStyle(previous).transform;
+          const overlay = cards[previous].cloneNode(false);
+          overlay.style.transform = getComputedStyle(cards[previous]).transform;
           overlay.style.transition = 'none';
           overlay.style.zIndex = '60';
           deck.append(overlay);
@@ -368,7 +377,16 @@
           const room = Math.min(deckWidth / 2 - leftLimit, rightLimit - deckWidth / 2);
           const fit = Math.max(0, Math.min(size, room / extent));
           card.style.transform = `rotate(${angle}deg) scale(${fit})`;
-          card.style.zIndex = String(50 - Math.round(Math.abs(offset) * 10));
+          card.style.zIndex = String(index === revealFrom ? 49 : 50 - Math.round(Math.abs(offset) * 10));
+        }
+        if (iPhone && animate) {
+          // Keep the two photos opaque as the next card covers the previous one.
+          const start = current > previous ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)';
+          reveal = cards[current].animate(
+            [{ clipPath: start }, { clipPath: 'inset(0% 0% 0% 0%)' }],
+            { duration: 440, easing: 'ease-out', fill: 'backwards' },
+          );
+          reveal.onfinish = () => { revealFrom = -1; position(); };
         }
       }
       new MutationObserver(position).observe(carousel, { attributes: true, attributeFilter: ['data-point-slide'] });
@@ -456,29 +474,43 @@
       viewport.addEventListener('touchstart', (event) => {
         const touch = event.touches[0];
         swipe = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY, from: viewport.scrollLeft } : null;
-      }, { passive: true });
+      }, { passive: true, capture: iPhone });
       viewport.addEventListener('touchmove', (event) => {
         if (!swipe || event.touches.length !== 1) return;
         const touch = event.touches[0];
         const dx = touch.clientX - swipe.x;
-        if (Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(touch.clientY - swipe.y) && event.cancelable) {
-          event.preventDefault();
+        const dy = touch.clientY - swipe.y;
+        if (iPhone && !swipe.horizontal) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) <= 9) return;
+          if (Math.abs(dy) >= Math.abs(dx)) {
+            swipe = null;
+            return;
+          }
+          swipe.horizontal = true;
         }
-      }, { passive: false });
+        if (swipe.horizontal || (Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy))) {
+          if (event.cancelable) event.preventDefault();
+          if (iPhone && go) event.stopImmediatePropagation();
+        }
+      }, { passive: false, capture: iPhone });
       viewport.addEventListener('touchend', (event) => {
         if (!swipe) return;
         const touch = event.changedTouches[0];
         const dx = touch.clientX - swipe.x;
         const dy = touch.clientY - swipe.y;
         const distance = step / scale;
-        const start = Math.round(swipe.from / distance);
+        const start = iPhone && go ? displayed : Math.round(swipe.from / distance);
         swipe = null;
         if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy)) {
           const next = Math.max(0, Math.min(cards.length - 1, start + (dx < 0 ? 1 : -1)));
-          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          viewport.scrollTo({ left: next * distance, behavior: reduced ? 'instant' : 'smooth' });
+          if (iPhone && go) {
+            event.stopImmediatePropagation();
+            go(next);
+          } else {
+            viewport.scrollTo({ left: next * distance, behavior: motion.matches ? 'instant' : 'smooth' });
+          }
         }
-      }, { passive: true });
+      }, { passive: true, capture: iPhone });
       viewport.addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
       const observer = new ResizeObserver(measure);
       observer.observe(carousel);

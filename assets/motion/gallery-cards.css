@@ -172,6 +172,8 @@
   transition: transform 680ms cubic-bezier(.22,.61,.36,1);
 }
 
+.point-iphone #rec6583464201 .point-comfort-deck img { transition: none; }
+
 #rec6583464201 [data-elem-id="1796567671820"] {
   inset: auto auto 0 -105px !important;
   width: 406px !important;
