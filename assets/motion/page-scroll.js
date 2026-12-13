@@ -1,4 +1,6 @@
 (() => {
+  const iPhone = /\biPhone\b/.test(navigator.userAgent);
+  if (iPhone) document.documentElement.classList.add('point-iphone');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let lenis;
   const stopWheelScroll = () => lenis?.reset();
@@ -36,7 +38,14 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const { gsap, ScrollTrigger, Lenis } = window;
-    if (gsap && ScrollTrigger && Lenis) {
+    if (iPhone) {
+      // Scroll travel needs a height that does not change with the Safari toolbar.
+      const viewport = document.createElement('div');
+      viewport.id = 'point-scroll-viewport';
+      viewport.setAttribute('aria-hidden', 'true');
+      viewport.style.cssText = 'position:fixed;inset:0 auto auto 0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+      document.body.prepend(viewport);
+    } else if (gsap && ScrollTrigger && Lenis) {
       const root = document.documentElement;
       let blocked = false;
       lenis = new Lenis({
@@ -62,7 +71,7 @@
       observer.observe(document.body, options);
     }
     document.addEventListener('point:intro-travel', stopWheelScroll);
-  document.addEventListener('point:horizontal-scroll', stopWheelScroll);
+    document.addEventListener('point:horizontal-scroll', stopWheelScroll);
     document.addEventListener('point:menu-open', stopWheelScroll);
     window.addEventListener('click', navigateFromMenu, true);
     for (const type of ['pointerdown', 'touchstart', 'keydown', 'popstate']) {

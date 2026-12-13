@@ -173,6 +173,7 @@
   function init() {
     prepareBackgrounds();
     initializeSliders();
+    const viewport = document.getElementById('point-scroll-viewport');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const presentation = document.getElementById('rec6581157301');
     const presentationParts = presentation?.querySelectorAll(
@@ -239,15 +240,16 @@
       for (const track of tracks) {
         const { section, artboard } = track;
         const height = artboard.getBoundingClientRect().height;
+        const stableHeight = viewport && window.innerWidth < 768 ? Math.max(height, viewport.offsetHeight) : height;
         const enabled = !reducedMotion.matches && height > 0 && artboard.scrollWidth > artboard.clientWidth;
         section.classList.toggle('point-scroll-section', enabled);
         track.distance = enabled ? Math.max(0, artboard.scrollWidth - artboard.clientWidth) : 0;
         track.top = Math.min(0, window.innerHeight - height);
         track.after = track === history && historyScene && enabled
-          ? Math.round(Math.max(260, Math.min(650, height * .65))) : 0;
+          ? Math.round(Math.max(260, Math.min(650, stableHeight * .65))) : 0;
         if (track === history) historyScene?.classList.toggle('point-history-scene--active', !!track.after);
         if (track.distance > 0) {
-          section.style.setProperty('--point-scroll-height', `${height + track.distance + track.after}px`);
+          section.style.setProperty('--point-scroll-height', `${stableHeight + track.distance + track.after}px`);
           section.style.setProperty('--point-scroll-top', `${track.top}px`);
           section.style.setProperty('--point-scroll-background', getComputedStyle(artboard).backgroundColor);
         }
@@ -374,7 +376,7 @@
     for (const { artboard } of tracks) {
       layoutObserver.observe(artboard, { childList: true });
     }
-    if (window.ScrollTrigger) {
+    if (window.ScrollTrigger && !viewport) {
       window.ScrollTrigger.create({ start: 0, end: 'max', onUpdate: queue, onRefresh: queue });
     } else window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', resize, { passive: true });

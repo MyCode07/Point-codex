@@ -11,6 +11,7 @@
   const cardDuration = 840;
 
   function init() {
+    const iPhone = /\biPhone\b/.test(navigator.userAgent);
     if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
     const hero = document.getElementById('rec6576645801');
     const advantages = document.getElementById('rec6580571501');
@@ -209,7 +210,7 @@
     }, { passive: false });
 
     window.addEventListener('touchstart', (event) => {
-      touch = event.touches.length === 1 && !isEditing(event.target) && scene.contains(event.target)
+      touch = !iPhone && event.touches.length === 1 && !isEditing(event.target) && scene.contains(event.target)
         ? { x: event.touches[0].clientX, y: event.touches[0].clientY, captured: false }
         : null;
     }, { passive: true });
@@ -270,7 +271,8 @@
           ? imageStyle.backgroundImage
           : `${filterImage}, ${imageStyle.backgroundImage}`;
         backdrop.style.backgroundPosition = imageStyle.backgroundPosition;
-        viewportHeight = Math.min(window.innerHeight, backdrop.getBoundingClientRect().height);
+        const height = document.getElementById('point-scroll-viewport')?.offsetHeight || window.innerHeight;
+        viewportHeight = Math.min(height, backdrop.getBoundingClientRect().height);
         maxRadius = Math.min(500, scene.clientWidth * (500 / 1920));
         scene.style.setProperty('--point-card-top', `${Math.min(0, viewportHeight - advantages.offsetHeight)}px`);
       }
@@ -354,7 +356,7 @@
 
     const observer = new ResizeObserver(resize);
     for (const board of [heroBoard, cardBoard, formBoard]) observer.observe(board);
-    if (window.ScrollTrigger) {
+    if (window.ScrollTrigger && !iPhone) {
       window.ScrollTrigger.create({ trigger: scene, start: 'top bottom', end: 'bottom top', onUpdate: queue, onRefresh: queue });
     } else window.addEventListener('scroll', queue, { passive: true });
     document.addEventListener('point:menu-open', () => {

@@ -350,7 +350,15 @@
     if (!effects.length) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const iPhone = /\biPhone\b/.test(navigator.userAgent);
     let frame = 0;
+    let viewportWidth;
+    let viewportHeight;
+
+    function sceneHeight() {
+      return document.getElementById('point-scroll-viewport')?.offsetHeight
+        || window.visualViewport?.height || window.innerHeight;
+    }
 
     function update() {
       frame = 0;
@@ -359,7 +367,7 @@
         return;
       }
 
-      const height = window.visualViewport?.height ?? window.innerHeight;
+      const height = sceneHeight();
       for (const effect of effects) effect.update(height);
     }
 
@@ -372,11 +380,18 @@
       queue();
     }
 
-    if (window.ScrollTrigger) {
+    if (window.ScrollTrigger && !iPhone) {
       window.ScrollTrigger.create({ start: 0, end: 'max', onUpdate: queue, onRefresh: queue });
     } else window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', resize, { passive: true });
-    window.visualViewport?.addEventListener('resize', resize, { passive: true });
+    const resizeForViewport = () => {
+      const height = sceneHeight();
+      if (iPhone && viewportWidth === window.innerWidth && viewportHeight === height) return;
+      viewportWidth = window.innerWidth;
+      viewportHeight = height;
+      resize();
+    };
+    window.addEventListener('resize', resizeForViewport, { passive: true });
+    window.visualViewport?.addEventListener('resize', resizeForViewport, { passive: true });
     window.addEventListener('load', resize, { once: true });
     document.fonts?.ready.then(resize);
     window.addEventListener('pageshow', queue);
