@@ -6,7 +6,7 @@
     const mobileTitles = [
       ['6581628901', '1796562884574', '<span class="point-architecture-emphasis">Современная<br>архитектура</span><br>в знакомой среде', 'architecture'],
       ['6581883801', '1796563474022', 'Место с которого<br>начинается<br>своё', 'curtain'],
-      ['6582701801', '1796565544784', 'Пространство,<br>где есть всему<br>свое место', 'yard'],
+      ['6582701801', '1796565544784', 'Пространство,<br>где есть всему<br><span style="color:#a8b2eb">своё место</span>', 'yard'],
     ];
     for (const [id, layer, lines, name] of mobileTitles) {
       const section = document.getElementById('rec' + id);

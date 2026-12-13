@@ -26,5 +26,47 @@
       {"elem_id": "1796579395288", "top-res-360": 310},
       {"elem_id": "1796579390944", "width-res-360": 122.25}
     ]
+  },
+  {
+    "recordid": 6582701801,
+    "update_elements": [
+      {"elem_id": "1796566015905", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
+      {"elem_id": "1796566016776", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
+      {"elem_id": "1796565544784", "text": "Пространство,<br />где есть всему <span style=\"color:#a8b2eb\">своё место</span>"}
+    ]
+  },
+  {
+    "recordid": 6583351001,
+    "update_elements": [
+      {"elem_id": "1796567316669", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200}
+    ]
+  },
+  {
+    "recordid": 6585118001,
+    "update_elements": [
+      {"elem_id": "1796566015905", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
+      {"elem_id": "1796566016776", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200}
+    ]
+  },
+  {
+    "recordid": 6586161101,
+    "update_elements": [
+      {"elem_id": "1796578110493", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
+      {"elem_id": "1796578111662", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200}
+    ]
+  },
+  {
+    "recordid": 6588865901,
+    "update_elements": [
+      {"elem_id": "1796582940579", "top-res-360": 0.5, "left-res-360": 58.05556, "width-res-360": 111, "height-res-360": 200},
+      {"elem_id": "1796582941513", "top-res-360": 0.5, "left-res-360": 246.94444, "width-res-360": 111, "height-res-360": 200}
+    ]
+  },
+  {
+    "recordid": 6589402801,
+    "update_elements": [
+      {"elem_id": "1796584474999", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
+      {"elem_id": "1796584475552", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200}
+    ]
   }
 ]
