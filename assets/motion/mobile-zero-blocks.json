@@ -14,7 +14,14 @@
   {
     "recordid": 6581430401,
     "update_elements": [
-      {"elem_id": "1796562501314", "height-res-360": 50}
+      {"elem_id": "1796562501314", "height-res-360": 50, "axisx": "center", "left": 25, "axisx-res-360": "center", "left-res-360": 100, "axisx-res-1024": "center", "left-res-1024": 100, "axisx-res-1440": "center", "left-res-1440": 25}
+    ]
+  },
+  {
+    "recordid": 6581628901,
+    "update_elements": [
+      {"elem_id": "1796562884574", "color": "#1b1229", "text": "<span style=\"color:#a8b2eb\">Современная<br />архитектура</span><br />в знакомой среде"},
+      {"elem_id": "1796562885342", "hidden-res-360": "y"}
     ]
   },
   {
