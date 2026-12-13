@@ -1,5 +1,7 @@
 (() => {
   const selector = '[data-group-organism-role-value="slider"]';
+  const comfortDuration = 680;
+  const comfortEasing = 'cubic-bezier(.45, 0, .2, 1)';
   const photosInDeck = '[data-group-organism-role-value="slider-slide"] [data-elem-type="image"]';
   const temporaryLobbyPhoto = 'https://www.figma.com/api/mcp/asset/0405d7c4-976b-4cc9-af55-69908b991483/40b43.png';
   const originalLobbyPhoto = 'https://raw.githubusercontent.com/MyCode07/Point-codex/c3383906d6cb55ec3722c0f2c3aad8bc81489b0d/assets/comfort/lobby-side-a.jpg';
@@ -103,6 +105,8 @@
     let current = -1;
     let settle;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const iphoneComfort = comfort && document.documentElement.classList.contains('point-iphone');
+    let captionAnimation;
     function render(index) {
       if (index === current) return;
       const hadSlide = current !== -1;
@@ -116,10 +120,29 @@
         node.innerHTML = source.innerHTML;
         return node;
       });
-      copy.replaceChildren(...parts);
       counter.value = `${index + 1}/${slides.length}`;
       buttons[0].disabled = index === 0;
       buttons[1].disabled = index === slides.length - 1;
+      if (iphoneComfort && hadSlide && !motion.matches) {
+        const opacity = getComputedStyle(copy).opacity;
+        const exitDuration = 140;
+        captionAnimation?.cancel();
+        const exit = copy.animate([{ opacity }, { opacity: 0 }], {
+          duration: exitDuration, easing: 'ease-in', fill: 'forwards',
+        });
+        captionAnimation = exit;
+        exit.onfinish = () => {
+          copy.replaceChildren(...parts);
+          exit.cancel();
+          captionAnimation = copy.animate(
+            [{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
+            { duration: comfortDuration - exitDuration, easing: comfortEasing, fill: 'backwards' },
+          );
+        };
+        return;
+      }
+      captionAnimation?.cancel();
+      copy.replaceChildren(...parts);
       if (comfort && hadSlide && !motion.matches) window.gsap?.fromTo(
         copy, { clipPath: 'inset(100% 0 0 0)' }, {
           clipPath: 'inset(0% 0 0 0)', duration: .62, ease: 'power2.out', overwrite: true, clearProps: 'clipPath',
@@ -381,10 +404,12 @@
         }
         if (iPhone && animate) {
           // Keep the two photos opaque as the next card covers the previous one.
-          const start = current > previous ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)';
+          const forward = current > previous;
+          const start = forward ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)';
           reveal = cards[current].animate(
-            [{ clipPath: start }, { clipPath: 'inset(0% 0% 0% 0%)' }],
-            { duration: 440, easing: 'ease-out', fill: 'backwards' },
+            [{ clipPath: start, translate: forward ? '18px 0' : '-18px 0' },
+              { clipPath: 'inset(0% 0% 0% 0%)', translate: '0 0' }],
+            { duration: comfortDuration, easing: comfortEasing, fill: 'backwards' },
           );
           reveal.onfinish = () => { revealFrom = -1; position(); };
         }
