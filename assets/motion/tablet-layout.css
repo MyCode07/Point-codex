@@ -179,6 +179,10 @@
     width: 431.2px !important;
     height: 560px !important;
   }
+  .point-iphone #allrecords #rec6581430401 .point-history-artwork {
+    /* Match the orange Zero Block panel while the foldable viewport is resizing. */
+    left: calc(165.1042% - 112px) !important;
+  }
   .point-history-scene > #rec6581628901 { --point-architecture-start-offset: 0px; }
 
   #allrecords #rec6581883801 :is([data-elem-id="1796563471999"], [data-elem-id="1796563472522"],
