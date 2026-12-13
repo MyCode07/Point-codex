@@ -36,6 +36,99 @@
     [data-elem-id="1796566015905"], [data-elem-id="1796578110493"], [data-elem-id="1796584474999"]
   ) { inset: 0 auto auto 0 !important; }
 
+  #allrecords #rec6583464201 [data-elem-id="1796567672551"] {
+    inset: 0 0 auto auto !important;
+    width: 123px !important;
+    height: 200px !important;
+  }
+
+  #allrecords #rec6584241801 [data-elem-id="1796570142134"] {
+    inset: auto 0 auto auto !important;
+    top: calc(var(--point-plan-intro-height, 640px) - 152px) !important;
+    width: 112px !important;
+    height: 152px !important;
+    clip-path: none;
+  }
+
+  #rec6584241801 { --point-plan-top-shift: calc(var(--point-plan-intro-height, 640px) - 703px); }
+  #allrecords #rec6584241801 :is(
+    [data-elem-id="1796569995228"], [data-elem-id="1796569996618"], [data-elem-id="1796569998588"],
+    [data-elem-id="1796570000314"], [data-elem-id="1796570003071"], [data-elem-id="1796570003902"],
+    [data-elem-id="1796569929355"], .point-plan-specs, [data-elem-id="1796569926715"],
+    [data-elem-id="1796570079760"], [data-elem-id="1796570080682"], [data-elem-id="1796570081627"],
+    [data-elem-id="1796570082637"], [data-elem-id="1796570001949"]
+  ) { margin-top: var(--point-plan-top-shift); }
+
+  #allrecords #rec6588865901 :is([data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) .tn-atom {
+    display: block;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* The Figma frames crop the two original square images differently. */
+  #allrecords #rec6588865901 :is([data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) img {
+    position: absolute;
+    bottom: 0;
+    width: var(--point-apartments-art-width) !important;
+    left: var(--point-apartments-art-left);
+    height: auto !important;
+    max-width: none !important;
+    scale: 1;
+  }
+
+  #rec6588865901 [data-elem-id="1796582897305"] {
+    --point-apartments-art-width: 141.94%;
+    --point-apartments-art-left: -20.97%;
+  }
+
+  #rec6588865901 [data-elem-id="1796582937547"] {
+    --point-apartments-art-width: 162.78%;
+    --point-apartments-art-left: -13.93%;
+  }
+
+  #allrecords .point-complex-curtain #rec6581883801 [data-elem-id="1796563472522"] .tn-atom {
+    display: block;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #allrecords .point-complex-curtain #rec6581883801 [data-elem-id="1796563472522"] img {
+    position: absolute;
+    inset: 0 auto auto -53.889%;
+    width: 191.111% !important;
+    max-width: none !important;
+    height: 100% !important;
+    content: normal;
+  }
+
+  .point-iphone #allrecords #rec6581430401 :is(.t396__artboard, .t396__carrier, .t396__filter,
+    [data-elem-id="1796562490061"], [data-elem-id="1796562491928"], [data-elem-id="1796562492706"]) {
+    height: max(100dvh, var(--point-history-min-height, 620px)) !important;
+  }
+
+  .point-iphone #allrecords #rec6588865901 :is(.t396__artboard, .t396__carrier, .t396__filter,
+    [data-elem-id="1796582895000"], [data-elem-id="1796582896279"],
+    [data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) { height: 100dvh !important; }
+
+  .point-iphone .point-intro--active > #rec6580571501 { min-height: 100dvh; }
+
+  .point-iphone #rec6584241801 { --point-plan-intro-height: max(640px, 100dvh); }
+  .point-iphone #allrecords #rec6584241801 .t396__artboard {
+    height: calc(var(--point-plan-intro-height) * 2) !important;
+  }
+
+  .point-iphone #allrecords #rec6584241801 [data-elem-id="1796569924706"] {
+    height: var(--point-plan-intro-height) !important;
+  }
+
+  .point-iphone #allrecords #rec6585458701 [data-elem-id="1796572912161"] .tn-atom {
+    display: block;
+    height: 100%;
+    overflow: visible;
+  }
+
   #allrecords :is(
     [data-elem-id="1796566016776"], [data-elem-id="1796567316669"],
     [data-elem-id="1796578111662"], [data-elem-id="1796584475552"]
@@ -60,7 +153,8 @@
     [data-elem-id="1796566015905"], [data-elem-id="1796566016776"],
     [data-elem-id="1796567316669"], [data-elem-id="1796578110493"], [data-elem-id="1796578111662"],
     [data-elem-id="1796582940579"], [data-elem-id="1796582941513"],
-    [data-elem-id="1796584474999"], [data-elem-id="1796584475552"]
+    [data-elem-id="1796584474999"], [data-elem-id="1796584475552"],
+    [data-elem-id="1796567672551"], [data-elem-id="1796570142134"]
   ) :is(.tn-atom, img) {
     display: block !important;
     width: 100%;
