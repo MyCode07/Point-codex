@@ -7,6 +7,26 @@ html.point-contact-open {
   overscroll-behavior: none;
 }
 
+html.point-contact-iphone,
+html.point-contact-iphone body,
+html.point-contact-iphone #point-contact-dialog::backdrop {
+  background-color: #fff !important;
+}
+
+.point-contact-iphone :is(#rec6581015701, #rec6581157301) {
+  display: none !important;
+}
+
+.point-contact-edge {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-color: #fff;
+}
+.point-contact-edge--top { top: 0; }
+.point-contact-edge--bottom { bottom: 0; }
+
 #point-contact-dialog {
   position: fixed;
   inset: 0;

@@ -40,6 +40,18 @@
     let opener;
     let scrollTop;
     let entrance;
+    const iphone = /\biPhone\b/.test(navigator.userAgent);
+    const toolbarColor = iphone ? document.createElement('meta') : null;
+    if (toolbarColor) {
+      toolbarColor.name = 'theme-color';
+      toolbarColor.content = '#ffffff';
+      for (const edge of ['top', 'bottom']) {
+        const strip = document.createElement('div');
+        strip.className = 'point-contact-edge point-contact-edge--' + edge;
+        strip.setAttribute('aria-hidden', 'true');
+        dialog.append(strip);
+      }
+    }
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function open(link) {
@@ -51,6 +63,10 @@
       dialog.showModal();
       dialog.scrollTop = 0;
       document.documentElement.classList.add('point-contact-open');
+      if (toolbarColor) {
+        document.documentElement.classList.add('point-contact-iphone');
+        document.head.prepend(toolbarColor);
+      }
       if (window.gsap && !reducedMotion.matches) {
         entrance = window.gsap.fromTo(dialog, { clipPath: 'inset(100% 0 0 0)' }, {
           clipPath: 'inset(0% 0 0 0)', duration: .64, ease: 'power3.out',
@@ -80,6 +96,10 @@
       dialog.style.removeProperty('clip-path');
       place.replaceWith(formLayer);
       document.documentElement.classList.remove('point-contact-open');
+      if (toolbarColor) {
+        document.documentElement.classList.remove('point-contact-iphone');
+        toolbarColor.remove();
+      }
       window.scrollTo({ top: scrollTop, behavior: 'instant' });
       const target = opener?.closest('#rec6589679301')
         ? document.querySelector('#rec6581015701 a[href="#point-menu"]') : opener;
