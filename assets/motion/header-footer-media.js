@@ -181,6 +181,9 @@
 
 
   function init() {
+    const iPhone = /\biPhone\b/.test(navigator.userAgent);
+    if (iPhone) document.documentElement.classList.add('point-iphone');
+
     let branchFrame = 0;
     const refitBranches = () => {
       if (branchFrame) return;
@@ -212,6 +215,14 @@
       '#rec6585458701 [data-elem-id="1796572912161"] img',
       '.point-intro__bird',
     ]) useImage(selector, parrotUrl);
+
+    if (iPhone) {
+      const finishingBird = document.querySelector('#rec6585458701 [data-elem-id="1796572912161"] img');
+      if (finishingBird) {
+        finishingBird.classList.remove('t-img');
+        finishingBird.loading = 'eager';
+      }
+    }
 
     const presentation = document.querySelector('#rec6581157301 [data-elem-id="1796561832578"] .tn-atom');
     if (presentation) {
@@ -251,6 +262,25 @@
         event.preventDefault();
         play.click();
       });
+      const videoID = surface.querySelector('[data-youtubeid]')?.dataset.youtubeid;
+      if (videoID) {
+        play.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          const url = new URL('https://www.youtube.com/embed/' + encodeURIComponent(videoID));
+          url.search = new URLSearchParams({ autoplay: '1', controls: '1', playsinline: '1', rel: '0' });
+          const player = document.createElement('iframe');
+          player.src = url.href;
+          player.title = play.getAttribute('aria-label');
+          player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+          player.allowFullscreen = true;
+          player.referrerPolicy = 'strict-origin-when-cross-origin';
+          player.style.cssText = 'display:block;width:100%;height:100%;border:0';
+          surface.style.backgroundColor = '#000';
+          surface.replaceChildren(player);
+          player.focus({ preventScroll: true });
+        }, { capture: true, once: true });
+      }
     }
 
     useImage('#rec6589679301 [data-elem-id="1796585476748"] img', poster);

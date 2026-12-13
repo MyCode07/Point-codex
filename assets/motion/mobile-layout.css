@@ -123,10 +123,22 @@
     height: var(--point-plan-intro-height) !important;
   }
 
+  .point-iphone #allrecords #rec6585458701 [data-elem-id="1796572912161"] {
+    /* Seat the feet on the card's 124 px mobile edge using the GIF's source bounds. */
+    top: calc(132px - var(--point-finishing-bird-width) * 731 / 1002) !important;
+  }
+
   .point-iphone #allrecords #rec6585458701 [data-elem-id="1796572912161"] .tn-atom {
     display: block;
     height: 100%;
     overflow: visible;
+  }
+
+  .point-iphone #allrecords #rec6585458701 [data-elem-id="1796572912161"] img {
+    /* Safari can use the GIF's intrinsic height when the atom's height is a percentage. */
+    width: var(--point-finishing-bird-width) !important;
+    height: calc(var(--point-finishing-bird-width) * 916 / 1002) !important;
+    translate: none;
   }
 
   #allrecords :is(
