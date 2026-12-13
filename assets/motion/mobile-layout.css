@@ -114,9 +114,41 @@
 
   .point-iphone .point-intro--active > #rec6580571501 { min-height: 100lvh; }
 
-  .point-iphone #rec6584241801 { --point-plan-top-shift: -111px; }
+  .point-iphone #rec6584241801 {
+    --point-plan-top-shift: -111px;
+    --point-plan-gutter: 16px;
+  }
+
+  .point-iphone #allrecords #rec6584241801 :is([data-elem-id="1796569929355"], .point-plan-gallery, .point-plan-specs) {
+    width: calc(100vw - 2 * var(--point-plan-gutter)) !important;
+  }
+  .point-iphone #allrecords #rec6584241801 :is(
+    [data-elem-id="1796569929355"], [data-elem-id="1796569995228"], [data-elem-id="1796569996618"], .point-plan-specs
+  ) { left: var(--point-plan-gutter) !important; }
+  .point-iphone #allrecords #rec6584241801 [data-elem-id="1796569998588"] {
+    left: calc(var(--point-plan-gutter) + 38px) !important;
+  }
+  .point-iphone #allrecords #rec6584241801 [data-elem-id="1796570000314"] {
+    left: calc(var(--point-plan-gutter) + 76px) !important;
+  }
+  .point-iphone #allrecords #rec6584241801 :is([data-elem-id="1796570003071"], [data-elem-id="1796570003902"]) {
+    left: auto !important;
+    right: var(--point-plan-gutter) !important;
+  }
+
   .point-iphone #allrecords #rec6584241801 .t396__artboard {
     height: 1169px !important;
+  }
+
+  #allrecords #rec6589254301 [data-elem-id="1797102000000000001"] {
+    top: 64px !important;
+    left: 16px !important;
+    width: calc(100% - 32px) !important;
+  }
+
+  #allrecords #rec6589254301 [data-elem-id="1797102000000000001"] .tn-atom {
+    font-size: 30px !important;
+    line-height: 28.5px !important;
   }
 
   .point-iphone #allrecords #rec6585458701 [data-elem-id="1796572912161"] {

@@ -75,6 +75,14 @@
     ]
   },
   {
+    "recordid": 6589254301,
+    "update_elements": [
+      {"elem_id": "1796560923009", "hidden-res-360": "y"},
+      {"elem_id": "1796560923878", "hidden-res-360": "y"},
+      {"elem_id": "1797102000000000001", "layer": "Заголовок CTA · 360 / 1024", "hidden-res-360": "n", "left-res-360": 16, "top-res-360": 64, "width-res-360": 328, "widthmode-res-360": "fixed", "fontsize-res-360": 30, "lineheight-res-360": 0.95}
+    ]
+  },
+  {
     "recordid": 6589402801,
     "update_elements": [
       {"elem_id": "1796584474999", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
