@@ -342,11 +342,10 @@
     height: 200px !important;
   }
 
-  #rec6584241801 :is([data-elem-id="1796570141097"], [data-elem-id="1796570142134"]) {
+  #rec6584241801 [data-elem-id="1796570142134"] {
     width: 162px !important;
     height: 200px !important;
   }
-  #rec6584241801 [data-elem-id="1796570141097"] { inset: 0 auto auto -40px !important; }
   #rec6584241801 [data-elem-id="1796570142134"] { inset: 488px -50px auto auto !important; }
 
   #rec6584241801 [data-elem-id="1796569995228"] { top: 767px !important; }
@@ -368,11 +367,6 @@
 }
 
 @media (max-width: 1023px) {
-  #rec6584241801 [data-elem-id="1796570141097"] {
-    top: -50px !important;
-    clip-path: inset(50px 0 0);
-  }
-
   #rec6584241801 [data-elem-id="1796570142134"] {
     clip-path: inset(0 0 48px);
   }
@@ -396,6 +390,10 @@
 }
 
 @media (max-width: 1023px) {
-  #rec6584241801 [data-elem-id="1796570141097"] { width: 126px !important; height: 155px !important; }
   #rec6584241801 [data-elem-id="1796570142134"] { top: 488px !important; right: 0 !important; }
+}
+
+@media (max-width: 767px) {
+  #rec6584241801 [data-elem-id="1796570141097"] { clip-path: inset(114px 0 0); }
+  #allrecords #rec6584241801 [data-elem-id="1796570141097"] img { scale: 1; }
 }
