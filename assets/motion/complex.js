@@ -164,6 +164,7 @@
       });
     }
 
+    const outlines = [];
     for (const [index, { shapes }] of towerVariants.entries()) {
       const anchor = anchors[index];
       anchor.classList.add('point-complex-highlight');
@@ -180,8 +181,48 @@
         path.setAttribute('d', shape.path);
         svg.append(path);
         anchor.append(svg);
+        outlines.push(svg);
         bind(path, shape.section);
       }
+    }
+
+    const curtain = complex.querySelector(':scope > .point-complex-curtain');
+    const maskBoard = curtain?.querySelector('#rec6581883801 .t396__artboard');
+    if (maskBoard) {
+      const silhouettes = document.createElement('div');
+      silhouettes.className = 'point-complex-silhouettes';
+      silhouettes.setAttribute('aria-hidden', 'true');
+      const copies = outlines.map((outline) => {
+        const copy = outline.cloneNode(true);
+        copy.removeAttribute('class');
+        copy.removeAttribute('data-point-tower');
+        silhouettes.append(copy);
+        return copy;
+      });
+      maskBoard.append(silhouettes);
+
+      function alignSilhouettes() {
+        const frame = maskBoard.getBoundingClientRect();
+        const zoom = frame.width / maskBoard.offsetWidth || 1;
+        const visible = outlines.map((outline) => outline.getBoundingClientRect());
+        const ready = frame.width > 0 && visible.some((box) => box.width && box.height);
+        curtain.classList.toggle('point-complex-curtain--registered', ready);
+        for (const [index, box] of visible.entries()) {
+          Object.assign(copies[index].style, {
+            left: `${(box.left - frame.left) / zoom}px`,
+            top: `${(box.top - frame.top) / zoom}px`,
+            width: `${box.width / zoom}px`,
+            height: `${box.height / zoom}px`,
+            display: box.width && box.height ? 'block' : 'none',
+          });
+        }
+      }
+
+      const resize = new ResizeObserver(alignSilhouettes);
+      resize.observe(maskBoard);
+      for (const outline of outlines) resize.observe(outline);
+      window.addEventListener('resize', alignSilhouettes, { passive: true });
+      alignSilhouettes();
     }
 
     for (const marker of markers) {

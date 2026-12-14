@@ -239,16 +239,15 @@
       if (tabletGeometry?.every((value, index) => value === geometry[index])) return;
       tabletGeometry = geometry;
       const photoTop = 57;
-      const edge = 1024 + (photoTop - 1024) * reveal;
+      // The visible photograph is fixed while its upper edge is uncovered.
+      const photoBottom = photoTop + 707;
+      const edge = photoBottom + (photoTop - photoBottom) * reveal;
       // Figma's intermediate frame shows 410 px of photo below the mask.
-      const intermediate = (1024 - 614) / (1024 - photoTop);
-      const lift = clamp((reveal - intermediate) / (1 - intermediate));
+      const intermediate = (photoBottom - 614) / (photoBottom - photoTop);
       scene.style.setProperty('--point-curtain-travel', distance + Math.round(height * 1.05) + 'px');
       scene.style.setProperty('--point-curtain-edge', edge + 'px');
       scene.style.setProperty('--point-curtain-cover', (edge - photoTop) + 'px');
       scene.style.setProperty('--point-curtain-title-shift', -352 * clamp(reveal / intermediate) + 'px');
-      scene.style.setProperty('--point-tablet-photo-extension', 260 * (1 - lift) + 'px');
-      scene.style.setProperty('--point-tablet-mask-blend', clamp(reveal / intermediate));
       scene.style.setProperty('--point-complex-card-shift', '0px');
       showDetails(details, 40);
     }
@@ -287,7 +286,6 @@
         lastGeometry = undefined;
         mobileGeometry = undefined;
         tabletGeometry = undefined;
-        if (tabletLayout.matches) scene.style.removeProperty('--point-tablet-photo-extension');
         board.inert = initialInert;
       },
     };

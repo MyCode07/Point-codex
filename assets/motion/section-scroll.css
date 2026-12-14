@@ -373,3 +373,19 @@
     height: 226px !important;
   }
 }
+.point-complex-silhouettes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.point-complex-silhouettes svg {
+  position: absolute;
+  fill: #a8b2eb;
+}
+
+#allrecords .point-complex-curtain--registered #rec6581883801 :is(
+  [data-elem-id="1796563471999"], [data-elem-id="1796563472522"],
+  [data-elem-id="1797312300000000005"], [data-elem-id="1797312300000000006"]
+) { visibility: hidden !important; }
