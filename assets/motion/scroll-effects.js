@@ -308,6 +308,7 @@
     const scene = overlapScene(gallery.id, card.id);
     if (!scene) return null;
     photo.classList.add('point-finishing-duplicate');
+    const bird = card.querySelector('[data-elem-id="1796572912161"] img');
 
     const controls = [...gallery.querySelectorAll('[data-group-organism-role-value="slider-arrows-container"]')];
     for (const slide of slides) {
@@ -317,6 +318,7 @@
     }
     for (const element of controls) element.classList.add('point-finishing-control');
     const initialInert = gallery.inert;
+    let caption;
     let lastOpacity;
 
     function setGalleryInert(inert) {
@@ -328,14 +330,28 @@
     return {
       update(height) {
         const progress = scene.progress(height);
-        const opacity = 1 - clamp(progress / .5);
+        let opacity = 1 - clamp(progress / .5);
+        if (progress > 0 && opacity > 0 && bird) {
+          caption ??= gallery.querySelector('.point-stationary-caption');
+          if (caption) {
+            // The highest visible pixel across the GIF frames is on row 198.
+            const bounds = bird.getBoundingClientRect();
+            const head = bounds.top + bounds.height * (198 / 916);
+            const gap = head - caption.getBoundingClientRect().bottom;
+            opacity = Math.min(opacity, clamp((gap - 6) / 64));
+          }
+        }
         if (opacity === lastOpacity) return;
         lastOpacity = opacity;
         gallery.style.setProperty('--point-finishing-controls', opacity);
         gallery.classList.toggle('point-finishing-controls-hidden', opacity === 0);
-        setGalleryInert(initialInert || progress >= .5);
+        setGalleryInert(initialInert || opacity === 0);
       },
       disable() {
+        if (lastOpacity !== undefined) {
+          gallery.style.removeProperty('--point-finishing-controls');
+          gallery.classList.remove('point-finishing-controls-hidden');
+        }
         lastOpacity = undefined;
         setGalleryInert(initialInert);
       },

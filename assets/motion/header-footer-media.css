@@ -112,7 +112,8 @@
   #rec6581157301 .point-presentation-bird--default img {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 1;
     object-fit: contain;
   }
 
