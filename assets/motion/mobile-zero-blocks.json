@@ -8,6 +8,7 @@
   {
     "recordid": 6581157301,
     "update_elements": [
+      {"elem_id":"1796561832578","img":"https://static.tildacdn.com/tila3731-3466-4134-a533-633061333435/Point_Parrot_White_S.svg","layer":"Point_Parrot_White_Shape.svg","filewidth":"2048","fileheight":"2048"},
       {"elem_id": "1796561831911", "height-res-360": 50}
     ]
   },
@@ -59,6 +60,7 @@
   {
     "recordid": 6586161101,
     "update_elements": [
+      {"elem_id":"1796578106455","text":"<span style=\"color:#a8b2eb\">Без</span>&nbsp;бытовых<br />компромиссов"},
       {"elem_id":"1796578105520","img":"https://static.tildacdn.com/tila6463-3735-4337-b635-613233373062/amenities-parrot.webp","filewidth":"420","fileheight":"509","lazyoff":"y","layer":"amenities-parrot.webp"},
       {"elem_id":"1796578101526","img":"https://static.tildacdn.com/tila3136-3431-4533-b161-363161633036/D09FD0B0D180D0BAD0B8.jpg","filewidth":"1680","fileheight":"937","layer":"Паркинг1.jpg"},
       {"elem_id":"1796578103436","img":"https://static.tildacdn.com/tila3135-3533-4132-b861-633461386138/D09AD0B5D0BBD0BBD0B5.jpg","filewidth":"1680","fileheight":"3010","layer":"Келлеры1.jpg"},

@@ -79,24 +79,28 @@
   object-fit: contain;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   #rec6581157301 [data-elem-id="1796561832578"] .tn-atom {
     position: relative;
     overflow: hidden;
-    mask: url("https://static.tildacdn.com/tila3338-3239-4662-a437-643538343138/presentation-shape.svg") center / 100% 100% no-repeat;
   }
 
   #rec6581157301 .point-presentation-bird {
     position: absolute;
-    pointer-events: none;
-  }
-
-  #rec6581157301 .point-presentation-bird--default {
     inset: 0;
     width: 100%;
     height: 100%;
+    pointer-events: none;
+    transition: opacity 180ms ease-out;
+  }
+
+  #rec6581157301 [data-elem-id="1796561832578"] .tn-atom > img:not(.point-presentation-bird) {
+    visibility: hidden;
+  }
+
+  #rec6581157301 .point-presentation-bird--default {
     z-index: 1;
-    transition: visibility 0s linear 300ms;
+    mask: var(--point-presentation-bird-mask) center / contain no-repeat;
   }
 
   #rec6581157301 .point-presentation-bird--default img {
@@ -108,37 +112,25 @@
 
   #rec6581157301 .point-presentation-bird--hover {
     z-index: 2;
-    width: 56.174px;
-    height: 61.997px;
-    top: 31px;
-    left: -6px;
-    transform: translateX(-62px) rotate(-172.3deg) scaleY(-1);
-    transition: transform 300ms ease-out;
+    opacity: 0;
+    object-fit: contain;
   }
 
   #rec6581157301:has(a:is(:hover, :focus-visible)) .point-presentation-bird--default {
-    visibility: hidden;
-    transition-delay: 0s;
+    opacity: 0;
   }
 
   #rec6581157301:has(a:is(:hover, :focus-visible)) .point-presentation-bird--hover {
-    transform: translateX(0) rotate(-172.3deg) scaleY(-1);
+    opacity: 1;
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   #rec6581157301 .point-presentation-bird { display: none; }
 }
 
-@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   #rec6581157301 .point-presentation-bird { transition: none; }
-
-  #rec6581157301 .point-presentation-bird--default img {
-    width: 56.174px;
-    height: 61.997px;
-    margin: 23px 0 0 36px;
-    rotate: -7.7deg;
-  }
 }
 
 @media (min-width: 1440px) {

@@ -5,9 +5,8 @@
   const footerCat = 'https://static.tildacdn.com/tila3337-3763-4135-a137-646563623331/footer-cat-web.gif';
   const footerCatStill = 'https://static.tildacdn.com/tila6338-3363-4334-a632-663363373538/footer-cat-still.png';
   const presentationBirds = {
-    still: 'https://static.tildacdn.com/tila3066-3037-4432-b337-613232326566/presentation-illustr.svg',
-    animated: 'https://static.tildacdn.com/tila3730-6531-4664-b963-366537393736/Point_Parrot_480.gif',
-    hover: 'https://static.tildacdn.com/tila3237-3037-4136-b066-336330623030/presentation-hover.svg',
+    animated: 'https://static.tildacdn.com/tila3162-3830-4539-b933-663632376266/Point_Parrot_White_S.gif',
+    still: 'https://static.tildacdn.com/tila3731-3466-4134-a533-633061333435/Point_Parrot_White_S.svg',
   };
 
   function useImage(selector, url) {
@@ -247,6 +246,7 @@
       const animated = document.createElement('source');
       animated.media = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
       animated.srcset = presentationBirds.animated;
+      picture.style.setProperty('--point-presentation-bird-mask', `url("${presentationBirds.still}")`);
       const still = document.createElement('img');
       still.alt = '';
       still.src = presentationBirds.still;
@@ -255,7 +255,7 @@
       const hover = document.createElement('img');
       hover.className = 'point-presentation-bird point-presentation-bird--hover';
       hover.alt = '';
-      hover.src = presentationBirds.hover;
+      hover.src = presentationBirds.still;
       presentation.append(picture, hover);
     }
     const video = document.querySelector('#rec6587461801 [data-elem-type="video"]');
