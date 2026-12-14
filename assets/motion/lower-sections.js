@@ -4,18 +4,15 @@
     const bird = finishing?.querySelector('[data-elem-id="1796572912161"]');
     const card = finishing?.querySelector('[data-elem-id="1796572908753"]');
     if (bird && card) {
-      // The original parrot GIF uses 916 px including transparent padding.
-      const feet = 731 / 916;
+      // The visible feet reach pixel 731 in the 1002 × 916 GIF.
       const alignBird = () => {
-        const image = bird.getBoundingClientRect();
-        const edge = card.getBoundingClientRect().top;
-        if (!image.height || !card.offsetHeight) return;
-        const scale = image.height / bird.offsetHeight || 1;
-        const offset = (edge - image.top - image.height * feet) / scale;
-        bird.style.setProperty('--point-finishing-bird-offset', `${offset}px`);
+        const width = bird.offsetWidth;
+        if (!width || !card.offsetHeight) return;
+        bird.style.setProperty('--point-finishing-bird-height', `${width * 916 / 1002}px`);
+        bird.style.setProperty('--point-finishing-bird-top', `${card.offsetTop + 4 - width * 731 / 1002}px`);
       };
       const observer = new ResizeObserver(alignBird);
-      observer.observe(bird);
+      observer.observe(bird.closest('.t396__artboard'));
       observer.observe(card);
       alignBird();
     }

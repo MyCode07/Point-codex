@@ -2,23 +2,29 @@
   --point-finishing-bird-width: clamp(146px, 15.625vw, 300px);
   --point-finishing-bird-center: -4px;
   width: var(--point-finishing-bird-width) !important;
-  height: calc(var(--point-finishing-bird-width) * 916 / 1002) !important;
+  height: var(--point-finishing-bird-height, auto) !important;
+  top: var(--point-finishing-bird-top) !important;
   left: calc(50% - var(--point-finishing-bird-width) / 2 + var(--point-finishing-bird-center)) !important;
 }
 
+#rec6585458701 [data-elem-id="1796572912161"] .tn-atom {
+  position: absolute;
+  inset: 0;
+}
+
 #rec6585458701 [data-elem-id="1796572912161"] img {
-  width: 100% !important;
-  height: 100% !important;
+  display: block;
+  width: var(--point-finishing-bird-width) !important;
+  height: var(--point-finishing-bird-height, auto) !important;
   object-fit: contain;
-  translate: 0 calc(var(--point-finishing-bird-offset, 0px) + 10px);
 }
 
 @media (max-width: 1023px) {
   #rec6585458701 [data-elem-id="1796572912161"] { --point-finishing-bird-center: 5px; }
 }
 
-@media (min-width: 1920px) {
-  #rec6585458701 [data-elem-id="1796572912161"] { --point-finishing-bird-width: 300px; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  #rec6585458701 [data-elem-id="1796572912161"] { --point-finishing-bird-width: 141px; }
 }
 
 #rec6588865901 :is([data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) img {

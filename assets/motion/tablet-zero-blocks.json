@@ -31,7 +31,7 @@
       {"elem_id": "1796560323734", "left-res-768": 228, "top-res-768": 128, "width-res-768": "312", "height-res-768": "454"},
       {"elem_id": "1796560375235", "left-res-768": 248, "top-res-768": 156, "width-res-768": "272", "height-res-768": "22", "fontsize-res-768": "24"},
       {"elem_id": "1796560420945", "left-res-768": 248, "top-res-768": 222, "width-res-768": "272", "height-res-768": "39", "fontsize-res-768": "14"},
-      {"elem_id": "1796560429949", "left-res-768": 317, "top-res-768": 332, "width-res-768": "179", "height-res-768": "237"},
+      {"elem_id": "1796560429949", "left-res-768": 250, "top-res-768": 332, "width-res-768": "269", "height-res-768": "237"},
       {"elem_id": "1796560449582", "left-res-768": 228, "top-res-768": 619, "width-res-768": "312", "height-res-768": "454"},
       {"elem_id": "1796560450796", "left-res-768": 248, "top-res-768": 647, "width-res-768": "272", "height-res-768": "22", "fontsize-res-768": "24"},
       {"elem_id": "1796560452686", "left-res-768": 248, "top-res-768": 713, "width-res-768": "272", "height-res-768": "52", "fontsize-res-768": "14"},
@@ -200,7 +200,7 @@
       {"elem_id": "1796572908753", "left-res-768": 227, "top-res-768": 373, "width-res-768": 314, "height-res-768": 388},
       {"elem_id": "1796572909815", "left-res-768": 297, "top-res-768": 566, "width-res-768": 175, "height-res-768": 175},
       {"elem_id": "1796572910124", "left-res-768": 247, "top-res-768": 403, "width-res-768": 273, "fontsize-res-768": 20},
-      {"elem_id": "1796572912161", "left-res-768": 314, "top-res-768": 265, "width-res-768": 141, "height-res-768": 145}
+      {"elem_id": "1796572912161", "left-res-768": 319, "top-res-768": 274, "width-res-768": 141, "height-res-768": 129, "heightmode-res-768": "fixed"}
     ]
   },
   {
