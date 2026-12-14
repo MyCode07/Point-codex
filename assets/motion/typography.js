@@ -1,12 +1,12 @@
 (() => {
   const excluded = 'script, style, template, noscript, svg, math, input, textarea, select, iframe, [contenteditable], [data-point-typography="off"]';
   const boundary = 'address, article, aside, blockquote, button, dd, dialog, div, dl, dt, fieldset, figcaption, figure, footer, form, h1, h2, h3, h4, h5, h6, header, hr, li, main, nav, ol, p, pre, section, table, td, th, ul';
-  const connectors = /(?<![\p{L}\p{N}-])(?:а|без|близ|в|вне|во|возле|вокруг|для|до|за|и|из|из-за|из-под|или|к|ко|либо|меж|между|на|над|не|ни|но|о|об|около|от|перед|по|под|при|про|с|сквозь|со|среди|у|через|что)([ \t\r\n]+)(?=[\p{L}\p{N}«„“(])/giu;
+  const prepositions = /(?<![\p{L}\p{N}-])(?:без|близ|в|вне|во|возле|вокруг|для|до|за|из|из-за|из-под|к|ко|меж|между|на|над|о|об|около|от|перед|по|под|при|про|с|сквозь|со|среди|у|через)([ \t\r\n]+)(?=[\p{L}\p{N}«„“(])/giu;
 
   function bindRun(nodes) {
     if (!nodes.length) return;
     const text = nodes.map((node) => node.data).join('');
-    const spaces = [...text.matchAll(connectors)].map((hit) => {
+    const spaces = [...text.matchAll(prepositions)].map((hit) => {
       const end = hit.index + hit[0].length;
       return { from: end - hit[1].length, to: end };
     });
