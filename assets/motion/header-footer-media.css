@@ -80,9 +80,16 @@
 }
 
 @media (min-width: 768px) {
-  #rec6581157301 [data-elem-id="1796561832578"] .tn-atom {
+  #allrecords #rec6581157301 [data-elem-id="1796561832578"] .tn-atom {
     position: relative;
     overflow: hidden;
+    border-radius: 32.7586%;
+    background-color: #fff;
+    transition: background-color 180ms ease-out;
+  }
+
+  #allrecords #rec6581157301:has(a:is(:hover, :focus-visible)) [data-elem-id="1796561832578"] .tn-atom {
+    background-color: #f7f5f0;
   }
 
   #rec6581157301 .point-presentation-bird {
@@ -91,7 +98,6 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
-    transition: opacity 180ms ease-out;
   }
 
   #rec6581157301 [data-elem-id="1796561832578"] .tn-atom > img:not(.point-presentation-bird) {
@@ -100,7 +106,7 @@
 
   #rec6581157301 .point-presentation-bird--default {
     z-index: 1;
-    mask: var(--point-presentation-bird-mask) center / contain no-repeat;
+    transition: opacity 0s linear 300ms;
   }
 
   #rec6581157301 .point-presentation-bird--default img {
@@ -112,16 +118,18 @@
 
   #rec6581157301 .point-presentation-bird--hover {
     z-index: 2;
-    opacity: 0;
     object-fit: contain;
+    transform: translateX(-100%);
+    transition: transform 300ms ease-out;
   }
 
   #rec6581157301:has(a:is(:hover, :focus-visible)) .point-presentation-bird--default {
     opacity: 0;
+    transition-delay: 0s;
   }
 
   #rec6581157301:has(a:is(:hover, :focus-visible)) .point-presentation-bird--hover {
-    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -130,7 +138,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #rec6581157301 .point-presentation-bird { transition: none; }
+  #allrecords #rec6581157301 :is(.point-presentation-bird, [data-elem-id="1796561832578"] .tn-atom) {
+    transition: none;
+  }
 }
 
 @media (min-width: 1440px) {

@@ -6,7 +6,7 @@
   const footerCatStill = 'https://static.tildacdn.com/tila6338-3363-4334-a632-663363373538/footer-cat-still.png';
   const presentationBirds = {
     animated: 'https://static.tildacdn.com/tila3162-3830-4539-b933-663632376266/Point_Parrot_White_S.gif',
-    still: 'https://static.tildacdn.com/tila3731-3466-4134-a533-633061333435/Point_Parrot_White_S.svg',
+    still: 'https://static.tildacdn.com/tila6136-6163-4564-b166-383634383237/presentation-parrot-.svg',
   };
 
   function useImage(selector, url) {
@@ -241,12 +241,19 @@
 
     const presentation = document.querySelector('#rec6581157301 [data-elem-id="1796561832578"] .tn-atom');
     if (presentation) {
+      const links = [...presentation.closest('.r').querySelectorAll('a[href="#point-presentation"]')];
+      const placeholder = presentation.querySelector('img');
+      if (placeholder) {
+        placeholder.classList.remove('t-img');
+        placeholder.dataset.original = presentationBirds.still;
+        placeholder.src = presentationBirds.still;
+      }
+
       const picture = document.createElement('picture');
       picture.className = 'point-presentation-bird point-presentation-bird--default';
       const animated = document.createElement('source');
-      animated.media = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
+      const animationMedia = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
       animated.srcset = presentationBirds.animated;
-      picture.style.setProperty('--point-presentation-bird-mask', `url("${presentationBirds.still}")`);
       const still = document.createElement('img');
       still.alt = '';
       still.src = presentationBirds.still;
@@ -257,6 +264,19 @@
       hover.alt = '';
       hover.src = presentationBirds.still;
       presentation.append(picture, hover);
+
+      function syncPresentationAnimation() {
+        const engaged = links.some((link) => link.matches(':hover, :focus-visible'));
+        const media = engaged ? 'not all' : animationMedia;
+        if (animated.media !== media) animated.media = media;
+      }
+
+      for (const link of links) {
+        for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
+          link.addEventListener(event, () => requestAnimationFrame(syncPresentationAnimation));
+        }
+      }
+      syncPresentationAnimation();
     }
     const video = document.querySelector('#rec6587461801 [data-elem-type="video"]');
     const surface = video?.querySelector('.tn-atom[data-atom-video-has-cover]');
