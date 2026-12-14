@@ -1,5 +1,6 @@
 (() => {
   const svgNamespace = 'http://www.w3.org/2000/svg';
+  const desktopPhoto = { width: 1920, height: 1079 };
   // Section outlines from Figma, positioned relative to the original left outline in Zero Block.
   const towerVariants = [
     {
@@ -93,6 +94,48 @@
         || numbers.some((number) => !number) || anchors.some((anchor) => !anchor)) return;
 
     let selected = '02';
+
+    const renderLayer = item('1796563760618');
+    const renderImage = renderLayer?.querySelector('img');
+    if (renderImage) {
+      const desktop = matchMedia('(min-width: 1440px)');
+      const outline = anchors[0].closest('.t396__elem');
+      const markerTips = [[732, 192], [1243, 284]];
+
+      function place(layer, x, y) {
+        layer.dataset.pointComplexProjected = '';
+        layer.style.setProperty('--point-complex-x', `${x}px`);
+        layer.style.setProperty('--point-complex-y', `${y}px`);
+      }
+
+      function fitDesktopOutline() {
+        if (!desktop.matches || !renderLayer.offsetWidth || !renderLayer.offsetHeight) return;
+        const width = renderLayer.offsetWidth;
+        const height = renderLayer.offsetHeight;
+        const sourceWidth = renderImage.naturalWidth || desktopPhoto.width;
+        const sourceHeight = renderImage.naturalHeight || desktopPhoto.height;
+        const scale = Math.max(width / sourceWidth, height / sourceHeight);
+        const photoWidth = sourceWidth * scale;
+        const photoHeight = sourceHeight * scale;
+        const x = (px) => (width - photoWidth) / 2 + px * photoWidth / desktopPhoto.width;
+        const y = (px) => (height - photoHeight) / 2 + px * photoHeight / desktopPhoto.height;
+
+        place(outline, x(598), y(189));
+        outline.style.setProperty('--point-complex-width', `${342 * photoWidth / desktopPhoto.width}px`);
+        outline.style.setProperty('--point-complex-height', `${595 * photoHeight / desktopPhoto.height}px`);
+        for (const [index, { marker, label }] of markers.entries()) {
+          const [tipX, tipY] = markerTips[index];
+          const markerTop = y(tipY) - marker.offsetHeight;
+          place(marker, x(tipX) - marker.offsetWidth / 2, markerTop);
+          place(label, x(tipX) - label.offsetWidth / 2, markerTop + 15);
+        }
+      }
+
+      new ResizeObserver(fitDesktopOutline).observe(renderLayer);
+      renderImage.addEventListener('load', fitDesktopOutline);
+      desktop.addEventListener('change', fitDesktopOutline);
+      fitDesktopOutline();
+    }
 
     function show(section) {
       complex.dataset.pointSection = section;

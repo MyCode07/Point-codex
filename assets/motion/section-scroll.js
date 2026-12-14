@@ -95,7 +95,6 @@
     const layer = artboard?.querySelector('[data-elem-id="1796562492316"]');
     const image = layer?.querySelector('img');
     const body = artboard?.querySelector('[data-elem-id="1796562500516"]');
-    const button = artboard?.querySelector('[data-elem-id="1796562501314"]');
     const introBottom = artboard?.querySelector('[data-elem-id="1796562496696"]');
     const titles = [...artboard?.querySelectorAll(':is([data-elem-id="1796562498416"], [data-elem-id="1796562499647"])') ?? []];
     if (!panel || !image || !body) return () => {};
@@ -111,20 +110,14 @@
       const zoom = board.width / artboard.offsetWidth || 1;
       const desktop = window.innerWidth >= 1440;
       const scale = orange.width / (desktop ? 960 : 360) / zoom;
-      if (!desktop && introBottom) artboard.style.setProperty('--point-history-bottom-copy-height', introBottom.offsetHeight + 'px');
+      if (introBottom) artboard.style.setProperty('--point-history-bottom-copy-height', introBottom.offsetHeight + 'px');
       const panelLeft = (orange.left - board.left) / zoom + artboard.scrollLeft;
       artboard.parentElement.style.setProperty('--point-history-panel-left', `${panelLeft}px`);
       artboard.parentElement.style.setProperty('--point-history-panel-width', `${orange.width / zoom}px`);
-      if (desktop && button) {
-        const shift = button.offsetTop + button.offsetHeight - body.offsetTop - body.offsetHeight;
-        body.style.setProperty('--point-history-copy-shift', `${shift}px`);
-      }
       const titleEnd = Math.max(0, ...titles.filter((title) => title.offsetWidth)
-        .map((title) => desktop ? (title.getBoundingClientRect().bottom - board.top) / zoom : title.offsetTop + title.offsetHeight));
-      const storyBox = window.innerWidth < 1920 ? body.querySelector('.tn-atom') : body;
+        .map((title) => title.offsetTop + title.offsetHeight));
+      const storyBox = body.querySelector('.tn-atom');
       const story = (storyBox || body).getBoundingClientRect();
-      const [width, height] = [545, 707];
-      const left = panelLeft - 139 * scale + 20 / zoom;
       // The source GIF has transparent margins above and below the character.
       const head = 214 / 1200;
       const feet = 1000 / 1200;
@@ -141,32 +134,22 @@
         artboard.parentElement.style.setProperty('--point-artwork-height', `${fittedHeight}px`);
         return;
       }
-      if (window.innerWidth < 1920) {
-        const ratio = 924 / 1200;
-        const hand = 200 / 924;
-        const figureWidth = (700 - 200) / 924;
-        const copyLeft = (story.left - board.left) / zoom + artboard.scrollLeft;
-        const copyBottom = (story.bottom - board.top) / zoom;
-        const preferredHeight = (copyLeft - panelLeft - 20) / ratio;
-        const fittedHeight = Math.max(0, Math.min(
-          preferredHeight * 1.22,
-          (copyBottom - titleEnd - 8) / (feet - head),
-          (copyLeft - panelLeft - 12) / (figureWidth * ratio),
-        ));
-        const fittedWidth = fittedHeight * ratio;
-        artboard.parentElement.style.setProperty('--point-artwork-left', (panelLeft - fittedWidth * hand) + 'px');
-        artboard.parentElement.style.setProperty('--point-artwork-top', (copyBottom - fittedHeight * feet) + 'px');
-        artboard.parentElement.style.setProperty('--point-artwork-width', fittedWidth + 'px');
-        artboard.parentElement.style.setProperty('--point-artwork-height', fittedHeight + 'px');
-        return;
-      }
-      const available = (story.left - board.left) / zoom + artboard.scrollLeft - left - 16;
-      const fittedScale = Math.max(0, Math.min(scale, available / width));
-      artboard.parentElement.style.setProperty('--point-artwork-left', (panelLeft - width * fittedScale * 200 / 924) + 'px');
-      const top = (story.bottom - board.top) / zoom - height * fittedScale * feet;
-      artboard.parentElement.style.setProperty('--point-artwork-top', (top + 50 / zoom) + 'px');
-      artboard.parentElement.style.setProperty('--point-artwork-width', width * fittedScale + 'px');
-      artboard.parentElement.style.setProperty('--point-artwork-height', height * fittedScale + 'px');
+      const ratio = 924 / 1200;
+      const hand = 200 / 924;
+      const figureWidth = (700 - 200) / 924;
+      const copyLeft = (story.left - board.left) / zoom + artboard.scrollLeft;
+      const copyBottom = body.offsetTop + body.offsetHeight;
+      const preferredHeight = (copyLeft - panelLeft - 20) / ratio;
+      const fittedHeight = Math.max(0, Math.min(
+        preferredHeight * 1.34,
+        (copyBottom - titleEnd - 12) / (feet - head),
+        (copyLeft - panelLeft - 12) / (figureWidth * ratio),
+      ));
+      const fittedWidth = fittedHeight * ratio;
+      artboard.parentElement.style.setProperty('--point-artwork-left', (panelLeft - fittedWidth * hand) + 'px');
+      artboard.parentElement.style.setProperty('--point-artwork-top', (copyBottom - fittedHeight * feet) + 'px');
+      artboard.parentElement.style.setProperty('--point-artwork-width', fittedWidth + 'px');
+      artboard.parentElement.style.setProperty('--point-artwork-height', fittedHeight + 'px');
     };
   }
 
