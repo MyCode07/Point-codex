@@ -105,7 +105,8 @@
 
     function filterMarkers() {
       for (const group of groups) {
-        group.classList.toggle('point-map-marker-hidden', Boolean(selected) && group.dataset.pointMapGroup !== selected);
+        const category = group.dataset.pointMapGroup;
+        group.classList.toggle('point-map-marker-hidden', Boolean(selected) && category !== 'point' && category !== selected);
       }
     }
 
@@ -121,6 +122,8 @@
         if (svg.localName !== 'svg' || svg.querySelector('script, foreignObject')) throw new Error('Invalid map SVG');
         const layers = [...svg.querySelectorAll('[data-point-map-group]')];
         if (layers.length !== 11) throw new Error('Map marker groups are missing');
+        const projectMarker = svg.querySelector('[data-point-map-group="point"]');
+        if (projectMarker) svg.append(projectMarker);
         svg.classList.add('point-map-image');
         svg.setAttribute('aria-hidden', 'true');
         image = svg;

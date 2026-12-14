@@ -17,6 +17,22 @@
     image.src = url;
   }
 
+  function initCookieNotice() {
+    if (document.cookie.split(';').some((item) => item.trim() === 'point_cookie_consent=1')) return;
+    const notice = document.createElement('aside');
+    notice.className = 'point-cookie-notice';
+    notice.setAttribute('aria-label', 'Использование файлов cookie');
+    notice.innerHTML = `
+      <p>Продолжая пользоваться сайтом, вы даете свое согласие на обработку персональных данных и использование
+        <a href="https://ludi-ludi.ru/cookie/" target="_blank" rel="noopener">файлов cookie</a></p>
+      <button type="button">Согласен</button>`;
+    notice.querySelector('button').addEventListener('click', () => {
+      document.cookie = 'point_cookie_consent=1; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
+      notice.remove();
+    });
+    document.body.append(notice);
+  }
+
   function fitBranches() {
     const branches = document.querySelectorAll(
       '#allrecords img[data-original*="branch"], .point-form-artwork > [class*="--branch-"] img',
@@ -71,7 +87,7 @@
         <div class="point-menu-offer">
           <img class="point-menu-photo" src="${poster}" alt="">
           <img class="point-menu-character" src="${menuCharacter}" alt="">
-          <div><p>Квартиры в <br class="point-menu-tablet-break" style="display:none"><em>обжитом</em> районе<br>от 3 млн.</p>
+          <div><p>Квартиры в <br class="point-menu-tablet-break" style="display:none"><em>обжитом</em> районе<br>от 3,7 млн.</p>
             <button class="point-menu-callback" type="button" aria-haspopup="dialog">Заказать звонок</button>
           </div>
         </div>
@@ -323,6 +339,7 @@
     }
 
     initMenu();
+    initCookieNotice();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

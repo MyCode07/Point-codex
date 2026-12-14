@@ -334,13 +334,12 @@
     position: relative;
     overflow: hidden;
   }
-  #rec6586161101 [data-elem-id="1796578105520"] img { visibility: hidden; }
-  #rec6586161101 [data-elem-id="1796578105520"] .tn-atom::before {
-    content: "";
+  #rec6586161101 [data-elem-id="1796578105520"] img {
     position: absolute;
     inset: -17.59% 0 auto;
+    width: 100%;
     height: 135.17%;
-    background: url("https://raw.githubusercontent.com/MyCode07/Point-codex/4fdc061ae3428dea25b0ac0c8f2b3007e0165d7e/assets/amenities/amenities-parrot.gif") center / 100% 100% no-repeat;
+    object-fit: fill;
   }
   #rec6586161101 :is([data-elem-id="1796578176003"], [data-elem-id="1796578183746"]) .tn-atom {
     letter-spacing: -.28px;

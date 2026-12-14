@@ -439,3 +439,8 @@
   }
   #rec6589254301 [data-elem-id="1796584033932"] { top: 497px !important; }
 }
+#allrecords .point-consent-link {
+  color: inherit !important;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}

@@ -59,6 +59,7 @@
   {
     "recordid": 6586161101,
     "update_elements": [
+      {"elem_id":"1796578105520","img":"https://static.tildacdn.com/tila6463-3735-4337-b635-613233373062/amenities-parrot.webp","filewidth":"420","fileheight":"509","lazyoff":"y","layer":"amenities-parrot.webp"},
       {"elem_id":"1796578101526","img":"https://static.tildacdn.com/tila3136-3431-4533-b161-363161633036/D09FD0B0D180D0BAD0B8.jpg","filewidth":"1680","fileheight":"937","layer":"Паркинг1.jpg"},
       {"elem_id":"1796578103436","img":"https://static.tildacdn.com/tila3135-3533-4132-b861-633461386138/D09AD0B5D0BBD0BBD0B5.jpg","filewidth":"1680","fileheight":"3010","layer":"Келлеры1.jpg"},
       {"elem_id": "1796578110493", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
@@ -92,9 +93,16 @@
   {
     "recordid": 6589254301,
     "update_elements": [
+      {"elem_id":"1796560923878","text":"от 3,7 млн. руб."},
       {"elem_id": "1796560923009", "hidden-res-360": "y"},
       {"elem_id": "1796560923878", "hidden-res-360": "y"},
       {"elem_id": "1797102000000000001", "layer": "Заголовок CTA · 360 / 1024", "hidden-res-360": "n", "left-res-360": 16, "top-res-360": 64, "width-res-360": 328, "widthmode-res-360": "fixed", "fontsize-res-360": 30, "lineheight-res-360": 0.95}
+    ]
+  },
+  {
+    "recordid": 6589679301,
+    "update_elements": [
+      {"elem_id":"1796585493259","text":"Квартиры в<br /><span style=\"color:#d9865a\">обжитом</span> районе<br />от 3,7 млн."}
     ]
   },
   {

@@ -64,6 +64,26 @@
 
     const price = document.querySelector('#rec6589254301 [data-elem-id="1796560923878"] .tn-atom');
     if (price) price.textContent = 'от 3,7 млн. руб.';
+
+    const formSections = [...document.querySelectorAll('#rec6580812501, #rec6589254301')];
+    function linkConsentLabels() {
+      const labels = formSections.map((section) => section.querySelector('input[name="consent"]')
+        ?.closest('label')?.querySelector('.t-checkbox__labeltext'));
+      for (const label of labels) {
+        if (!label || label.querySelector('a')) continue;
+        const link = document.createElement('a');
+        link.href = 'https://ludi-ludi.ru/privacy/';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.className = 'point-consent-link';
+        link.textContent = label.textContent.trim();
+        label.replaceChildren(link);
+      }
+      if (labels.every(Boolean)) consentObserver.disconnect();
+    }
+    const consentObserver = new MutationObserver(linkConsentLabels);
+    for (const section of formSections) consentObserver.observe(section, { childList: true, subtree: true });
+    linkConsentLabels();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
