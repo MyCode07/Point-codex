@@ -51,6 +51,7 @@
   {
     "recordid": 6585118001,
     "update_elements": [
+      {"elem_id":"1796565547488000022","img":"https://static.tildacdn.com/tila3565-3139-4134-b431-656639363962/finish-stage-3.png","filewidth":"1233","fileheight":"694","layer":"finish-stage-3.png"},
       {"elem_id": "1796566015905", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
       {"elem_id": "1796566016776", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200}
     ]

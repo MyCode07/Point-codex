@@ -18,7 +18,7 @@
     rec6585118001: [
       'https://static.tildacdn.com/tila3531-3936-4937-b331-623762646166/finish-stage-1.jpg',
       'https://static.tildacdn.com/tila3439-3762-4936-b931-336561353730/finish-stage-2.jpg',
-      'https://static.tildacdn.com/tila3565-3139-4134-b431-656639363962/finish-stage-3.png',
+      null,
       null,
       'https://static.tildacdn.com/tila6366-6338-4062-b264-326137653138/finish-stage-5.jpg',
     ],
