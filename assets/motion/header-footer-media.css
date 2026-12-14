@@ -556,10 +556,10 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
 .point-cookie-notice {
   position: fixed;
   z-index: 2147483000;
-  inset: 50% auto auto 50%;
-  translate: -50% -50%;
+  inset: auto auto calc(16px + env(safe-area-inset-bottom, 0px)) 50%;
+  translate: -50% 0;
   display: grid;
-  gap: 12px;
+  gap: 16px;
   box-sizing: border-box;
   width: min(360px, calc(100% - 32px));
   padding: clamp(12px, 2vw, 18px);
@@ -574,7 +574,7 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
 .point-cookie-notice a { color: inherit; text-decoration: underline; }
 
 .point-cookie-notice button {
-  justify-self: end;
+  justify-self: start;
   min-height: 44px;
   padding: 0 18px;
   border: 0;
