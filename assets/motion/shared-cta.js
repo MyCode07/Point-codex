@@ -40,6 +40,7 @@
     let opener;
     let scrollTop;
     let entrance;
+    let successPopup;
     const iphone = /\biPhone\b/.test(navigator.userAgent);
     const toolbarColor = iphone ? document.createElement('meta') : null;
     if (toolbarColor) {
@@ -60,6 +61,11 @@
       scrollTop = window.scrollY;
       formLayer.before(place);
       slot.append(formLayer);
+      const form = formLayer.querySelector('form');
+      successPopup = form?.getAttribute('data-success-popup');
+      // Keep Tilda's confirmation inside the active native dialog.
+      form?.removeAttribute('data-success-popup');
+      form?.querySelector('.js-successbox')?.setAttribute('role', 'status');
       dialog.showModal();
       dialog.scrollTop = 0;
       document.documentElement.classList.add('point-contact-open');
@@ -94,6 +100,13 @@
       entrance?.kill();
       entrance = undefined;
       dialog.style.removeProperty('clip-path');
+      const form = formLayer.querySelector('form');
+      const confirmation = form?.querySelector('.js-successbox');
+      if (successPopup != null) form?.setAttribute('data-success-popup', successPopup);
+      if (confirmation?.style.display === 'block') {
+        confirmation.style.display = 'none';
+        form.classList.remove('js-send-form-success');
+      }
       place.replaceWith(formLayer);
       document.documentElement.classList.remove('point-contact-open');
       if (toolbarColor) {
