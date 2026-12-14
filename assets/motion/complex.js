@@ -1,6 +1,31 @@
 (() => {
   const svgNamespace = 'http://www.w3.org/2000/svg';
   const desktopPhoto = { width: 1920, height: 1079 };
+
+  function maskGround(points, width, height) {
+    const [left, right] = points;
+    const leftEdge = left.x + left.width * .07;
+    const leftGround = left.y + left.height * .89;
+    const rightEdge = right.x + right.width * .96;
+    const rightGround = right.y + right.height * .75;
+    const leftInside = left.x + left.width * .94;
+    const rightInside = right.x + right.width * .05;
+    const path = [
+      [0, leftGround + left.height * .26],
+      [leftEdge * .44, leftGround + left.height * .15],
+      [leftEdge * .74, leftGround + left.height * .15],
+      [leftEdge, leftGround],
+      [leftInside, left.y + left.height * .81],
+      [leftInside + (rightInside - leftInside) * .64, right.y + right.height * .94],
+      [rightInside, right.y + right.height * .89],
+      [rightEdge, rightGround],
+      [rightEdge + (width - rightEdge) * .14, rightGround - right.height * .045],
+      [rightEdge + (width - rightEdge) * .14, rightGround + right.height * .11],
+      [rightEdge + (width - rightEdge) * .44, rightGround + right.height * .17],
+      [width, rightGround + right.height * .37],
+    ].map(([x, y]) => `${Math.max(0, Math.min(width, x))},${Math.max(0, Math.min(height - 12, y))}`);
+    return `M${path.join(' L')} L${width},${height} L0,${height} Z`;
+  }
   // Section outlines from Figma, positioned relative to the original left outline in Zero Block.
   const towerVariants = [
     {
@@ -192,6 +217,11 @@
       const silhouettes = document.createElement('div');
       silhouettes.className = 'point-complex-silhouettes';
       silhouettes.setAttribute('aria-hidden', 'true');
+      const ground = document.createElementNS(svgNamespace, 'svg');
+      const groundPath = document.createElementNS(svgNamespace, 'path');
+      ground.classList.add('point-complex-mask-ground');
+      ground.append(groundPath);
+      silhouettes.append(ground);
       const copies = outlines.map((outline) => {
         const copy = outline.cloneNode(true);
         copy.removeAttribute('class');
@@ -205,8 +235,20 @@
         const frame = maskBoard.getBoundingClientRect();
         const zoom = frame.width / maskBoard.offsetWidth || 1;
         const visible = outlines.map((outline) => outline.getBoundingClientRect());
-        const ready = frame.width > 0 && visible.some((box) => box.width && box.height);
+        const towers = visible.filter((box) => box.width && box.height).map((box) => ({
+          x: (box.left - frame.left) / zoom,
+          y: (box.top - frame.top) / zoom,
+          width: box.width / zoom,
+          height: box.height / zoom,
+        }));
+        const ready = frame.width > 0 && frame.height > 0 && towers.length === 2;
         curtain.classList.toggle('point-complex-curtain--registered', ready);
+        if (ready) {
+          const width = frame.width / zoom;
+          const height = frame.height / zoom;
+          ground.setAttribute('viewBox', `0 0 ${width} ${height}`);
+          groundPath.setAttribute('d', maskGround(towers, width, height));
+        }
         for (const [index, box] of visible.entries()) {
           Object.assign(copies[index].style, {
             left: `${(box.left - frame.left) / zoom}px`,

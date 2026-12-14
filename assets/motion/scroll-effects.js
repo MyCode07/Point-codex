@@ -220,9 +220,13 @@
       const geometry = [height, reveal, details];
       if (mobileGeometry?.every((value, index) => value === geometry[index])) return;
       mobileGeometry = geometry;
-      const photoInset = (1 - reveal) * 331;
+      const photoTop = 111;
+      const photoHeight = 331;
+      const closedEdge = Math.max(height, photoTop + photoHeight);
+      const edge = closedEdge + (photoTop - closedEdge) * reveal;
+      const photoInset = Math.min(photoHeight, edge - photoTop);
       scene.style.setProperty('--point-curtain-travel', (travel + height * .48) + 'px');
-      scene.style.setProperty('--point-curtain-edge', 111 + photoInset + 'px');
+      scene.style.setProperty('--point-curtain-edge', edge + 'px');
       scene.style.setProperty('--point-curtain-cover', photoInset + 'px');
       scene.style.setProperty('--point-curtain-title-shift', -291 * reveal + 'px');
       scene.style.setProperty('--point-complex-card-shift', '0px');
@@ -240,13 +244,13 @@
       tabletGeometry = geometry;
       const photoTop = 57;
       // The visible photograph is fixed while its upper edge is uncovered.
-      const photoBottom = photoTop + 707;
-      const edge = photoBottom + (photoTop - photoBottom) * reveal;
+      const closedEdge = 1024;
+      const edge = closedEdge + (photoTop - closedEdge) * reveal;
       // Figma's intermediate frame shows 410 px of photo below the mask.
-      const intermediate = (photoBottom - 614) / (photoBottom - photoTop);
+      const intermediate = (closedEdge - 614) / (closedEdge - photoTop);
       scene.style.setProperty('--point-curtain-travel', distance + Math.round(height * 1.05) + 'px');
       scene.style.setProperty('--point-curtain-edge', edge + 'px');
-      scene.style.setProperty('--point-curtain-cover', (edge - photoTop) + 'px');
+      scene.style.setProperty('--point-curtain-cover', Math.min(707, edge - photoTop) + 'px');
       scene.style.setProperty('--point-curtain-title-shift', -352 * clamp(reveal / intermediate) + 'px');
       scene.style.setProperty('--point-complex-card-shift', '0px');
       showDetails(details, 40);

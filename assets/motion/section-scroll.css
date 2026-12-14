@@ -385,6 +385,16 @@
   fill: #a8b2eb;
 }
 
+.point-complex-silhouettes .point-complex-mask-ground {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.point-complex-curtain:not(.point-complex-curtain--registered) .point-complex-silhouettes {
+  visibility: hidden;
+}
+
 #allrecords .point-complex-curtain--registered #rec6581883801 :is(
   [data-elem-id="1796563471999"], [data-elem-id="1796563472522"],
   [data-elem-id="1797312300000000005"], [data-elem-id="1797312300000000006"]
