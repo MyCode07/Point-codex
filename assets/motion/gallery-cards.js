@@ -327,6 +327,13 @@
       viewport.parentElement.classList.add('point-comfort-slides');
       const go = renderStationaryCaption(carousel, true);
       const caption = carousel.querySelector('.point-stationary-caption');
+      const captionProbe = caption?.querySelector('.point-stationary-copy')?.cloneNode(true);
+      if (captionProbe) {
+        captionProbe.setAttribute('aria-hidden', 'true');
+        Object.assign(captionProbe.style, { position: 'absolute', inset: '0 0 auto', visibility: 'hidden', pointerEvents: 'none' });
+        captionProbe.querySelector('h3').textContent = comfortHeadings[0];
+        caption.append(captionProbe);
+      }
       const iPhone = document.documentElement.classList.contains('point-iphone');
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -407,7 +414,7 @@
           rightLimit -= deckWidth * (1 - fit) / 2;
           deckWidth *= fit;
           deckHeight *= fit;
-          const captionSpace = (caption?.offsetHeight || 120) + 34;
+          const captionSpace = (captionProbe?.offsetHeight || 120) + 34;
           const center = (safeTop + board.height - 24) / 2;
           deckTop = center - (deckHeight + captionSpace) / 2 - (rail.top - board.top);
           const heading = artboard.querySelector('[data-elem-id="1796567674167"]');
@@ -425,7 +432,7 @@
             let fit = Math.min(1.4, Math.min(window.innerWidth < 1024 ? 280 : 560, board.width - 80) / deckWidth);
             if (window.innerWidth >= 1024) {
               const header = document.querySelector('#rec6581015701 .t396__artboard');
-              const captionSpace = (caption?.offsetHeight || 140) * ratio + 34;
+              const captionSpace = (captionProbe?.offsetHeight || 140) * ratio + 34;
               const safeSpace = (header?.getBoundingClientRect().bottom || 0) + 88;
               const available = Math.max(100, window.innerHeight - safeSpace - captionSpace);
               fit = Math.min(fit, available / deckHeight);

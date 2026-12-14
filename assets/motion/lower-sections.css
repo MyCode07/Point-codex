@@ -39,6 +39,35 @@
   height: 100% !important;
 }
 
+@media (min-width: 1440px) {
+  #allrecords #rec6588865901 :is(.t396__artboard, .t396__carrier, .t396__filter,
+    [data-elem-id="1796582895000"], [data-elem-id="1796582896279"],
+    [data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) {
+    height: max(960px, 100svh) !important;
+  }
+
+  #allrecords #rec6588865901 .t396__artboard {
+    box-sizing: border-box;
+    padding-bottom: 0 !important;
+    overflow-y: hidden !important;
+  }
+
+  #rec6588865901 :is([data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) :is(.tn-atom, img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  #rec6588865901 :is([data-elem-id="1796582942455"], [data-elem-id="1796582944250"],
+    [data-elem-id="1796582947621"], [data-elem-id="1796582949314"]) {
+    margin-top: max(0px, calc((100svh - 960px) / 2));
+  }
+
+  #rec6588865901 :is([data-elem-id="1796582945625"], [data-elem-id="1796582950710"]) {
+    top: auto !important;
+    bottom: 80px !important;
+  }
+}
+
 #rec6588865901 .point-apartment-benefits {
   display: grid;
   justify-items: center;

@@ -73,7 +73,7 @@
       const boardBox = board.getBoundingClientRect();
       if (!pinBox.width || !photoBox.width || !photoBox.height) return null;
 
-      const imageHeight = Math.max(photoBox.height, height);
+      const imageHeight = window.innerWidth >= 1440 ? height : Math.max(photoBox.height, height);
       const distance = Math.round(window.innerWidth < 1024 ? height * .45 : Math.max(360, height * 1.05));
       const fromScale = Math.min(pinBox.width / pinWidth, pinBox.height / pinHeight);
       const toScale = Math.max(photoBox.width / pinWidth, imageHeight / pinHeight) * 2.7;

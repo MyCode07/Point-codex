@@ -397,3 +397,14 @@
   #rec6584241801 [data-elem-id="1796570141097"] { clip-path: inset(44px 0 0); }
   #allrecords #rec6584241801 [data-elem-id="1796570141097"] img { scale: 1; }
 }
+@media (min-width: 1440px) {
+  #allrecords #rec6584241801 [data-elem-id="1796570138984"] {
+    inset: 0 auto auto 0 !important;
+    width: clamp(110px, calc(10.4167vw - 40px), 160px) !important;
+  }
+
+  #allrecords #rec6584241801 [data-elem-id="1796570138984"] img {
+    scale: 1;
+    transform-origin: top left;
+  }
+}
