@@ -1,0 +1,14 @@
+{
+  "title": "ЖК «Поинт» в Екатеринбурге — квартиры с отделкой",
+  "description": "Жилой комплекс «Поинт» в Комсомольском районе Екатеринбурга. Квартиры с готовой отделкой, закрытый двор без машин, подземный паркинг и келлеры.",
+  "canonical": "https://newasd2025.tilda.ws/",
+  "openGraph": {
+    "type": "website",
+    "image": "https://static.tildacdn.com/tila6563-3534-4237-a364-326130366365/point-open-graph.jpg"
+  },
+  "icons": {
+    "svg": "https://static.tildacdn.com/tila3663-3439-4131-b363-303862333834/point-favicon.svg",
+    "png32": "https://static.tildacdn.com/tila3861-3033-4166-a164-343135376332/point-favicon.png",
+    "appleTouch152": "https://static.tildacdn.com/tila3739-3331-4463-b964-336433623162/point-touch-icon.png"
+  }
+}
