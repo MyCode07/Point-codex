@@ -306,8 +306,10 @@
       const deck = document.createElement('div');
       deck.className = 'point-comfort-deck';
       deck.setAttribute('aria-hidden', 'true');
-      const cards = urls.map((url) => {
+      const photoPositions = ['center', '54% 50%', 'center', 'right 65%'];
+      const cards = urls.map((url, index) => {
         const image = document.createElement('img');
+        image.style.objectPosition = photoPositions[index];
         image.alt = '';
         image.draggable = false;
         image.loading = 'lazy';
