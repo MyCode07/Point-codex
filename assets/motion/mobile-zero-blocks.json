@@ -58,6 +58,8 @@
   {
     "recordid": 6586161101,
     "update_elements": [
+      {"elem_id":"1796578101526","img":"https://static.tildacdn.com/tila3136-3431-4533-b161-363161633036/D09FD0B0D180D0BAD0B8.jpg","filewidth":"1680","fileheight":"937","layer":"Паркинг1.jpg"},
+      {"elem_id":"1796578103436","img":"https://static.tildacdn.com/tila3135-3533-4132-b861-633461386138/D09AD0B5D0BBD0BBD0B5.jpg","filewidth":"1680","fileheight":"3010","layer":"Келлеры1.jpg"},
       {"elem_id": "1796578110493", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200},
       {"elem_id": "1796578111662", "top-res-360": 0, "left-res-360": 0, "width-res-360": 123, "height-res-360": 200}
     ]
@@ -65,6 +67,10 @@
   {
     "recordid": 6583464201,
     "update_elements": [
+      {"elem_id":"1796567678782000008","img":"https://static.tildacdn.com/tila3733-3962-4966-b935-343433343434/D094D0B8D0B7D0B0D0B9.jpg","filewidth":"1680","fileheight":"937","layer":"Дизайнерское лобби с мягкой зоной ожидания.jpg"},
+      {"elem_id":"1796567678783000015","img":"https://static.tildacdn.com/tila3665-3339-4230-b339-363062353662/D091D183D0BAD0BAD180.jpg","filewidth":"1680","fileheight":"937","layer":"Буккроссинг.jpg"},
+      {"elem_id":"1796567678783000022","img":"https://static.tildacdn.com/tila3334-6439-4866-a639-643534333363/D0A1D0BAD0B2D0BED0B7.jpg","filewidth":"1680","fileheight":"2250","layer":"Сквозные проходы.jpg"},
+      {"elem_id":"1796568454789000051","img":"https://static.tildacdn.com/tila3961-3264-4138-b336-343534373233/D091D0B5D0B7D0B1D0B0.png","filewidth":"1775","fileheight":"887","layer":"Безбарьерная среда.png"},
       {"elem_id": "1796567672551", "width-res-360": 123, "height-res-360": 200}
     ]
   },

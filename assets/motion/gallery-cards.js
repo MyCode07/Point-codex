@@ -1,8 +1,6 @@
 (() => {
   const selector = '[data-group-organism-role-value="slider"]';
   const photosInDeck = '[data-group-organism-role-value="slider-slide"] [data-elem-type="image"]';
-  const temporaryLobbyPhoto = 'https://www.figma.com/api/mcp/asset/0405d7c4-976b-4cc9-af55-69908b991483/40b43.png';
-  const originalLobbyPhoto = 'https://raw.githubusercontent.com/MyCode07/Point-codex/c3383906d6cb55ec3722c0f2c3aad8bc81489b0d/assets/comfort/lobby-side-a.jpg';
 
   const slideRole = '[data-group-organism-role-value="slider-slide"]';
   const comfortHeadings = [
@@ -300,8 +298,7 @@
       });
       const urls = photos.map((photo) => {
         const image = photo.querySelector('img');
-        const source = image?.dataset.original || image?.getAttribute('src');
-        return source === temporaryLobbyPhoto ? originalLobbyPhoto : source;
+        return image?.dataset.original || image?.getAttribute('src');
       });
       const fallback = urls.find(Boolean);
       if (!fallback) return;
@@ -508,7 +505,7 @@
     connectSlider(carousel, attach);
   }
 
-  function renderAmenityGallery(layer, name, arrowUrl) {
+  function renderAmenityGallery(layer, name, arrowUrl, extraPhotos) {
     const atom = layer?.querySelector('.tn-atom');
     const original = atom?.querySelector('img');
     const source = original?.dataset.original || original?.getAttribute('src');
@@ -522,15 +519,15 @@
       <div class="point-amenity-track"></div>
       <div class="point-amenity-nav">
         <button class="point-amenity-prev" type="button" aria-label="Предыдущее фото"></button>
-        <output aria-live="polite">1/4</output>
+        <output aria-live="polite"></output>
         <button class="point-amenity-next" type="button" aria-label="Следующее фото"></button>
       </div>`;
     const track = gallery.querySelector('.point-amenity-track');
     const counter = gallery.querySelector('output');
     const controls = [...gallery.querySelectorAll('button')];
-    const slides = Array.from({ length: 4 }, (_, index) => {
+    const slides = [source, ...extraPhotos].map((url, index) => {
       const image = document.createElement('img');
-      image.src = source;
+      image.src = url;
       image.alt = name;
       image.loading = 'lazy';
       image.draggable = false;
@@ -590,8 +587,13 @@
     const arrowUrl = arrow?.dataset.original || arrow?.getAttribute('src');
     const amenities = document.getElementById('rec6586161101');
     const layer = (id) => amenities?.querySelector(`[data-elem-id="${id}"]`);
-    renderAmenityGallery(layer('1796578101526'), 'Паркинг', arrowUrl);
-    renderAmenityGallery(layer('1796578103436'), 'Келлеры', arrowUrl);
+    renderAmenityGallery(layer('1796578101526'), 'Паркинг', arrowUrl, [
+      'https://static.tildacdn.com/tila3034-3233-4565-b162-633366646430/D09FD0B0D180D0BAD0B8.jpg',
+      'https://static.tildacdn.com/tila3333-3232-4130-b436-333238666364/D09FD0B0D180D0BAD0B8.jpg',
+    ]);
+    renderAmenityGallery(layer('1796578103436'), 'Келлеры', arrowUrl, [
+      'https://static.tildacdn.com/tila6137-3861-4363-b265-663236396265/D09AD0B5D0BBD0BBD0B5.jpg',
+    ]);
     document.dispatchEvent(new Event('point:slider-visibility'));
   }
 
