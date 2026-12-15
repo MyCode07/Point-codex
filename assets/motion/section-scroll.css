@@ -408,7 +408,12 @@
 ) { visibility: hidden !important; }
 
 #rec6586161101 {
-  padding-bottom: var(--point-cellars-tail, 88px);
+  padding-bottom: var(--point-cellars-tail, 60px);
+  background-color: var(--point-milky-white, #f7f5f0);
+}
+
+#rec6587461801.point-scroll-overlay {
+  background-color: var(--point-milky-white, #f7f5f0);
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -103,13 +103,6 @@
     content: normal;
   }
 
-  @supports (height: 100dvh) {
-    #allrecords #rec6581430401 :is(.t396__artboard, .t396__carrier, .t396__filter,
-      [data-elem-id="1796562490061"], [data-elem-id="1796562491928"], [data-elem-id="1796562492706"]) {
-      height: 100dvh !important;
-    }
-  }
-
   .point-iphone .point-intro--active > #rec6580571501 { min-height: 100lvh; }
 
   .point-iphone #rec6584241801 { --point-plan-top-shift: -111px; }
@@ -203,15 +196,44 @@
 }
 
 @media (max-width: 767px) {
+  #allrecords :is(#rec6581430401, #rec6588865901) {
+    --point-horizontal-height: 100vh;
+    --point-toolbar-space: 0px;
+  }
+
+  @supports (height: 100lvh) {
+    #allrecords :is(#rec6581430401, #rec6588865901) {
+      --point-horizontal-height: 100lvh;
+      --point-toolbar-space: max(0px, calc(100lvh - 100dvh));
+    }
+  }
+
+  #allrecords #rec6581430401 :is(.t396__artboard, .t396__carrier, .t396__filter,
+    [data-elem-id="1796562490061"], [data-elem-id="1796562491472"],
+    [data-elem-id="1796562491928"], [data-elem-id="1796562492706"]),
   #allrecords #rec6588865901 :is(.t396__artboard, .t396__carrier, .t396__filter,
     [data-elem-id="1796582895000"], [data-elem-id="1796582896279"],
     [data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) {
-    height: max(560px, 100svh) !important;
+    height: var(--point-horizontal-height) !important;
+  }
+
+  #allrecords #rec6581430401 [data-elem-id="1796562492706"] {
+    /* Keep the trailing edge in place and cover the preceding panel at fractional device scales. */
+    margin-left: -2px;
+    width: calc(100% + 2px) !important;
+  }
+
+  #allrecords #rec6581430401 :is([data-elem-id="1796562500516"], [data-elem-id="1796562501314"],
+    [data-elem-id="1796562496696"]) {
+    bottom: calc(var(--point-history-bottom) + var(--point-toolbar-space)) !important;
+  }
+  #allrecords #rec6581430401 [data-elem-id="1796562495892"] {
+    bottom: calc(80px + var(--point-history-bottom-copy-height, 85px) + var(--point-toolbar-space)) !important;
   }
 
   #allrecords #rec6588865901 :is([data-elem-id="1796582945625"], [data-elem-id="1796582950710"]) {
     top: auto !important;
-    bottom: 30px !important;
+    bottom: calc(30px + var(--point-toolbar-space)) !important;
   }
 }
 

@@ -187,7 +187,7 @@
         return parseFloat(style.top) + (parseFloat(style.marginTop) || 0) + label.offsetHeight;
       }));
       if (!Number.isFinite(lastLabel) || lastLabel < boardHeight / 2 || lastLabel > boardHeight + 240) return;
-      const tail = Math.max(0, Math.ceil(lastLabel + 88 - boardHeight));
+      const tail = Math.max(0, Math.ceil(lastLabel + 60 - boardHeight));
       amenities.style.setProperty('--point-cellars-tail', `${tail}px`);
       amenities.style.setProperty('--point-cellars-sticky-top', `min(0px, calc(100svh - ${boardHeight + tail}px))`);
     }
@@ -415,7 +415,11 @@
     }
     const layoutObserver = new MutationObserver(resize);
     for (const { artboard } of tracks) {
-      layoutObserver.observe(artboard, { childList: true });
+      // Tilda can position slides after their dimensions have already settled.
+      layoutObserver.observe(artboard, { childList: true, attributes: true, attributeFilter: ['class'] });
+      for (const layer of artboard.querySelectorAll(
+        ':is([data-elem-id="1796562492706"], [data-elem-id="1796582896279"], [data-elem-id="1796582937547"])',
+      )) layoutObserver.observe(layer, { attributes: true, attributeFilter: ['style'] });
     }
     if (window.ScrollTrigger && !nativeScroll) {
       window.ScrollTrigger.create({ start: 0, end: 'max', onUpdate: queue, onRefresh: queue });
