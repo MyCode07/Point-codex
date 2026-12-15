@@ -222,6 +222,7 @@
 
     let initial;
     function mount() {
+      if (active) return initial;
       if (!initial && window.innerWidth < 768 && sourceImage?.currentSrc) {
         frame.style.backgroundImage = `url(${JSON.stringify(sourceImage.currentSrc)})`;
       }
