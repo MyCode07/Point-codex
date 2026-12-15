@@ -27,7 +27,6 @@
     border-radius: 0 0 8px 8px;
   }
   .point-menu-offer p { width: max-content; max-width: 100%; margin: 0; line-height: 23px; }
-  .point-menu-offer .point-menu-tablet-break { display: initial !important; }
   .point-menu-offer .point-menu-callback {
     box-sizing: border-box;
     width: 174px;

@@ -86,7 +86,7 @@
         <div class="point-menu-offer">
           <img class="point-menu-photo" src="${poster}" alt="">
           <img class="point-menu-character" src="${menuCharacter}" alt="">
-          <div><p>Квартиры в <br class="point-menu-tablet-break" style="display:none"><em>обжитом</em> районе<br>от 3,7 млн.</p>
+          <div><p>Квартиры в <br><em>обжитом</em> районе<br>от 3,7 млн.</p>
             <button class="point-menu-callback" type="button" aria-haspopup="dialog">Заказать звонок</button>
           </div>
         </div>

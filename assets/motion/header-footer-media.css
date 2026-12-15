@@ -331,7 +331,12 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
 .point-menu-character { position: absolute; width: 145px; right: calc(100% - 30px); bottom: 35px; pointer-events: none; }
 .point-menu-offer > div { padding: 44px 24px 50px; }
 .point-menu-offer p { margin: 0 0 28px; font: 400 32px/.95 var(--t-headline-font, "Cooper Lt BT", Georgia, serif); }
+.point-menu-offer p { white-space: nowrap; }
 .point-menu-offer em { color: #d9865a; font-style: normal; }
+
+@media (max-width: 320px) {
+  .point-menu-offer p { white-space: normal; }
+}
 .point-menu-callback {
   border: 0;
   border-radius: 8px;
