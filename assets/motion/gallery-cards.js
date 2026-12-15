@@ -10,6 +10,12 @@
     'Безбарьерная среда',
   ];
   const comfortDescription = 'Должно быть предусмотрено текстовое описание зон (входная группа, колясочные, переговорная)';
+  const mobileGalleryPhotos = new Map([
+    ['https://static.tildacdn.com/tila6330-6133-4765-a439-343133356662/courtyard-render.png',
+      'https://static.tildacdn.com/tila6136-3333-4465-b539-313463396530/courtyard-render-mob.jpg'],
+    ['https://static.tildacdn.com/tila6564-6433-4938-b561-643665313565/yard-area-2.png',
+      'https://static.tildacdn.com/tila3433-6664-4564-b531-643036346664/yard-area-2-mobile-1.jpg'],
+  ]);
   const fullScreenImages = {
     rec6582701801: [
       null,
@@ -183,14 +189,30 @@
     if (sourceAtom) new MutationObserver(radius).observe(sourceAtom, { attributes: true, attributeFilter: ['style'] });
     radius();
 
+    function mobilePhoto(url) {
+      if (window.innerWidth >= 768) return url;
+      if (mobileGalleryPhotos.has(url)) return mobileGalleryPhotos.get(url);
+      if (!/^https:\/\/static\.tildacdn\.(?:com|net|pub)\/[^/]+\/[^/?]+\.(?:jpe?g|webp)$/i.test(url)) return url;
+      const pixels = (frame.clientWidth || window.innerWidth) * window.devicePixelRatio;
+      const width = Math.min(1200, Math.max(640, Math.ceil(pixels / 160) * 160));
+      const split = url.lastIndexOf('/');
+      return `${url.slice(0, split)}/-/resize/${width}x/${url.slice(split + 1)}`;
+    }
+
     function prepare(index) {
       if (prepared.has(index)) return prepared.get(index);
       const photo = new Image();
       photo.alt = '';
       photo.draggable = false;
-      if (!images[index]) return Promise.reject(new Error('Slide image is missing'));
-      photo.src = images[index];
-      const loading = photo.decode().then(() => photo).catch((error) => {
+      const original = images[index];
+      if (!original) return Promise.reject(new Error('Slide image is missing'));
+      const chosen = mobilePhoto(original);
+      photo.src = chosen;
+      const loading = photo.decode().catch((error) => {
+        if (chosen === original) throw error;
+        photo.src = original;
+        return photo.decode();
+      }).then(() => photo).catch((error) => {
         prepared.delete(index);
         throw error;
       });
@@ -208,18 +230,18 @@
         frame.style.removeProperty('background-image');
         active = photo;
         viewport.classList.add('point-gallery-native-hidden');
-        prepare(1).catch(() => {});
       }).catch(() => { initial = undefined; });
+      prepare(1).catch(() => {});
       return initial;
     }
 
     async function show(index) {
       requested = index;
+      if (requested !== current) prepare(requested).catch(() => {});
       if (switching) return;
       switching = true;
       try {
         await mount();
-        if (!active) return;
         while (requested !== current) {
           const next = requested;
           const photo = await prepare(next);
@@ -227,12 +249,14 @@
           const direction = next > current ? 1 : -1;
           frame.append(photo);
           updateCaption(next);
-          if (!motion.matches && window.gsap) {
+          if (active && !motion.matches && window.gsap) {
             await window.gsap.timeline({ defaults: { duration: .68, ease: 'power2.out' } })
               .fromTo(photo, { xPercent: direction * 100 }, { xPercent: 0, clearProps: 'transform' }, 0)
               .to(active, { xPercent: direction * -100 }, 0);
           }
-          active.remove();
+          active?.remove();
+          frame.style.removeProperty('background-image');
+          viewport.classList.add('point-gallery-native-hidden');
           active = photo;
           current = next;
           if (images[current + direction]) prepare(current + direction).catch(() => {});
