@@ -314,9 +314,11 @@
       const compactCards = window.innerWidth >= 1024 && window.innerWidth < 1440;
       if (active) {
         const filterImage = getComputedStyle(filter).backgroundImage;
-        backdrop.style.backgroundImage = filterImage === 'none'
-          ? imageStyle.backgroundImage
-          : `${filterImage}, ${imageStyle.backgroundImage}`;
+        const layers = [filterImage, imageStyle.backgroundImage].filter((layer) => layer !== 'none');
+        if (window.innerWidth < 768) {
+          layers.push('url("https://static.tildacdn.com/tila3731-6230-4232-a334-323930333737/hero-render-mobile-p.jpg")');
+        }
+        backdrop.style.backgroundImage = layers.join(', ');
         backdrop.style.backgroundPosition = imageStyle.backgroundPosition;
         const height = document.getElementById('point-scroll-viewport')?.offsetHeight || window.innerHeight;
         viewportHeight = Math.min(height, backdrop.getBoundingClientRect().height);
