@@ -14,11 +14,10 @@
     window.addEventListener('keydown', (event) => {
       if ([' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) stop(event);
     }, options);
-    const smallScreen = matchMedia('(max-width: 767px)').matches;
     const deadline = setTimeout(() => {
-      if (smallScreen) root.classList.add('point-hero-ready');
+      root.classList.add('point-hero-static', 'point-hero-ready');
       root.classList.remove('point-hero-loading');
-    }, smallScreen ? 1800 : 14000);
+    }, 7000);
     const observer = new MutationObserver(() => {
       if (root.classList.contains('point-hero-loading')) return;
       clearTimeout(deadline);
@@ -40,33 +39,96 @@
   const cardDuration = 840;
 
 
-  function revealMobileHero(carrier) {
+  function playHeroReveal(root, hero, carrier, heroButton, reducedMotion) {
+    if (reducedMotion.matches) return;
     if (!root.classList.contains('point-hero-loading')) {
       root.classList.add('point-hero-ready');
       return;
     }
-    let revealed = false;
-    const reveal = () => {
-      if (revealed) return;
-      revealed = true;
-      window.clearTimeout(deadline);
-      root.classList.add('point-hero-ready');
-      window.setTimeout(() => root.classList.remove('point-hero-loading'), 240);
-    };
-    const prepare = () => {
-      if (revealed || !root.classList.contains('point-hero-loading')) return;
-      const background = getComputedStyle(carrier).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
-      if (!background) {
-        window.requestAnimationFrame(prepare);
+
+    const silhouettes = [...hero.querySelectorAll(
+      ':is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) .tn-atom',
+    )];
+    const visibleMask = () => silhouettes.find((element) => element.getBoundingClientRect().width > 0);
+    const backgroundUrl = (element) => element
+      && getComputedStyle(element).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+    let settled = false;
+
+    function decode(url) {
+      const image = new Image();
+      image.fetchPriority = 'high';
+      image.src = url;
+      return image.decode();
+    }
+
+    function finishLoading() {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(loadDeadline);
+      const gsap = window.gsap;
+      if (reducedMotion.matches || !gsap || !root.classList.contains('point-hero-loading')) {
+        root.classList.add('point-hero-static', 'point-hero-ready');
+        root.classList.remove('point-hero-loading');
         return;
       }
-      const photo = new Image();
-      photo.fetchPriority = 'high';
-      photo.src = background;
-      photo.decode().then(reveal, reveal);
-    };
-    const deadline = window.setTimeout(reveal, 850);
-    prepare();
+
+      root.classList.add('point-hero-loaded');
+      const bar = document.querySelector('#rec6581015701 > .t396 > .t396__artboard');
+      const copy = hero.querySelectorAll('.point-intro__hero-layer:not([data-elem-id="1796552165992"])');
+      const maskImage = visibleMask();
+      const mask = maskImage?.closest('[data-elem-id]');
+      const duration = .95;
+      const ease = 'power1.inOut';
+      const clips = [];
+      const reveal = gsap.timeline({ delay: .08, onComplete: () => root.classList.remove('point-hero-loading') });
+
+      if (mask && typeof mask.animate === 'function' && CSS.supports('translate', '0 0')) {
+        const calculate = gsap.parseEase(ease);
+        const steps = Array.from({ length: 25 }, (_, index) => calculate(index / 24) * 100);
+        reveal.call(() => {
+          const timing = { duration: duration * 1000, fill: 'both' };
+          // The clipping box rises while its image holds the same position in the viewport.
+          root.classList.add('point-hero-wiping');
+          clips.push(mask.animate(steps.map((edge) => ({ translate: `0 ${-edge}%` })), timing));
+          clips.push(maskImage.animate(steps.map((edge) => ({ translate: `0 ${edge}%` })), timing));
+        }).to({}, { duration });
+      } else {
+        reveal.fromTo(root, { '--point-hero-covered': '100%' }, { '--point-hero-covered': '0%', duration, ease });
+      }
+
+      reveal.set(heroButton, { '--point-hero-cta-progress': 0 })
+        .call(() => {
+          root.classList.add('point-presentation-entering', 'point-hero-ready');
+          root.classList.remove('point-hero-wiping');
+          for (const clip of clips) clip.cancel();
+        })
+        .from(bar, { opacity: 0, duration: .65, ease, clearProps: 'opacity', immediateRender: false })
+        .from(copy, {
+          opacity: 0, y: 24, duration: .52, ease: 'power2.out',
+          clearProps: 'opacity,transform', immediateRender: false,
+        }, '<')
+        .fromTo(heroButton, { '--point-hero-cta-progress': 0 }, {
+          '--point-hero-cta-progress': 1, duration: .52, ease: 'power2.out',
+          clearProps: '--point-hero-cta-progress', immediateRender: false,
+        }, '<')
+        .call(() => root.classList.remove('point-presentation-entering'), [], '<0.6');
+    }
+
+    function waitForImages() {
+      if (settled) return;
+      const urls = [backgroundUrl(carrier), backgroundUrl(visibleMask())];
+      if (urls.some((url) => !url)) {
+        window.requestAnimationFrame(waitForImages);
+        return;
+      }
+      Promise.allSettled(urls.map(decode)).then(() => {
+        if (urls[0] !== backgroundUrl(carrier) || urls[1] !== backgroundUrl(visibleMask())) waitForImages();
+        else finishLoading();
+      });
+    }
+
+    const loadDeadline = window.setTimeout(finishLoading, 2600);
+    waitForImages();
   }
 
   function init() {
@@ -121,83 +183,7 @@
     });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!reducedMotion.matches && matchMedia('(max-width: 767px)').matches) {
-      revealMobileHero(carrier);
-    } else if (!reducedMotion.matches) {
-      const silhouettes = [...hero.querySelectorAll(
-        ':is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) .tn-atom',
-      )];
-      const backgroundUrl = (element) => element
-        && getComputedStyle(element).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
-      let settled = false;
-
-      function revealInterface() {
-        root.classList.add('point-hero-ready');
-      }
-
-      function decode(url) {
-        const image = new Image();
-        image.fetchPriority = 'high';
-        image.src = url;
-        return image.decode();
-      }
-
-      function finishLoading(animate) {
-        if (settled) return;
-        settled = true;
-        window.clearTimeout(loadDeadline);
-        if (!animate || reducedMotion.matches || !window.gsap) {
-          root.classList.add('point-hero-static');
-          root.classList.remove('point-hero-loading');
-          revealInterface();
-          return;
-        }
-        root.classList.add('point-hero-loaded');
-        const gsap = window.gsap;
-        const bar = document.querySelector('#rec6581015701 > .t396 > .t396__artboard');
-        const copy = hero.querySelectorAll('.point-intro__hero-layer:not([data-elem-id="1796552165992"])');
-        gsap.timeline({ delay: .08, onComplete: () => root.classList.remove('point-hero-loading') })
-          .fromTo(root, { '--point-hero-covered': '100%' }, {
-            '--point-hero-covered': '0%', duration: .95, ease: 'power1.inOut',
-          })
-          .set(heroButton, { '--point-hero-cta-progress': 0 })
-          .call(() => {
-            root.classList.add('point-presentation-entering');
-            revealInterface();
-          })
-          .from(bar, { opacity: 0, duration: .65, ease: 'power1.inOut', clearProps: 'opacity', immediateRender: false })
-          .from(copy, {
-            opacity: 0, y: 24, duration: .52, ease: 'power2.out',
-            clearProps: 'opacity,transform', immediateRender: false,
-          }, '<')
-          .fromTo(heroButton, { '--point-hero-cta-progress': 0 }, {
-            '--point-hero-cta-progress': 1, duration: .52, ease: 'power2.out',
-            clearProps: '--point-hero-cta-progress', immediateRender: false,
-          }, '<')
-          .call(() => root.classList.remove('point-presentation-entering'), [], '<0.6');
-      }
-
-      function waitForImages() {
-        if (settled) return;
-        const mask = silhouettes.find((element) => element.getBoundingClientRect().width > 0);
-        const urls = [backgroundUrl(carrier), backgroundUrl(mask)];
-        if (urls.some((url) => !url)) {
-          window.requestAnimationFrame(waitForImages);
-          return;
-        }
-        Promise.all(urls.map(decode)).then(() => {
-          const currentMask = silhouettes.find((element) => element.getBoundingClientRect().width > 0);
-          if (urls[0] !== backgroundUrl(carrier) || urls[1] !== backgroundUrl(currentMask)) {
-            waitForImages();
-            return;
-          }
-          finishLoading(true);
-        }, () => finishLoading(false));
-      }
-
-      const loadDeadline = window.setTimeout(() => finishLoading(false), 12000);
-      waitForImages();
-    }
+    playHeroReveal(root, hero, carrier, heroButton, reducedMotion);
     let frame = 0;
     let needsMeasure = true;
     let viewportHeight = 0;
