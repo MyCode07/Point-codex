@@ -70,7 +70,7 @@
   flex-direction: column;
   justify-content: center;
   position: sticky;
-  top: var(--point-card-top, 0px);
+  top: calc(var(--point-card-top, 0px) - var(--point-card-toolbar-space, 0px));
   z-index: 1;
 }
 
@@ -89,7 +89,7 @@
   transform: none !important;
   opacity: 1 !important;
   --point-card-progress: 1;
-  translate: 0 calc((100dvh - var(--point-card-top, 0px)) * var(--point-card-progress) + 24px * (1 - var(--point-card-progress)));
+  translate: 0 calc((100dvh - var(--point-card-top, 0px) + var(--point-card-toolbar-space, 0px)) * var(--point-card-progress) + 24px * (1 - var(--point-card-progress)));
   rotate: var(--point-card-angle);
   /* Tilda writes inline transitions when native entrances initialize. */
   transition: none !important;
@@ -138,6 +138,14 @@
 @media (max-width: 767px) {
   /* Leave 60 px below the rotated edge of the final card. */
   .point-intro--active > #rec6580571501 { padding-bottom: 70px; }
+}
+
+@media (max-width: 767px) {
+  @supports (height: 100dvh) {
+    .point-iphone .point-intro--active {
+      --point-card-toolbar-space: max(0px, calc(100lvh - 100dvh));
+    }
+  }
 }
 
 @media (max-width: 359px) {

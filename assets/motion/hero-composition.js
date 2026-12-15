@@ -359,8 +359,9 @@
         return;
       }
 
-      const heroTop = hero.getBoundingClientRect().top;
       const formTop = form.getBoundingClientRect().top;
+      if (formTop <= 0 && scene.classList.contains('point-intro--form-covered')) return;
+      const heroTop = hero.getBoundingClientRect().top;
       const copyProgress = clamp(-heroTop / Math.min(350, viewportHeight * 0.39));
       const formProgress = clamp(1 - formTop / viewportHeight);
       const radius = maxRadius * clamp(formTop / (viewportHeight * (520 / 960)));
