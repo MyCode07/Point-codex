@@ -224,13 +224,19 @@
       for (const track of tracks) {
         const { section, artboard } = track;
         const height = artboard.getBoundingClientRect().height;
-        const enabled = !reducedMotion.matches && height > 0 && artboard.scrollWidth > artboard.clientWidth;
+        track.height = height;
+        const distance = Math.max(0, artboard.scrollWidth - artboard.clientWidth);
+        const waitingForHistory = track === history && window.innerWidth < 768 && distance < artboard.clientWidth;
+        const enabled = !reducedMotion.matches && height > 0 && distance > 0 && !waitingForHistory;
         section.classList.toggle('point-scroll-section', enabled);
-        track.distance = enabled ? Math.max(0, artboard.scrollWidth - artboard.clientWidth) : 0;
+        track.distance = enabled ? distance : 0;
         track.top = window.innerWidth < 768 ? 0 : Math.min(0, window.innerHeight - height);
         track.after = track === history && historyScene && enabled
           ? Math.round(Math.max(260, Math.min(650, height * .65))) : 0;
-        if (track === history) historyScene?.classList.toggle('point-history-scene--active', !!track.after);
+        if (track === history && historyScene) {
+          historyScene.classList.toggle('point-history-scene--pending', waitingForHistory && !reducedMotion.matches);
+          historyScene.classList.toggle('point-history-scene--active', !!track.after);
+        }
         if (track.distance > 0) {
           section.style.setProperty('--point-scroll-height', `${height + track.distance + track.after}px`);
           section.style.setProperty('--point-scroll-top', `${track.top}px`);
@@ -242,19 +248,27 @@
     }
 
     function updateHistoryOverlay() {
-      if (!historyScene || !history.after) return;
-      const sceneTop = historyScene.getBoundingClientRect().top;
-      if (sceneTop >= window.innerHeight || sceneTop + history.section.offsetHeight <= 0) return;
+      if (!historyScene) return;
+      if (!history.after || history.offset <= history.distance
+          || history.artboard.scrollLeft < history.distance - 1
+          || history.offset >= history.height + history.distance + history.after) {
+        if (historyOverlay) {
+          historyScene.classList.remove('point-history-card-in');
+          historyOverlay = undefined;
+        }
+        return;
+      }
       const board = history.artboard.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, (history.top - sceneTop - history.distance) / history.after));
+      const sceneTop = historyScene.getBoundingClientRect().top;
+      const progress = Math.min(1, (history.offset - history.distance) / history.after);
       const rise = (1 - progress) ** 2 * board.height;
       const offset = board.top - sceneTop + Math.max(0, board.height - architecture.offsetHeight);
       if (historyOverlay && Math.abs(historyOverlay.rise - rise) < .1
-          && Math.abs(historyOverlay.offset - offset) < .1 && historyOverlay.visible === (progress > 0)) return;
-      historyOverlay = { offset, rise, visible: progress > 0 };
+          && Math.abs(historyOverlay.offset - offset) < .1) return;
       historyScene.style.setProperty('--point-architecture-offset', `${offset}px`);
       historyScene.style.setProperty('--point-architecture-rise', `${rise}px`);
-      historyScene.classList.toggle('point-history-card-in', historyOverlay.visible);
+      if (!historyOverlay) historyScene.classList.add('point-history-card-in');
+      historyOverlay = { offset, rise };
     }
 
     function coversPageContent() {
@@ -282,7 +296,7 @@
       const width = window.innerWidth;
       const height = window.innerHeight;
       const resizedVertically = measuredViewport?.width === width && measuredViewport.height !== height;
-      if (needsMeasure || resizedVertically) {
+      if (needsMeasure || (width >= 768 && resizedVertically)) {
         needsMeasure = false;
         const pinned = resizedVertically && width < 768 && tracks.find((track) =>
           track.distance > 0 && track.offset >= 0 && track.offset <= track.distance);
@@ -374,7 +388,10 @@
     if (window.ScrollTrigger && !nativeScroll) {
       window.ScrollTrigger.create({ start: 0, end: 'max', onUpdate: queue, onRefresh: queue });
     } else window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== measuredViewport?.width || window.innerWidth >= 768) resize();
+      else queue();
+    }, { passive: true });
     window.visualViewport?.addEventListener('resize', queue, { passive: true });
     window.addEventListener('load', resize, { once: true });
     window.addEventListener('pageshow', resize);

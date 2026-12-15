@@ -44,11 +44,17 @@
   --point-architecture-start-offset: -280px;
 }
 
+.point-history-scene--pending > #rec6581628901 {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .point-history-scene--active > #rec6581628901 {
   position: absolute;
   inset: var(--point-architecture-offset, 0px) 0 auto;
   z-index: 1;
   visibility: hidden;
+  opacity: 0;
   transform: translateY(var(--point-architecture-rise, 100vh));
   pointer-events: none;
 }
@@ -85,6 +91,7 @@
 
 .point-history-card-in > #rec6581628901 {
   visibility: visible;
+  opacity: 1;
 }
 
 .point-history-scene > #rec6581628901 .t396__artboard {
