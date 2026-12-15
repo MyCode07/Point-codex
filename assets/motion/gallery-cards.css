@@ -50,6 +50,10 @@
   pointer-events: none;
 }
 
+.point-stationary-slider [data-group-organism-role-value="slider-slides-container"]:has(.point-gallery-native-hidden) {
+  pointer-events: none !important;
+}
+
 .point-gallery-native-hidden {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -340,9 +344,54 @@
     width: 100% !important;
     height: var(--point-gallery-mobile-height) !important;
     left: 0 !important;
+    top: 0 !important;
+    z-index: 4;
+    background-position: center;
+    background-size: cover;
   }
 
-  :is(#rec6582701801, #rec6585118001) .point-stationary-caption { top: var(--point-gallery-mobile-height); }
+  :is(#rec6582701801, #rec6585118001) :is(.t-zero-slider__viewport, [data-group-organism-role-value="slider-slides-container"]) {
+    left: 0 !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    height: var(--point-gallery-mobile-height, calc(100vw * 2 / 3)) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  :is(#rec6582701801, #rec6585118001) .t-zero-slider__viewport {
+    overflow: hidden !important;
+  }
+
+  :is(#rec6582701801, #rec6585118001) .point-stationary-slider .t-zero-slider__viewport {
+    opacity: 0 !important;
+  }
+
+  :is(#rec6582701801, #rec6585118001) .t-zero-slider__slide ~ .t-zero-slider__slide {
+    visibility: hidden;
+  }
+
+  :is(#rec6582701801, #rec6585118001) .t-zero-slider__slide {
+    flex-basis: 100% !important;
+    min-width: 100% !important;
+    width: 100% !important;
+  }
+
+  :is(#rec6582701801, #rec6585118001) .t-zero-slider__slide [data-elem-type="image"] {
+    width: 100% !important;
+    height: var(--point-gallery-mobile-height, calc(100vw * 2 / 3)) !important;
+  }
+
+  :is(#rec6582701801, #rec6585118001) .t-zero-slider__slide [data-elem-type="image"] img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+
+  :is(#rec6582701801, #rec6585118001) .point-stationary-caption {
+    top: var(--point-gallery-mobile-height);
+    touch-action: pan-y pinch-zoom;
+  }
   #rec6582701801 .point-stationary-slider { top: 415px !important; }
   #rec6585118001 .point-stationary-slider { top: 421px !important; }
   #rec6583464201 .point-stationary-slider { top: 483px !important; }

@@ -129,7 +129,7 @@
       return slides[index].offsetLeft - slides[0].offsetLeft;
     }
 
-    const showPhoto = photoFrame && connectPhotoFrame(photoFrame, viewport, firstImage, slides, urls, motion, render);
+    const showPhoto = photoFrame && connectPhotoFrame(photoFrame, caption, viewport, firstImage, slides, urls, motion, render);
 
     function go(requested) {
       const index = Math.max(0, Math.min(slides.length - 1, requested));
@@ -164,13 +164,14 @@
     return go;
   }
 
-  function connectPhotoFrame(frame, viewport, firstImage, slides, urls, motion, updateCaption) {
+  function connectPhotoFrame(frame, caption, viewport, firstImage, slides, urls, motion, updateCaption) {
     viewport.inert = true;
     const images = slides.map((slide, index) => {
       const image = slide.querySelector('[data-elem-type="image"] img');
       return urls[index] || image?.dataset.original || image?.src;
     });
     const sourceAtom = firstImage.querySelector('.tn-atom');
+    const sourceImage = firstImage.querySelector('img');
     let current = 0;
     let requested = 0;
     let active;
@@ -199,8 +200,12 @@
 
     let initial;
     function mount() {
+      if (!initial && window.innerWidth < 768 && sourceImage?.currentSrc) {
+        frame.style.backgroundImage = `url(${JSON.stringify(sourceImage.currentSrc)})`;
+      }
       initial ??= prepare(0).then((photo) => {
         frame.append(photo);
+        frame.style.removeProperty('background-image');
         active = photo;
         viewport.classList.add('point-gallery-native-hidden');
         prepare(1).catch(() => {});
@@ -246,21 +251,24 @@
     }, { rootMargin: '700px' });
     observer.observe(frame);
 
-    frame.addEventListener('pointerdown', (event) => {
-      if (!event.isPrimary || event.button !== 0) return;
-      touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
-      frame.setPointerCapture(event.pointerId);
-    });
-    frame.addEventListener('pointerup', (event) => {
-      if (!touch || event.pointerId !== touch.id) return;
-      const dx = event.clientX - touch.x;
-      const dy = event.clientY - touch.y;
-      touch = null;
-      if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
-        show(Math.max(0, Math.min(images.length - 1, requested + (dx < 0 ? 1 : -1))));
-      }
-    });
-    frame.addEventListener('pointercancel', () => { touch = null; });
+    for (const surface of [frame, caption]) {
+      surface.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+        if (surface === caption && (event.pointerType === 'mouse' || window.innerWidth >= 768)) return;
+        touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        surface.setPointerCapture(event.pointerId);
+      });
+      surface.addEventListener('pointerup', (event) => {
+        if (!touch || event.pointerId !== touch.id) return;
+        const dx = event.clientX - touch.x;
+        const dy = event.clientY - touch.y;
+        touch = null;
+        if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
+          show(Math.max(0, Math.min(images.length - 1, requested + (dx < 0 ? 1 : -1))));
+        }
+      });
+      surface.addEventListener('pointercancel', () => { touch = null; });
+    }
     return show;
   }
 
