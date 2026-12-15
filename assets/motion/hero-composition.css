@@ -135,6 +135,11 @@
   }
 }
 
+@media (max-width: 767px) {
+  /* Leave 60 px below the rotated edge of the final card. */
+  .point-intro--active > #rec6580571501 { padding-bottom: 70px; }
+}
+
 @media (max-width: 359px) {
   .point-intro--active { overflow-x: clip; }
 }
