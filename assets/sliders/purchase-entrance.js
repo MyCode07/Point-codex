@@ -41,7 +41,9 @@
         const originalHeight = Math.max(1, ...cards.map((card) => card.offsetHeight));
         const tablet = window.innerWidth >= 768 && window.innerWidth < 1024;
         const available = tablet ? 370 : Math.max(100, window.innerHeight - clearance - controls - 64);
-        const scale = Math.min(1, available / originalHeight);
+        const scale = window.innerWidth < 360
+          ? Math.min(1, available / originalHeight, (window.innerWidth - 32) / Math.max(1, ...cards.map((card) => card.offsetWidth)))
+          : Math.min(1, available / originalHeight);
         const viewHeight = Math.ceil(originalHeight * scale) + 24;
         const boardTop = board.getBoundingClientRect().top;
         const top = viewport.getBoundingClientRect().top - boardTop;

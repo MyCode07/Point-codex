@@ -108,8 +108,17 @@
     rows.forEach((ids, index) => {
       watch(block(footer, ids.map((id) => `[data-elem-id="${id}"]`).join(',')), null, index * 55);
     });
+    const mobileApartments = matchMedia('(max-width: 767px)');
+    const apartmentVisibility = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        reveal(entry.target);
+      }
+    }, { threshold: .12, rootMargin: '0px 0px -8px' });
     for (const trigger of pending.keys()) {
-      ScrollTrigger.create({
+      if (mobileApartments.matches && trigger.closest('#rec6588865901')) apartmentVisibility.observe(trigger);
+      else ScrollTrigger.create({
         trigger, start: 'top bottom-=24', once: true,
         onEnter: () => reveal(trigger),
       });

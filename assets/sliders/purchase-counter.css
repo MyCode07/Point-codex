@@ -48,3 +48,16 @@
     translate: 0 var(--point-purchase-nav-shift);
   }
 }
+
+@media (max-width: 359px) {
+  #rec6588058701 [data-group-organism-role-value="slider"] {
+    left: 0 !important;
+    width: 100% !important;
+  }
+
+  #rec6588058701 .t-zero-slider__viewport {
+    padding-inline: 16px !important;
+    scroll-padding-inline: 16px !important;
+    clip-path: inset(0 16px);
+  }
+}

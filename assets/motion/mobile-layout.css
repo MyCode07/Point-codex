@@ -108,10 +108,6 @@
       [data-elem-id="1796562490061"], [data-elem-id="1796562491928"], [data-elem-id="1796562492706"]) {
       height: 100dvh !important;
     }
-
-    #allrecords #rec6588865901 :is(.t396__artboard, .t396__carrier, .t396__filter,
-      [data-elem-id="1796582895000"], [data-elem-id="1796582896279"],
-      [data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) { height: 100dvh !important; }
   }
 
   .point-iphone .point-intro--active > #rec6580571501 { min-height: 100lvh; }
@@ -204,4 +200,54 @@
     height: 100% !important;
     scale: 1;
   }
+}
+
+@media (max-width: 767px) {
+  #allrecords #rec6588865901 :is(.t396__artboard, .t396__carrier, .t396__filter,
+    [data-elem-id="1796582895000"], [data-elem-id="1796582896279"],
+    [data-elem-id="1796582897305"], [data-elem-id="1796582937547"]) {
+    height: max(560px, 100svh) !important;
+  }
+
+  #allrecords #rec6588865901 :is([data-elem-id="1796582945625"], [data-elem-id="1796582950710"]) {
+    top: auto !important;
+    bottom: 30px !important;
+  }
+}
+
+@media (max-width: 359px) {
+  #allrecords :is(
+    :is(#rec6582701801, #rec6585118001) :is([data-elem-id="1796565544784"], [data-elem-id="1796565546292"]),
+    #rec6584241801 :is([data-elem-id="1796569926992"], [data-elem-id="1796569928437"], [data-elem-id="1796570082637"]),
+    #rec6586161101 :is([data-elem-id="1796578106455"], [data-elem-id="1796578173600"], [data-elem-id="1796578176003"],
+      [data-elem-id="1796578181561"], [data-elem-id="1796578182779"], [data-elem-id="1796578183746"]),
+    #rec6588058701 [data-elem-id="1796580968117"],
+    #rec6589402801 :is([data-elem-id="1796584478138"], [data-elem-id="1796584481101"], [data-elem-id="1796584481798"],
+      [data-elem-id="1796584482472"], [data-elem-id="1796584483216"], [data-elem-id="1796584484932"])
+  ) {
+    left: 16px !important;
+    width: calc(100% - 32px) !important;
+  }
+
+  #allrecords :is(
+    :is(#rec6582701801, #rec6585118001) [data-elem-id="1796565544784"],
+    #rec6584241801 [data-elem-id="1796569926992"],
+    #rec6586161101 [data-elem-id="1796578106455"],
+    #rec6588058701 [data-elem-id="1796580968117"]
+  ) .tn-atom {
+    font-size: clamp(24px, 8vw, 28px) !important;
+  }
+
+  #allrecords :is(
+    :is(#rec6582701801, #rec6585118001) [data-elem-id="1796565546292"],
+    #rec6584241801 [data-elem-id="1796569928437"],
+    #rec6586161101 :is([data-elem-id="1796578176003"], [data-elem-id="1796578183746"])
+  ) .tn-atom {
+    font-size: clamp(13px, 4vw, 14px) !important;
+  }
+
+  #allrecords #rec6584241801 [data-elem-id="1796570079760"] { left: 16px !important; }
+  #allrecords #rec6584241801 [data-elem-id="1796570081627"] { left: auto !important; right: 16px !important; }
+
+  #allrecords #rec6589402801 { padding-bottom: 64px; }
 }
