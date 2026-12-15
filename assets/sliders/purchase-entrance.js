@@ -19,6 +19,7 @@
     const counter = section.querySelector('[data-group-organism-role-value="slider-arrows-container"]');
     if (!counter) return false;
     const board = viewport.closest('.t396__artboard');
+    const heading = section.querySelector('[data-elem-id="1796580968117"]');
     const header = document.querySelector('#rec6581015701 .t396__artboard');
     let points = [];
     let navShift = 0;
@@ -49,8 +50,11 @@
         section.style.setProperty('--point-purchase-card-scale', scale.toFixed(5));
         section.style.setProperty('--point-purchase-card-row', `${viewHeight}px`);
         section.style.setProperty('--point-purchase-nav-shift', `${navShift}px`);
-        const bottomSpacing = window.innerWidth >= 1440 ? 92 : window.innerWidth >= 768 ? 64 : 48;
-        section.style.setProperty('--point-purchase-board-height', `${Math.ceil(top + viewHeight + 12 + controls) + bottomSpacing}px`);
+        const mobile = window.innerWidth < 768;
+        const topSpacing = heading ? Math.max(0, heading.getBoundingClientRect().top - boardTop) : 48;
+        const bottomSpacing = mobile ? topSpacing : window.innerWidth >= 1440 ? 92 : 64;
+        const end = mobile ? navTop + navShift + controls : top + viewHeight + 12 + controls;
+        section.style.setProperty('--point-purchase-board-height', `${Math.ceil(end + bottomSpacing)}px`);
         section.classList.add('point-purchase-fit');
       } else {
         navShift = 0;
