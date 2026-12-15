@@ -14,7 +14,7 @@
     grid-template-rows: 287px 1fr;
     background: transparent;
   }
-  .point-menu-photo { grid-column: 2; height: 287px; border-radius: 8px 8px 0 0; }
+  .point-menu-photo { grid-column: 2; height: 287px; border-radius: 6px 6px 0 0; }
   .point-menu-character { inset: auto auto 0 calc(50% - 133px); width: 177px; height: 400px; }
   .point-menu-offer > div {
     grid-column: 2;
