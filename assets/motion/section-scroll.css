@@ -406,3 +406,13 @@
   [data-elem-id="1796563471999"], [data-elem-id="1796563472522"],
   [data-elem-id="1797312300000000005"], [data-elem-id="1797312300000000006"]
 ) { visibility: hidden !important; }
+
+#rec6586161101 {
+  padding-bottom: var(--point-cellars-tail, 88px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #rec6586161101.point-scroll-underlay {
+    top: var(--point-cellars-sticky-top, var(--point-scene-top, 0px));
+  }
+}

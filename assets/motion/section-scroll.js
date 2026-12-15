@@ -170,6 +170,27 @@
       + '#rec6589402801 :is(a[href], [data-elem-id="1796584484932"])',
     )];
     const comfort = document.getElementById('rec6583464201');
+    const amenities = document.getElementById('rec6586161101');
+    const amenitiesBoard = amenities?.querySelector('.t396__artboard');
+    const cellars = amenities?.querySelector('[data-elem-id="1796578182779"]');
+    const cellarsLabels = amenities?.querySelectorAll(':is([data-elem-id="1796578184693"], [data-elem-id="1796578185817"])');
+    const construction = document.getElementById('rec6587461801');
+    const fixedHeader = document.querySelector('#rec6581015701 .t396__artboard');
+
+    function sizeCellarsTail() {
+      if (!amenitiesBoard || !cellarsLabels?.length) return;
+      const boardHeight = amenitiesBoard.offsetHeight;
+      if (!boardHeight) return;
+      // Use the layout positions so the labels' entrance transforms cannot move the scene.
+      const lastLabel = Math.max(...[...cellarsLabels].map((label) => {
+        const style = getComputedStyle(label);
+        return parseFloat(style.top) + (parseFloat(style.marginTop) || 0) + label.offsetHeight;
+      }));
+      if (!Number.isFinite(lastLabel) || lastLabel < boardHeight / 2 || lastLabel > boardHeight + 240) return;
+      const tail = Math.max(0, Math.ceil(lastLabel + 88 - boardHeight));
+      amenities.style.setProperty('--point-cellars-tail', `${tail}px`);
+      amenities.style.setProperty('--point-cellars-sticky-top', `min(0px, calc(100svh - ${boardHeight + tail}px))`);
+    }
     const hideSections = hidePresentationIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -316,7 +337,10 @@
       const comfortBounds = window.innerWidth >= 1024 && window.innerWidth < 1920
         ? comfort?.getBoundingClientRect() : null;
       const overComfort = comfortBounds && comfortBounds.top < window.innerHeight && comfortBounds.bottom > 0;
-      const hidden = Boolean(overComfort) || hideSections.some((section) => {
+      const cellarsTop = cellars?.getBoundingClientRect().top;
+      const readingCellars = cellarsTop < height - 90
+        && construction?.getBoundingClientRect().top > (fixedHeader?.getBoundingClientRect().bottom || 0);
+      const hidden = Boolean(overComfort) || readingCellars || hideSections.some((section) => {
         if (section.id === 'rec6580571501') {
           const intro = section.closest('.point-intro--active');
           if (intro) return intro.classList.contains('point-intro--hide-presentation');
@@ -350,7 +374,10 @@
       queue();
     }
 
-    document.fonts?.ready.then(resize);
+    document.fonts?.ready.then(() => {
+      sizeCellarsTail();
+      resize();
+    });
 
     function revealFocus(track, element) {
       if (!track.distance || document.activeElement !== element) return;
@@ -377,6 +404,11 @@
     if (typeof ResizeObserver === 'function') {
       const observer = new ResizeObserver(resize);
       for (const { artboard } of tracks) observer.observe(artboard);
+      if (amenitiesBoard && cellarsLabels?.length) {
+        const cellarsResize = new ResizeObserver(sizeCellarsTail);
+        cellarsResize.observe(amenitiesBoard);
+        for (const label of cellarsLabels) cellarsResize.observe(label);
+      }
       for (const layer of history?.artboard.querySelectorAll(
         ':is([data-elem-id="1796562498416"], [data-elem-id="1796562499647"], [data-elem-id="1796562500516"], [data-elem-id="1796562496696"])',
       ) || []) observer.observe(layer);
@@ -393,7 +425,10 @@
       else queue();
     }, { passive: true });
     window.visualViewport?.addEventListener('resize', queue, { passive: true });
-    window.addEventListener('load', resize, { once: true });
+    window.addEventListener('load', () => {
+      sizeCellarsTail();
+      resize();
+    }, { once: true });
     window.addEventListener('pageshow', resize);
     document.addEventListener('point:intro-visibility', queue);
     document.addEventListener('point:slider-visibility', () => {
@@ -402,6 +437,7 @@
     });
     reducedMotion.addEventListener('change', resize);
     connectApartmentScroll(tracks.find(({ section }) => section.id === 'rec6588865901'), queue);
+    sizeCellarsTail();
     resize();
   }
 
