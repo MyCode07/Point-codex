@@ -101,13 +101,9 @@
     }
     if (!items.children.length) return;
     const socials = menu.querySelector('.point-menu-social');
-    const documents = document.createElement('div');
-    documents.className = 'point-menu-documents';
     for (const [footerId, iconId] of [
       ['1796584481101', '1796585491946'],
       ['1796584481798', '1796585492975'],
-      ['1796584482472'],
-      ['1796584483216'],
     ]) {
       const source = document.querySelector(`#rec6589402801 [data-elem-id="${footerId}"] a[href]`);
       if (!source) continue;
@@ -124,9 +120,8 @@
         img.alt = '';
         link.replaceChildren(img);
       }
-      (iconId ? socials : documents).append(link);
+      socials.append(link);
     }
-    socials.append(documents);
     const glyph = document.createElement('span');
     glyph.className = 'point-menu-glyph';
     glyph.setAttribute('aria-hidden', 'true');
