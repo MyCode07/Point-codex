@@ -101,21 +101,32 @@
     }
     if (!items.children.length) return;
     const socials = menu.querySelector('.point-menu-social');
-    for (const [id, url, name] of [
-      ['1796585491946', 'https://vk.com/dk.ludi', 'ВКонтакте'],
-      ['1796585492975', 'https://t.me/dk_ludi', 'Telegram'],
+    const documents = document.createElement('div');
+    documents.className = 'point-menu-documents';
+    for (const [footerId, iconId] of [
+      ['1796584481101', '1796585491946'],
+      ['1796584481798', '1796585492975'],
+      ['1796584482472'],
+      ['1796584483216'],
     ]) {
-      const icon = original.querySelector(`[data-elem-id="${id}"] img`);
-      if (!icon) continue;
+      const source = document.querySelector(`#rec6589402801 [data-elem-id="${footerId}"] a[href]`);
+      if (!source) continue;
       const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('aria-label', name);
-      const img = document.createElement('img');
-      img.src = icon.dataset.original || icon.src;
-      img.alt = '';
-      link.append(img);
-      socials.append(link);
+      link.href = source.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = source.textContent.trim();
+      const icon = iconId && original.querySelector(`[data-elem-id="${iconId}"] img`);
+      if (icon) {
+        link.setAttribute('aria-label', link.textContent);
+        const img = document.createElement('img');
+        img.src = icon.dataset.original || icon.src;
+        img.alt = '';
+        link.replaceChildren(img);
+      }
+      (iconId ? socials : documents).append(link);
     }
+    socials.append(documents);
     const glyph = document.createElement('span');
     glyph.className = 'point-menu-glyph';
     glyph.setAttribute('aria-hidden', 'true');

@@ -72,7 +72,7 @@
       for (const label of labels) {
         if (!label || label.querySelector('a')) continue;
         const link = document.createElement('a');
-        link.href = 'https://ludi-ludi.ru/privacy/';
+        link.href = 'https://ludi-point.ru/politika-konfidencialnosti';
         link.target = '_blank';
         link.rel = 'noopener';
         link.className = 'point-consent-link';
