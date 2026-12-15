@@ -164,7 +164,17 @@
     );
     const sliderSelector = '[data-group-organism-role-value="slider-arrow-prev"], '
       + '[data-group-organism-role-value="slider-arrow-next"], .point-amenity-nav button, .point-stationary-arrow';
-    let sliderArrows = [...document.querySelectorAll(sliderSelector)];
+    function collectSliderArrows() {
+      const bySection = new Map();
+      for (const arrow of document.querySelectorAll(sliderSelector)) {
+        const section = arrow.closest('.t-rec');
+        if (!bySection.has(section)) bySection.set(section, []);
+        bySection.get(section).push(arrow);
+      }
+      return bySection;
+    }
+
+    let sliderArrows = collectSliderArrows();
     const compactPresentationTargets = [...document.querySelectorAll(
       '#rec6583351001 [data-elem-id="1796567318417"], #rec6587461801 [data-elem-type="video"], '
       + '#rec6589402801 :is(a[href], [data-elem-id="1796584484932"])',
@@ -308,8 +318,12 @@
           && panel.top < box.bottom && panel.bottom > box.top)
           && getComputedStyle(element).visibility !== 'hidden';
       };
-      return sliderArrows.some(wouldCover)
-        || (window.innerWidth < 1440 && compactPresentationTargets.some(wouldCover));
+      for (const [section, arrows] of sliderArrows) {
+        const bounds = section?.getBoundingClientRect();
+        if (bounds && !boxes.some((panel) => panel.top < bounds.bottom + 64 && panel.bottom > bounds.top - 64)) continue;
+        if (arrows.some(wouldCover)) return true;
+      }
+      return window.innerWidth < 1440 && compactPresentationTargets.some(wouldCover);
     }
 
     function update() {
@@ -436,7 +450,7 @@
     window.addEventListener('pageshow', resize);
     document.addEventListener('point:intro-visibility', queue);
     document.addEventListener('point:slider-visibility', () => {
-      sliderArrows = [...document.querySelectorAll(sliderSelector)];
+      sliderArrows = collectSliderArrows();
       queue();
     });
     reducedMotion.addEventListener('change', resize);
