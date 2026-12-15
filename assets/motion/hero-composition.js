@@ -14,7 +14,11 @@
     window.addEventListener('keydown', (event) => {
       if ([' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) stop(event);
     }, options);
-    const deadline = setTimeout(() => root.classList.remove('point-hero-loading'), 14000);
+    const smallScreen = matchMedia('(max-width: 767px)').matches;
+    const deadline = setTimeout(() => {
+      if (smallScreen) root.classList.add('point-hero-ready');
+      root.classList.remove('point-hero-loading');
+    }, smallScreen ? 1800 : 14000);
     const observer = new MutationObserver(() => {
       if (root.classList.contains('point-hero-loading')) return;
       clearTimeout(deadline);
@@ -34,6 +38,36 @@
   const clamp = (number) => Math.min(1, Math.max(0, number));
   const cardStagger = 18;
   const cardDuration = 840;
+
+
+  function revealMobileHero(carrier) {
+    if (!root.classList.contains('point-hero-loading')) {
+      root.classList.add('point-hero-ready');
+      return;
+    }
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      window.clearTimeout(deadline);
+      root.classList.add('point-hero-ready');
+      window.setTimeout(() => root.classList.remove('point-hero-loading'), 240);
+    };
+    const prepare = () => {
+      if (revealed || !root.classList.contains('point-hero-loading')) return;
+      const background = getComputedStyle(carrier).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+      if (!background) {
+        window.requestAnimationFrame(prepare);
+        return;
+      }
+      const photo = new Image();
+      photo.fetchPriority = 'high';
+      photo.src = background;
+      photo.decode().then(reveal, reveal);
+    };
+    const deadline = window.setTimeout(reveal, 850);
+    prepare();
+  }
 
   function init() {
     const iPhone = /\biPhone\b/.test(navigator.userAgent);
@@ -87,7 +121,9 @@
     });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!reducedMotion.matches) {
+    if (!reducedMotion.matches && matchMedia('(max-width: 767px)').matches) {
+      revealMobileHero(carrier);
+    } else if (!reducedMotion.matches) {
       const silhouettes = [...hero.querySelectorAll(
         ':is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) .tn-atom',
       )];

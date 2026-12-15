@@ -84,3 +84,21 @@ html.point-hero-loading body {
     visibility: hidden;
   }
 }
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  #rec6576645801 :is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) {
+    clip-path: none;
+    visibility: hidden;
+  }
+  html.point-hero-loading #rec6576645801 [data-elem-id="1796643079077"] {
+    visibility: visible;
+    background: #f5f2ee;
+    transition: opacity 240ms ease-out;
+  }
+  html.point-hero-ready #rec6576645801 [data-elem-id="1796643079077"] {
+    opacity: 0 !important;
+  }
+  :is(.point-intro__backdrop, #rec6576645801 :is(.t396__carrier, .t396__filter)) {
+    clip-path: none;
+  }
+}
