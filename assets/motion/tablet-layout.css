@@ -301,8 +301,14 @@
   }
   #rec6584241801 :is([data-elem-id="1796569995228"],[data-elem-id="1796569996618"],
     [data-elem-id="1796569998588"],[data-elem-id="1796570000314"]) { top: 1176px !important; }
+  #rec6584241801 :is([data-elem-id="1796570003071"], [data-elem-id="1796570003902"]) {
+    left: auto !important;
+    right: 16px !important;
+    width: 240px !important;
+  }
   #rec6584241801 [data-elem-id="1796570003071"] { top: 1161px !important; }
-  #rec6584241801 [data-elem-id="1796570003902"] { top: 1197px !important; }
+  #rec6584241801 .point-plan-name { white-space: nowrap; text-align: right; }
+  #rec6584241801 [data-elem-id="1796570003902"] { top: 1183px !important; }
   #rec6584241801 [data-elem-id="1796569929355"] { top: 1241px !important; }
   #rec6584241801 .point-plan-specs { top: 1258px !important; width: calc(100% - 32px) !important; }
   #rec6584241801 [data-elem-id="1796569926715"] { top: 1373px !important; }

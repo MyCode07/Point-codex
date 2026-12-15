@@ -156,7 +156,7 @@
   function init() {
     prepareBackgrounds();
     initializeSliders();
-    const viewport = document.getElementById('point-scroll-viewport');
+    const nativeScroll = matchMedia('(pointer: coarse)').matches;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const presentation = document.getElementById('rec6581157301');
     const presentationParts = presentation?.querySelectorAll(
@@ -202,6 +202,7 @@
     let presentationHidden = false;
     let priorInert = false;
     let historyOverlay;
+    let measuredViewport;
 
     function fitHistoryHeadings() {
       if (!history || !historyHeadings.length) return;
@@ -223,16 +224,15 @@
       for (const track of tracks) {
         const { section, artboard } = track;
         const height = artboard.getBoundingClientRect().height;
-        const stableHeight = viewport && window.innerWidth < 768 ? Math.max(height, viewport.offsetHeight) : height;
         const enabled = !reducedMotion.matches && height > 0 && artboard.scrollWidth > artboard.clientWidth;
         section.classList.toggle('point-scroll-section', enabled);
         track.distance = enabled ? Math.max(0, artboard.scrollWidth - artboard.clientWidth) : 0;
-        track.top = Math.min(0, window.innerHeight - height);
+        track.top = window.innerWidth < 768 ? 0 : Math.min(0, window.innerHeight - height);
         track.after = track === history && historyScene && enabled
-          ? Math.round(Math.max(260, Math.min(650, stableHeight * .65))) : 0;
+          ? Math.round(Math.max(260, Math.min(650, height * .65))) : 0;
         if (track === history) historyScene?.classList.toggle('point-history-scene--active', !!track.after);
         if (track.distance > 0) {
-          section.style.setProperty('--point-scroll-height', `${stableHeight + track.distance + track.after}px`);
+          section.style.setProperty('--point-scroll-height', `${height + track.distance + track.after}px`);
           section.style.setProperty('--point-scroll-top', `${track.top}px`);
           section.style.setProperty('--point-scroll-background', getComputedStyle(artboard).backgroundColor);
         }
@@ -244,6 +244,7 @@
     function updateHistoryOverlay() {
       if (!historyScene || !history.after) return;
       const sceneTop = historyScene.getBoundingClientRect().top;
+      if (sceneTop >= window.innerHeight || sceneTop + history.section.offsetHeight <= 0) return;
       const board = history.artboard.getBoundingClientRect();
       const progress = Math.max(0, Math.min(1, (history.top - sceneTop - history.distance) / history.after));
       const rise = (1 - progress) ** 2 * board.height;
@@ -278,14 +279,25 @@
 
     function update() {
       frame = 0;
-      if (needsMeasure) {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const resizedVertically = measuredViewport?.width === width && measuredViewport.height !== height;
+      if (needsMeasure || resizedVertically) {
         needsMeasure = false;
+        const pinned = resizedVertically && width < 768 && tracks.find((track) =>
+          track.distance > 0 && track.offset >= 0 && track.offset <= track.distance);
         measure();
+        measuredViewport = { width, height };
+        if (pinned?.distance) {
+          const offset = pinned.top - pinned.section.getBoundingClientRect().top;
+          const correction = Math.min(pinned.offset, pinned.distance) - offset;
+          if (Math.abs(correction) > 12) window.scrollBy({ top: correction, behavior: 'instant' });
+        }
       }
 
       const positions = tracks.filter((track) => track.distance > 0).map((track) => {
-        const offset = track.top - track.section.getBoundingClientRect().top;
-        return [track.artboard, Math.max(0, Math.min(track.distance, offset))];
+        track.offset = track.top - track.section.getBoundingClientRect().top;
+        return [track.artboard, Math.max(0, Math.min(track.distance, track.offset))];
       });
       const comfortBounds = window.innerWidth >= 1024 && window.innerWidth < 1920
         ? comfort?.getBoundingClientRect() : null;
@@ -359,7 +371,7 @@
     for (const { artboard } of tracks) {
       layoutObserver.observe(artboard, { childList: true });
     }
-    if (window.ScrollTrigger && !viewport) {
+    if (window.ScrollTrigger && !nativeScroll) {
       window.ScrollTrigger.create({ start: 0, end: 'max', onUpdate: queue, onRefresh: queue });
     } else window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', resize, { passive: true });

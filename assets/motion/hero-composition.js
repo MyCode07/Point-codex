@@ -1,4 +1,29 @@
 (() => {
+  const root = document.documentElement;
+  if (!location.hash && scrollY === 0 && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    root.classList.add('point-hero-loading');
+    const controller = new AbortController();
+    const options = { capture: true, passive: false, signal: controller.signal };
+    const stop = (event) => {
+      if (event.cancelable) event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+    for (const type of ['wheel', 'touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+      window.addEventListener(type, stop, options);
+    }
+    window.addEventListener('keydown', (event) => {
+      if ([' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) stop(event);
+    }, options);
+    const deadline = setTimeout(() => root.classList.remove('point-hero-loading'), 14000);
+    const observer = new MutationObserver(() => {
+      if (root.classList.contains('point-hero-loading')) return;
+      clearTimeout(deadline);
+      controller.abort();
+      observer.disconnect();
+    });
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
+
   const copyIds = ['1796552122275', '1796552165992', '1796552261280', '1796552295091', '1796552344879'];
   const cardIds = [
     ['1796560323734', '1796560375235', '1796560420945', '1796560429949'],
@@ -63,7 +88,6 @@
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!reducedMotion.matches) {
-      const root = document.documentElement;
       const silhouettes = [...hero.querySelectorAll(
         ':is([data-elem-id="1796642960720"], [data-elem-id="1796643079077"]) .tn-atom',
       )];
@@ -88,6 +112,7 @@
         window.clearTimeout(loadDeadline);
         if (!animate || reducedMotion.matches || !window.gsap) {
           root.classList.add('point-hero-static');
+          root.classList.remove('point-hero-loading');
           revealInterface();
           return;
         }
@@ -95,7 +120,7 @@
         const gsap = window.gsap;
         const bar = document.querySelector('#rec6581015701 > .t396 > .t396__artboard');
         const copy = hero.querySelectorAll('.point-intro__hero-layer:not([data-elem-id="1796552165992"])');
-        gsap.timeline({ delay: .08 })
+        gsap.timeline({ delay: .08, onComplete: () => root.classList.remove('point-hero-loading') })
           .fromTo(root, { '--point-hero-covered': '100%' }, {
             '--point-hero-covered': '0%', duration: .95, ease: 'power1.inOut',
           })

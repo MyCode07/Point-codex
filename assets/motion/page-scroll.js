@@ -45,7 +45,7 @@
       viewport.setAttribute('aria-hidden', 'true');
       viewport.style.cssText = 'position:fixed;inset:0 auto auto 0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
       document.body.prepend(viewport);
-    } else if (gsap && ScrollTrigger && Lenis) {
+    } else if (gsap && ScrollTrigger && Lenis && !matchMedia('(pointer: coarse)').matches) {
       const root = document.documentElement;
       let blocked = false;
       lenis = new Lenis({
