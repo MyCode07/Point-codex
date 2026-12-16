@@ -412,7 +412,7 @@
   background-color: var(--point-milky-white, #f7f5f0);
 }
 
-#rec6587461801.point-scroll-overlay {
+#allrecords div:has(> #rec6587461801.point-scroll-overlay) {
   background-color: var(--point-milky-white, #f7f5f0);
 }
 
