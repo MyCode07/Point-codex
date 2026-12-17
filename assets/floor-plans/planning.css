@@ -428,8 +428,8 @@
 
 /* Align the visible numerals with the bottom edge of the room tabs. */
 @media (max-width: 767px) {
-  #rec6584241801 .point-plan-area { translate: 0 19px; }
-  #rec6584241801 .point-plan-name { translate: 0 18px; }
+  #rec6584241801 .point-plan-area { translate: 0 9px; }
+  #rec6584241801 .point-plan-name { translate: 0 8px; }
   #rec6584241801 [data-elem-id="1796570003071"] { pointer-events: none !important; }
 }
 
