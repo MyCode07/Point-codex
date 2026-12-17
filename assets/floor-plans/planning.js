@@ -1,7 +1,7 @@
 (() => {
   function init() {
     const section = document.getElementById('rec6584241801');
-    const options = window.pointDemoPlans;
+    const options = window.pointPlans;
     if (!section || !options) return;
 
     const atom = (id) => section.querySelector(`[data-elem-id="${id}"] .tn-atom`);
@@ -88,7 +88,10 @@
 
     const prev = arrow('prev', 'Предыдущая планировка');
     const next = arrow('next', 'Следующая планировка');
-    gallery.append(drawing, prev, next);
+    const features = document.createElement('div');
+    features.className = 'point-plan-features';
+    drawing.setAttribute('aria-live', 'polite');
+    gallery.append(drawing, prev, next, features);
     image.append(gallery);
     image.classList.add('point-plan-image');
     const tablist = document.createElement('div');
@@ -104,10 +107,10 @@
     function render() {
       const variants = options[kinds[type]];
       const plan = variants[variant];
-      gallery.dataset.tabletDefault = String(type === 0 && variant === 0);
-      fields[0].textContent = plan.title;
+      const title = ['Студия', 'Квартира с одной спальней', 'Квартира с двумя спальнями', 'Квартира с тремя спальнями'][type];
+      fields[0].textContent = title;
       amount.textContent = plan.area;
-      const values = [plan.section, plan.floor, plan.bathrooms, plan.ceiling];
+      const values = [plan.section, plan.floor, plan.bathrooms, '2,7 м'];
       values.forEach((value, index) => {
         fields[index + 2].textContent = value;
         specValues[index].textContent = value;
@@ -116,10 +119,32 @@
         tab.setAttribute('aria-selected', String(index === type));
         tab.tabIndex = index === type ? 0 : -1;
       });
-      const labels = plan.labels.map(([x, y, text]) => `<text x="${x}" y="${y}">${text}</text>`).join('');
-      drawing.innerHTML = `<svg viewBox="0 0 320 220" role="img" aria-label="${plan.title}, вариант ${variant + 1}">
-        <path class="point-plan-outline" d="${plan.outline}"/>
-        <path class="point-plan-walls" d="${plan.walls}"/>${labels}</svg>`;
+      features.replaceChildren(...plan.features.map((name) => {
+        const tag = document.createElement('span');
+        tag.textContent = name;
+        return tag;
+      }));
+      const picture = new Image();
+      picture.alt = `${title}, ${plan.area} м², этаж ${parseInt(plan.floor, 10)}, вариант ${variant + 1} из ${variants.length}`;
+      picture.draggable = false;
+      picture.onerror = () => {
+        if (picture.parentNode !== drawing) return;
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = 'Загрузить планировку ещё раз';
+        retry.onclick = render;
+        drawing.replaceChildren(retry);
+      };
+      picture.onload = () => {
+        if (picture.parentNode !== drawing) return;
+        for (const step of [-1, 1]) {
+          const preload = new Image();
+          preload.fetchPriority = 'low';
+          preload.src = variants[(variant + step + variants.length) % variants.length].image;
+        }
+      };
+      drawing.replaceChildren(picture);
+      picture.src = plan.image;
       gallery.setAttribute('aria-label', `Вариант ${variant + 1} из ${variants.length}`);
       gallery.setAttribute('aria-labelledby', tabs[type].id);
       prev.disabled = next.disabled = variants.length < 2;
