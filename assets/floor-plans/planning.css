@@ -111,7 +111,7 @@
 
 @media (max-width: 1023px) {
   #rec6584241801 :is(.point-plan-name, .point-plan-specs dt) { font-size: 14px !important; }
-  #rec6584241801 .point-plan-area { translate: 0 4px; }
+  #rec6584241801 .point-plan-area { translate: 0 2px; }
   .point-plan-number { font-size: 30px; }
   .point-plan-unit, .point-plan-specs dd { font-size: 24px; line-height: .95; }
   .point-plan-unit sup { font-size: 10px; }
@@ -424,4 +424,28 @@
     scale: 1;
     transform-origin: top left;
   }
+}
+
+/* Align the visible numerals with the bottom edge of the room tabs. */
+@media (max-width: 767px) {
+  #rec6584241801 .point-plan-area { translate: 0 19px; }
+  #rec6584241801 .point-plan-name { translate: 0 18px; }
+  #rec6584241801 [data-elem-id="1796570003071"] { pointer-events: none !important; }
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  #rec6584241801 [data-elem-id="1796570003071"] {
+    width: 250px !important;
+    margin-left: -70px !important;
+  }
+  #rec6584241801 .point-plan-name {
+    white-space: nowrap !important;
+    text-align: right;
+    translate: 0 var(--point-area-shift);
+  }
+  #rec6584241801 {
+    /* Cooper baseline follows the fluid 4.4vw size until it reaches 60px. */
+    --point-area-shift: calc(43px - min(3.77vw, 51.4px));
+  }
+  #rec6584241801 .point-plan-area { translate: 0 var(--point-area-shift); }
 }
