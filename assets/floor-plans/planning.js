@@ -5,8 +5,22 @@
     if (!section || !options) return;
 
     const atom = (id) => section.querySelector(`[data-elem-id="${id}"] .tn-atom`);
-    const kinds = ['studio', 'one', 'two', 'three'];
-    const tabs = ['1796569995228', '1796569996618', '1796569998588', '1796570000314'].map(atom);
+    const groups = [
+      ['studio', '1796569995228', 'Студия'],
+      ['one', '1796569996618', 'Квартира с одной спальней'],
+      ['two', '1796569998588', 'Квартира с двумя спальнями'],
+      ['three', '1796570000314', 'Квартира с тремя спальнями'],
+    ].filter(([kind, id]) => {
+      if (options[kind]?.length) return true;
+      atom(id)?.closest('.t396__elem')?.style.setProperty('display', 'none', 'important');
+      return false;
+    });
+    if (!groups.length) {
+      section.hidden = true;
+      return;
+    }
+    const kinds = groups.map(([kind]) => kind);
+    const tabs = groups.map(([, id]) => atom(id));
     const fields = ['1796570003071', '1796570003902', '1796570071988',
       '1796570074319', '1796570076931', '1796570078748'].map(atom);
     const image = atom('1796569926715');
@@ -107,7 +121,7 @@
     function render() {
       const variants = options[kinds[type]];
       const plan = variants[variant];
-      const title = ['Студия', 'Квартира с одной спальней', 'Квартира с двумя спальнями', 'Квартира с тремя спальнями'][type];
+      const title = groups[type][2];
       fields[0].textContent = title;
       amount.textContent = plan.area;
       const values = [plan.section, plan.floor, plan.bathrooms, '2,7 м'];

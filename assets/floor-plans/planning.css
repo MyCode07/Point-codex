@@ -1,3 +1,11 @@
+@media (max-width: 767px) {
+  /* Leave the entire row of numbered tabs available for touch. */
+  #allrecords #rec6584241801 [data-elem-id="1796570003902"] {
+    max-width: calc(100% - 150px) !important;
+    pointer-events: none !important;
+  }
+}
+
 #rec6584241801 .point-plan-tablist {
   position: absolute;
   width: 0;
