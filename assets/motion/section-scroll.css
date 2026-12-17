@@ -108,6 +108,18 @@
   animation: none !important;
 }
 
+/* Anchor all desktop layers to the visible artboard, excluding the scrollbar. */
+@media (min-width: 1024px) {
+  #allrecords #rec6581157301 :is([data-elem-id="1796561831911"], [data-elem-id="1796562271597"]) {
+    left: auto !important;
+    right: 16px !important;
+  }
+  #allrecords #rec6581157301 [data-elem-id="1796561832578"] {
+    left: auto !important;
+    right: 46.5px !important;
+  }
+}
+
 #rec6581157301 .t396__artboard {
   transition: opacity 220ms ease, visibility 0s;
   pointer-events: none;
