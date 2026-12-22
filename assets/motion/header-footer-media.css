@@ -87,11 +87,6 @@
     overflow: hidden;
     border-radius: 32.7586%;
     background-color: #fff;
-    transition: background-color 180ms ease-out;
-  }
-
-  #allrecords #rec6581157301:has(a:is(:hover, :focus-visible)) [data-elem-id="1796561832578"] .tn-atom {
-    background-color: #f7f5f0;
   }
 
   #rec6581157301 .point-presentation-bird {
@@ -312,7 +307,7 @@ html.point-menu-open #rec6581157301 { visibility: hidden; }
 #rec6581015701 :is(a[href^="tel:"], a[href="#rec6584241801"]) {
   transition: opacity .2s ease;
 }
-.point-menu :is(a, button):hover,
+.point-menu :is(a, button:not(.point-menu-callback)):hover,
 #rec6581015701 :is(a[href^="tel:"], a[href="#rec6584241801"]):hover { opacity: .5; }
 #allrecords #rec6581015701 :is(a[href^="tel:"], a[href="#rec6584241801"]):hover .tn-atom__button-text {
   opacity: 1;

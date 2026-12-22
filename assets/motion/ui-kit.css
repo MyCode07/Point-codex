@@ -39,21 +39,21 @@
   cursor: default;
 }
 
+@media (hover: hover) {
+  #allrecords [data-elem-type="button"] .tn-atom:is(a[href], button, [role="button"]):not([aria-disabled="true"], [role="tab"]):hover .tn-atom__button-text,
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-submit:not(:disabled, [aria-disabled="true"]):hover .t-submit__text,
+  .point-menu-callback:hover > span,
+  .point-cookie-notice button:hover > span {
+    opacity: .5;
+  }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #allrecords :is(a[href], button, [role="tab"]) {
-    transition: filter 300ms ease-out, background-color 300ms ease-out, color 300ms ease-out;
-  }
-
-  #allrecords :is(a[href], button) .tn-atom__button-text {
+  #allrecords .tn-atom__button-text,
+  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-submit__text,
+  .point-menu-callback > span,
+  .point-cookie-notice button > span {
     transition: opacity 300ms ease-out;
-  }
-
-  #allrecords :is(a[href], button:not(:disabled)):hover .tn-atom__button-text {
-    opacity: .8;
-  }
-
-  :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-submit:not(:disabled):hover {
-    filter: brightness(1.08);
   }
 
   #allrecords :is(.point-stationary-arrow, .point-plan-arrow, .point-amenity-nav button,

@@ -24,7 +24,7 @@
     notice.innerHTML = `
       <p>Продолжая пользоваться сайтом, вы даете свое согласие на обработку персональных данных и использование
         <a href="https://ludi-ludi.ru/cookie/" target="_blank" rel="noopener">файлов cookie</a></p>
-      <button type="button">Согласен</button>`;
+      <button type="button"><span>Согласен</span></button>`;
     notice.querySelector('button').addEventListener('click', () => {
       document.cookie = 'point_cookie_consent=1; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
       notice.remove();
@@ -87,7 +87,7 @@
           <img class="point-menu-photo" src="${poster}" alt="">
           <img class="point-menu-character" src="${menuCharacter}" alt="">
           <div><p>Квартиры в <br><em>обжитом</em> районе<br>от 3,7 млн.</p>
-            <button class="point-menu-callback" type="button" aria-haspopup="dialog">Заказать звонок</button>
+            <button class="point-menu-callback" type="button" aria-haspopup="dialog"><span>Заказать звонок</span></button>
           </div>
         </div>
       </nav>`;
