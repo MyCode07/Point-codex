@@ -5,7 +5,7 @@
 }
 
 #rec6588058701 [data-group-organism-role-value="slider-arrows-container"]::after {
-  content: "1/6";
+  content: "1/7";
   position: absolute;
   top: 50%;
   left: 50%;
@@ -48,6 +48,25 @@
     translate: 0 var(--point-purchase-nav-shift);
   }
 }
+/* Final slide. Keep the decoration behind the native callback button. */
+#rec6588058701 #molecule-1797926400000000001::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  pointer-events: none;
+  background-image: url("https://static.tildacdn.com/tila6530-3537-4264-b934-323638623433/purchase-branch-4.png"), url("https://static.tildacdn.com/tila6238-6565-4363-a433-383336373133/purchase-branch-5.png");
+  background-repeat: no-repeat;
+  background-size: 39% auto, 47% auto;
+  background-position: left -10% bottom -2%, right -13% top -4%;
+}
+#rec6588058701 .point-purchase-offer > .tn-molecule {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#rec6588058701 [data-elem-id="1797926400000000002"] { order: 0 !important; }
+#rec6588058701 [data-elem-id="1797926400000000003"] { order: 1 !important; }
 
 @media (max-width: 359px) {
   #rec6588058701 [data-group-organism-role-value="slider"] {
