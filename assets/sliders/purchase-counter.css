@@ -67,6 +67,12 @@
 }
 #rec6588058701 [data-elem-id="1797926400000000002"] { order: 0 !important; }
 #rec6588058701 [data-elem-id="1797926400000000003"] { order: 1 !important; }
+@media (max-width: 1023px) {
+  #rec6588058701 #molecule-1797926400000000001::after {
+    background-size: auto 29%, auto 31%;
+    background-position: left -3% bottom -1%, right -3% top -2%;
+  }
+}
 
 @media (max-width: 359px) {
   #rec6588058701 [data-group-organism-role-value="slider"] {
