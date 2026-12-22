@@ -49,11 +49,14 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #allrecords .tn-atom__button-text,
+  /* Override Tilda's color-only transition on native button labels. */
+  #allrecords [data-elem-type="button"] .tn-atom .tn-atom__button-text,
+  #allrecords #rec6581015701 :is(a[href^="tel:"], a[href="#rec6584241801"]),
+  .point-menu :is(a, button:not(.point-menu-callback)),
   :is(#rec6580812501, #rec6589254301, #point-contact-dialog) .t-submit__text,
   .point-menu-callback > span,
   .point-cookie-notice button > span {
-    transition: opacity 300ms ease-out;
+    transition: opacity 320ms cubic-bezier(.4, 0, .2, 1), color 200ms ease-in-out !important;
   }
 
   #allrecords :is(.point-stationary-arrow, .point-plan-arrow, .point-amenity-nav button,
