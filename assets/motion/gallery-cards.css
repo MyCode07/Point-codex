@@ -602,3 +602,17 @@
     hyphens: none;
   }
 }
+/* Review 40. Reserve space for the full finishing description. */
+@media (max-width: 767px) {
+  #allrecords #rec6585118001 .point-stationary-slider { top: 486px !important; }
+  #allrecords #rec6585118001 .t396__artboard { height: calc(946px + var(--point-gallery-mobile-extra)) !important; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  #allrecords #rec6585118001 { --point-tablet-gallery-start: 400px; }
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  #allrecords #rec6585118001 [data-elem-id="1796565546292"] {
+    left: calc(50% - 310px) !important;
+    width: 620px !important;
+  }
+}
