@@ -46,7 +46,10 @@
     function move(amount, event) {
       if (!track.distance || !amount || !event.cancelable) return;
       const start = window.scrollY + section.getBoundingClientRect().top - track.top;
-      const current = Math.max(0, Math.min(track.distance, window.scrollY - start));
+      // A partially visible board must not pull the page back into its pinned range.
+      const offset = window.scrollY - start;
+      if (offset < -0.5 || offset > track.distance + 0.5) return;
+      const current = Math.max(0, Math.min(track.distance, offset));
       const next = Math.max(0, Math.min(track.distance, current + amount));
       if (next === current) return;
       event.preventDefault();
@@ -234,6 +237,7 @@
     let priorInert = false;
     let historyOverlay;
     let measuredViewport;
+    let lastScrollY = window.scrollY;
 
     function fitHistoryHeadings() {
       if (!history || !historyHeadings.length) return;
@@ -339,11 +343,14 @@
         measuredViewport = { width, height };
         if (pinned?.distance) {
           const offset = pinned.top - pinned.section.getBoundingClientRect().top;
-          const correction = Math.min(pinned.offset, pinned.distance) - offset;
+          // Preserve the user's movement since the last frame during toolbar resize.
+          const expected = pinned.offset + (window.scrollY - lastScrollY);
+          const correction = expected - offset;
           if (Math.abs(correction) > 12) window.scrollBy({ top: correction, behavior: 'instant' });
         }
       }
 
+      lastScrollY = window.scrollY;
       const positions = tracks.filter((track) => track.distance > 0).map((track) => {
         track.offset = track.top - track.section.getBoundingClientRect().top;
         return [track.artboard, Math.max(0, Math.min(track.distance, track.offset))];
