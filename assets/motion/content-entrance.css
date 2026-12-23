@@ -24,3 +24,10 @@
   }
 
 }
+
+@media (max-width: 767px) {
+  #allrecords .point-content-enter {
+    opacity: 1;
+    translate: none;
+  }
+}

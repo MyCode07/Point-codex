@@ -26,6 +26,7 @@
     if (!gsap || !ScrollTrigger) return;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const pending = new Map();
+    const mobile = matchMedia('(max-width: 767px)');
 
     function clearNestedEntrance(element) {
       for (const layer of [element, ...element.querySelectorAll('[data-animate-style], [data-animate-sbs-event]')]) {
@@ -46,6 +47,11 @@
       for (const { layer, delay } of pending.get(trigger) ?? []) {
         const complete = () => layer.classList.remove('point-content-enter');
         if (immediate || reducedMotion.matches) complete();
+        else if (mobile.matches) {
+          complete();
+          layer.animate?.([{ opacity: .35, translate: '0 8px' }, { opacity: 1, translate: 'none' }],
+            { duration: 260, easing: 'ease-out' });
+        }
         else gsap.to(layer, {
           '--point-content-progress': 1, duration: .78, delay: delay / 1000, ease: 'power2.inOut', onComplete: complete,
         });
@@ -108,21 +114,39 @@
     rows.forEach((ids, index) => {
       watch(block(footer, ids.map((id) => `[data-elem-id="${id}"]`).join(',')), null, index * 55);
     });
-    const mobileApartments = matchMedia('(max-width: 767px)');
-    const apartmentVisibility = new IntersectionObserver((entries, observer) => {
+    const visibility = new IntersectionObserver((entries, observer) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        if (!entry.isIntersecting || !mobile.matches) continue;
         observer.unobserve(entry.target);
         reveal(entry.target);
       }
-    }, { threshold: .12, rootMargin: '0px 0px -8px' });
+    }, { rootMargin: '48px 0px' });
+    function syncVisibility() {
+      if (!mobile.matches) {
+        visibility.disconnect();
+        return;
+      }
+      for (const id of ['6582701801', '6583464201', '6586161101', '6589402801']) {
+        for (const layer of block(id, '[data-elem-type="text"][data-animate-style="fadeinup"]')) {
+          const shown = layer.classList.contains('t-animate_started');
+          layer.classList.remove('t-animate', 't396__elem--anim-hidden');
+          layer.removeAttribute('data-animate-style');
+          if (!shown && !pending.has(layer)) watch([layer]);
+        }
+      }
+      for (const trigger of pending.keys()) visibility.observe(trigger);
+    }
     for (const trigger of pending.keys()) {
-      if (mobileApartments.matches && trigger.closest('#rec6588865901')) apartmentVisibility.observe(trigger);
-      else ScrollTrigger.create({
+      if (!mobile.matches) ScrollTrigger.create({
         trigger, start: 'top bottom-=24', once: true,
-        onEnter: () => reveal(trigger),
+        onEnter: () => { if (!mobile.matches) reveal(trigger); },
       });
     }
+    mobile.addEventListener('change', () => {
+      if (!mobile.matches) for (const trigger of pending.keys()) reveal(trigger, true);
+      syncVisibility();
+    });
+    syncVisibility();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
