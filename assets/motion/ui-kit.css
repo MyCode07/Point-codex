@@ -59,14 +59,14 @@
     transition: opacity 320ms cubic-bezier(.4, 0, .2, 1), color 200ms ease-in-out !important;
   }
 
-  #allrecords :is(.point-stationary-arrow, .point-plan-arrow, .point-amenity-nav button,
-    [data-group-organism-role-value="slider-arrow-prev"], [data-group-organism-role-value="slider-arrow-next"],
+  #allrecords :is(.point-stationary-arrow, .point-plan-arrow, .point-amenity-nav button)::before,
+  #allrecords :is([data-group-organism-role-value="slider-arrow-prev"], [data-group-organism-role-value="slider-arrow-next"],
     .tn-atom__video-play-link) img {
     transition: scale 300ms ease-out;
   }
 
-  #allrecords :is(.point-stationary-arrow, .point-plan-arrow, .point-amenity-nav button,
-    [data-group-organism-role-value="slider-arrow-prev"], [data-group-organism-role-value="slider-arrow-next"],
+  #allrecords :is(.point-stationary-arrow, .point-plan-arrow, .point-amenity-nav button):not(:disabled, [aria-disabled="true"]):hover::before,
+  #allrecords :is([data-group-organism-role-value="slider-arrow-prev"], [data-group-organism-role-value="slider-arrow-next"],
     .tn-atom__video-play-link):not(:disabled, [aria-disabled="true"]):hover img {
     scale: 1.25;
   }
