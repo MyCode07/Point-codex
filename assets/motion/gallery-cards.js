@@ -208,11 +208,27 @@
       if (!original) return Promise.reject(new Error('Slide image is missing'));
       const chosen = mobilePhoto(original);
       photo.src = chosen;
-      const loading = photo.decode().catch((error) => {
+      const full = photo.decode().catch((error) => {
         if (chosen === original) throw error;
         photo.src = original;
         return photo.decode();
-      }).then(() => photo).catch((error) => {
+      }).then(() => photo);
+      // The courtyard has dedicated 1200 px copies. Use them if the large PNG stalls.
+      const small = mobileGalleryPhotos.get(original);
+      let timer;
+      const loading = (small && small !== chosen ? Promise.any([full, new Promise((resolve, reject) => {
+        timer = setTimeout(() => {
+          const preview = new Image();
+          preview.alt = '';
+          preview.draggable = false;
+          preview.src = small;
+          preview.decode().then(() => resolve(preview), reject);
+        }, 1500);
+      })]).then((ready) => {
+        clearTimeout(timer);
+        if (ready !== photo) full.then(() => { ready.src = original; }).catch(() => {});
+        return ready;
+      }) : full).catch((error) => {
         prepared.delete(index);
         throw error;
       });
@@ -223,7 +239,7 @@
     let initial;
     function mount() {
       if (active) return initial;
-      if (!initial && window.innerWidth < 768 && sourceImage?.currentSrc) {
+      if (!initial && sourceImage?.currentSrc && !urls[0]) {
         frame.style.backgroundImage = `url(${JSON.stringify(sourceImage.currentSrc)})`;
       }
       initial ??= prepare(0).then((photo) => {
@@ -273,7 +289,7 @@
       if (!entry.isIntersecting) return;
       observer.disconnect();
       mount();
-    }, { rootMargin: '700px' });
+    }, { rootMargin: '2000px' });
     observer.observe(frame);
 
     for (const surface of [frame, caption]) {
@@ -333,8 +349,7 @@
         const image = photo.querySelector('img');
         return image?.dataset.original || image?.getAttribute('src');
       });
-      const fallback = urls.find(Boolean);
-      if (!fallback) return;
+      if (urls.some((url) => !url)) return;
 
       const deck = document.createElement('div');
       deck.className = 'point-comfort-deck';
@@ -345,12 +360,41 @@
         image.style.objectPosition = photoPositions[index];
         image.alt = '';
         image.draggable = false;
-        image.loading = 'lazy';
         image.decoding = 'async';
-        image.src = url || fallback;
-        image.addEventListener('error', () => {
-          if (image.getAttribute('src') !== fallback) image.src = fallback;
-        }, { once: true });
+        image.fetchPriority = index === 0 ? 'auto' : 'low';
+        const native = photos[index].querySelector('img');
+        // Keep the correct upright preview visible while the full image decodes.
+        const preview = () => {
+          if (image.naturalWidth || !native?.currentSrc) return;
+          image.style.background = '#f7f5f0 url(' + JSON.stringify(native.currentSrc) + ') '
+            + photoPositions[index] + ' / cover no-repeat';
+        };
+        image.style.backgroundColor = '#f7f5f0';
+        native?.addEventListener('load', preview);
+        preview();
+        // Start before reaching the deck. A slow CDN must never substitute another slide.
+        let backup;
+        const retry = () => {
+          if (backup || image.naturalWidth) return;
+          backup = new Image();
+          backup.onload = () => {
+            if (!image.naturalWidth) image.src = backup.src;
+          };
+          backup.onerror = () => {
+            if (!image.naturalWidth) image.src = url;
+          };
+          const split = url.lastIndexOf('/');
+          backup.src = url.slice(0, split).replace('static.tildacdn.', 'optim.tildacdn.')
+            + '/-/resize/960x/-/format/webp' + url.slice(split) + '.webp';
+        };
+        const timeout = setTimeout(retry, 1500);
+        image.onload = () => {
+          clearTimeout(timeout);
+          native?.removeEventListener('load', preview);
+          image.style.removeProperty('background');
+        };
+        image.onerror = retry;
+        image.src = url;
         deck.append(image);
         return image;
       });
@@ -375,8 +419,6 @@
       let step = 1;
       let deckWidth = 1;
       let deckHeight = 1;
-      let leftLimit = -Infinity;
-      let rightLimit = Infinity;
       let swipe;
       let displayed;
       let outgoing;
@@ -404,12 +446,8 @@
           const offset = index - current;
           const depth = Math.min(1, Math.abs(offset));
           const angle = (index % 2 ? -5 : 5) * depth;
-          const size = 1 - .025 * depth;
-          const radians = Math.abs(angle) * Math.PI / 180;
-          const extent = (deckWidth * Math.cos(radians) + deckHeight * Math.sin(radians)) / 2;
-          const room = Math.min(deckWidth / 2 - leftLimit, rightLimit - deckWidth / 2);
-          const fit = Math.max(0, Math.min(size, room / extent));
-          card.style.transform = `rotate(${angle}deg) scale(${fit})`;
+          // The deck already fits its column. A stale rail position must never scale a card to zero.
+          card.style.transform = `rotate(${angle}deg)`;
           card.style.zIndex = String(50 - Math.round(Math.abs(offset) * 10));
         }
       }
@@ -427,12 +465,6 @@
         deckHeight = first.height || 1;
         const artboard = carousel.closest('.t396__artboard');
         const board = artboard?.getBoundingClientRect();
-        if (board) {
-          const origin = first.left + viewport.scrollLeft * scale;
-          const columnStart = board.left + (window.innerWidth >= 1024 ? board.width / 2 : 0);
-          leftLimit = columnStart + 12 - origin;
-          rightLimit = board.right - 12 - origin;
-        }
         let deckLeft = first.left - rail.left + viewport.scrollLeft * scale;
         let deckTop = first.top - rail.top;
         carousel.style.removeProperty('--point-comfort-caption-left');
@@ -443,8 +475,6 @@
           const room = window.innerHeight - safeTop - 188;
           const fit = Math.max(.25, Math.min(.77, room / deckHeight));
           deckLeft += deckWidth * (1 - fit) / 2;
-          leftLimit -= deckWidth * (1 - fit) / 2;
-          rightLimit -= deckWidth * (1 - fit) / 2;
           deckWidth *= fit;
           deckHeight *= fit;
           const captionSpace = (captionProbe?.offsetHeight || 120) + 34;
@@ -476,8 +506,6 @@
             deckHeight *= fit;
             const centeredLeft = (board.width - deckWidth) / 2;
             deckLeft = board.left + centeredLeft - rail.left;
-            leftLimit = 12 - centeredLeft;
-            rightLimit = board.width - 12 - centeredLeft;
             carousel.style.setProperty('--point-comfort-caption-left', `${(deckLeft + deckWidth / 2) / ratio}px`);
             carousel.style.setProperty('--point-comfort-deck-bottom', `${(deckTop + deckHeight) / ratio}px`);
           }

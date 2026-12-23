@@ -12,3 +12,12 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   body:has(.comagic-c-buttons) #allrecords #rec7165133801 { bottom: 126px !important; }
 }
+@media (max-width: 767px) {
+  body .comagic-c-buttons.comagic-c-buttons--collapsed {
+    right: 8px !important;
+    bottom: 8px !important;
+  }
+  body:has(#rec7165133801:not(.point-presentation-hidden)) .comagic-c-buttons.comagic-c-buttons--collapsed {
+    bottom: 58px !important;
+  }
+}

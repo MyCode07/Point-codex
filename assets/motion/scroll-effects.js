@@ -73,19 +73,26 @@
       const boardBox = board.getBoundingClientRect();
       if (!pinBox.width || !photoBox.width || !photoBox.height) return null;
 
-      const imageHeight = window.innerWidth >= 1440 ? height : Math.max(photoBox.height, height);
+      // Zero Block can still report the previous breakpoint during a device switch.
+      const imageWidth = document.documentElement.clientWidth;
+      const imageHeight = Math.max(height, window.innerWidth >= 1024 ? Math.round(imageWidth * 1800 / 1920) : 0);
+      const renderedWidth = Math.max(imageWidth, imageHeight * 1680 / 1730);
+      const imageX = window.innerWidth < 768
+        ? Math.max(imageWidth - renderedWidth, Math.min(0, imageWidth * .54 - renderedWidth * .74))
+        : (imageWidth - renderedWidth) / 2;
       const distance = Math.round(window.innerWidth < 1024 ? height * .45 : Math.max(360, height * 1.05));
       const fromScale = Math.min(pinBox.width / pinWidth, pinBox.height / pinHeight);
-      const toScale = Math.max(photoBox.width / pinWidth, imageHeight / pinHeight) * 2.7;
+      const toScale = Math.max(imageWidth / pinWidth, imageHeight / pinHeight) * 2.7;
       const fromX = pinBox.left - photoBox.left + pinBox.width / 2;
       const fromY = pinBox.top - boardBox.top + pinBox.height / 2;
-      svg.setAttribute('viewBox', `0 0 ${photoBox.width} ${imageHeight}`);
-      image.setAttribute('width', photoBox.width);
+      svg.setAttribute('viewBox', `0 0 ${imageWidth} ${imageHeight}`);
+      image.setAttribute('x', imageX);
+      image.setAttribute('width', renderedWidth);
       image.setAttribute('height', imageHeight);
       section.style.setProperty('--point-residents-height', Math.round(imageHeight) + 'px');
       section.style.setProperty('--point-residents-distance', distance + 'px');
       section.classList.add('point-residents');
-      return { width: window.innerWidth, height, distance, imageWidth: photoBox.width, imageHeight,
+      return { width: window.innerWidth, height, distance, imageWidth, imageHeight,
         fromScale, toScale, fromX, fromY };
     }
 
