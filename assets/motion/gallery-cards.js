@@ -9,7 +9,12 @@
     'Сквозные проходы',
     'Безбарьерная среда',
   ];
-  const comfortDescription = 'Должно быть предусмотрено текстовое описание зон (входная группа, колясочные, переговорная)';
+  const comfortDescriptions = [
+    'Мягкая зона для ожидания в лобби.',
+    'Место для обмена книгами.',
+    'Сквозной маршрут через дом.',
+    'Проходы с учётом потребностей маломобильных жителей.',
+  ];
   const mobileGalleryPhotos = new Map([
     ['https://static.tildacdn.com/tila6330-6133-4765-a439-343133356662/courtyard-render.png',
       'https://static.tildacdn.com/tila6136-3333-4465-b539-313463396530/courtyard-render-mob.jpg'],
@@ -114,7 +119,7 @@
       carousel.dataset.pointSlide = String(index);
       const parts = comfort ? [
         Object.assign(document.createElement('h3'), { textContent: comfortHeadings[index] }),
-        Object.assign(document.createElement('p'), { textContent: comfortDescription }),
+        Object.assign(document.createElement('p'), { textContent: comfortDescriptions[index] }),
       ] : copies[index].map((source, part) => {
         const node = document.createElement(part ? 'p' : 'h3');
         node.innerHTML = source.innerHTML;
@@ -333,17 +338,11 @@
     function attach(viewport) {
       const photos = [...carousel.querySelectorAll(photosInDeck)];
       if (photos.length !== 4) return;
-      const descriptions = [
-        'Мягкая зона для ожидания в лобби.',
-        'Место для обмена книгами.',
-        'Сквозной маршрут через дом.',
-        'Проходы с учётом потребностей маломобильных жителей.',
-      ];
       photos.forEach((photo, index) => {
         const slide = photo.closest('[data-group-organism-role-value="slider-slide"]');
         const placeholder = [...slide.querySelectorAll('[data-elem-type="text"] .tn-atom')]
           .find((element) => element.textContent.includes('Должно быть предусмотрено текстовое описание'));
-        if (placeholder) placeholder.textContent = descriptions[index];
+        if (placeholder) placeholder.textContent = comfortDescriptions[index];
       });
       const urls = photos.map((photo) => {
         const image = photo.querySelector('img');
