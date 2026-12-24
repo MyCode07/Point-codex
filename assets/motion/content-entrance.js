@@ -93,7 +93,6 @@
     }
 
     const presentation = '6583351001';
-    watch(block(presentation, '[data-elem-id="1796567318129"]'));
     watch(block(presentation, '[data-elem-id="1796567318417"]'), null, 60);
 
     const [discountBoard] = block('6580812501', '.t396__artboard');
