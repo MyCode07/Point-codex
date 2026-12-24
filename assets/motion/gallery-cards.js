@@ -660,6 +660,18 @@
     const arrowUrl = arrow?.dataset.original || arrow?.getAttribute('src');
     const amenities = document.getElementById('rec6586161101');
     const layer = (id) => amenities?.querySelector(`[data-elem-id="${id}"]`);
+    const listening = layer('1796578105520')?.querySelector('img');
+    if (listening) {
+      // Keep Zero Block's copy visible until the original animated WebP is available.
+      const original = new Image();
+      original.fetchPriority = 'low';
+      original.onload = () => {
+        if (original.naturalWidth === 1000 && original.naturalHeight === 1211) {
+          listening.src = original.src;
+        }
+      };
+      original.src = 'https://raw.githubusercontent.com/MyCode07/Point-codex/a5ddce356a399c22173e7fe476177ef5df5a8c8d/assets/amenities/point-parrot-listening-hq.webp';
+    }
     renderAmenityGallery(layer('1796578101526'), 'Паркинг', arrowUrl, [
       'https://static.tildacdn.com/tila3034-3233-4565-b162-633366646430/D09FD0B0D180D0BAD0B8.jpg',
       'https://static.tildacdn.com/tila3333-3232-4130-b436-333238666364/D09FD0B0D180D0BAD0B8.jpg',
