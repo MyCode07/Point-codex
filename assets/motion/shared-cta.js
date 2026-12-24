@@ -87,6 +87,11 @@
     }
 
     dialog.querySelector('.point-contact-close').addEventListener('click', close);
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+      event.preventDefault();
+      if (!event.repeat) close();
+    });
     dialog.addEventListener('cancel', (event) => {
       event.preventDefault();
       close();
