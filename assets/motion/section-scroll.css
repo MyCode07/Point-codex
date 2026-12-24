@@ -129,6 +129,22 @@
   pointer-events: auto;
 }
 
+/* Match the UIS launcher to the presentation control, without hiding its dialog. */
+@media (max-width: 767px) {
+  body .comagic-c-buttons[c-wtype="custom_button_mobile"] {
+    left: auto !important;
+    right: 8px !important;
+  }
+}
+
+html:is(.point-menu-open, .point-contact-open, .point-map-open) .comagic-c-buttons,
+body.t-body_popupshowed .comagic-c-buttons,
+body:has(#rec6581157301.point-presentation-hidden, dialog[open], .t-popup_show, .point-cookie-notice) .comagic-c-buttons {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 #rec6581157301.point-presentation-hidden .t396__artboard {
   opacity: 0;
   visibility: hidden;
