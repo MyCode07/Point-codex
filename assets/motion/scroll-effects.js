@@ -109,15 +109,18 @@
         // Zero Block can finish changing the pin position after the resize event.
         if (progress < 1) {
           const box = pin.getBoundingClientRect();
-          const mask = svg.getBoundingClientRect();
-          geometry.fromX = box.left + box.width / 2 - mask.left;
-          geometry.fromY = box.top + box.height / 2 - mask.top;
-          geometry.fromScale = Math.min(box.width / pinWidth, box.height / pinHeight);
+          // The SVG viewport may include the scrollbar gutter. Convert CSS pixels
+          // to viewBox units, including the xMidYMid offset of the rendered SVG.
+          const matrix = svg.getScreenCTM();
+          if (!matrix || !matrix.a || !matrix.d) return;
+          geometry.fromX = (box.left + box.width / 2 - matrix.e) / matrix.a;
+          geometry.fromY = (box.top + box.height / 2 - matrix.f) / matrix.d;
+          geometry.fromScale = Math.min(box.width / pinWidth / matrix.a, box.height / pinHeight / matrix.d);
         }
         lastProgress = progress;
         const eased = progress * progress * (3 - 2 * progress);
         const scale = geometry.fromScale * (geometry.toScale / geometry.fromScale) ** eased;
-        const x = geometry.fromX + (geometry.imageWidth / 2 - geometry.fromX) * eased * eased;
+        const x = geometry.fromX;
         const y = geometry.fromY + (geometry.imageHeight / 2 - geometry.fromY) * eased * eased;
         outline.setAttribute('transform', `translate(${x} ${y}) scale(${scale}) translate(${-pinWidth / 2} ${-pinHeight / 2})`);
         section.classList.toggle('point-residents--expanding', progress > 0);
