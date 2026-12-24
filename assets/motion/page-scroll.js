@@ -51,7 +51,8 @@
       lenis = new Lenis({
         lerp: 0.12,
         syncTouch: false,
-        prevent: (element) => element.matches('dialog, .t-popup, input, textarea, select, [contenteditable]'),
+        // Keep wheel inertia continuous when a single-line text field passes under the pointer.
+        prevent: (element) => element.matches('dialog, .t-popup, input:is([type=number],[type=range],[type=date]), textarea, select, [contenteditable]'),
         virtualScroll: ({ deltaX, deltaY, event }) => !reducedMotion.matches && !event.defaultPrevented
           && !event.ctrlKey && !event.shiftKey && !blocked
           && (event.type !== 'wheel' || (event.cancelable && Math.abs(deltaY) > Math.abs(deltaX))),
