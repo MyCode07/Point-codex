@@ -1,10 +1,10 @@
 (() => {
-  const mapImageUrl = 'https://static.tildacdn.com/tila6239-3033-4835-b633-383234343966/point-infrastructure.svg';
+  const mapImageUrl = 'https://static.tildacdn.com/tila3132-3563-4532-b262-653663396362/point-map-42.svg';
   const categories = [
-    ['', 'Все категории (118)'],
-    ['schools', 'Учебные заведения (3)'],
+    ['', 'Все категории (117)'],
+    ['universities', 'Вузы (3)'],
     ['kindergartens', 'Детские сады (26)'],
-    ['parks', 'Парки (18)'],
+    ['schools', 'Школы (18)'],
     ['shops', 'Магазины (14)'],
     ['hospitals', 'Больницы (7)'],
     ['sports', 'Спортивные объекты (8)'],
@@ -13,6 +13,8 @@
 
   function init() {
     for (const preview of document.querySelectorAll('#rec6581430401 img[data-original*="history-map"], #rec6581430401 img[data-original*="point-infrastructure"]')) {
+      preview.classList.remove('t-img');
+      preview.classList.add('point-map-preview');
       preview.dataset.original = mapImageUrl;
       preview.src = mapImageUrl;
     }
@@ -48,7 +50,7 @@
     let trigger;
     let scrollPosition;
     let drag;
-    let centered = false;
+    new ResizeObserver(centerMap).observe(viewport);
     let closing = false;
 
     for (const [id, name] of categories) {
@@ -80,6 +82,7 @@
     categoryGroup.addEventListener('change', (event) => {
       selected = event.target.value;
       filterMarkers();
+      centerMap();
       const label = event.target.closest('label');
       if (mobileLayout.matches) {
         filterLabel.textContent = (label?.textContent || '').replace(/\s*\(\d+\)$/, '');
@@ -91,16 +94,14 @@
     });
 
     function centerMap() {
-      if (!image || !dialog.open || centered) return;
+      if (!image || !dialog.open) return;
       const width = viewport.clientWidth;
       const height = viewport.clientHeight;
       const artwork = image.getBoundingClientRect();
-      const narrow = width < 1024;
       viewport.scrollTo({
-        left: narrow ? artwork.width * .78 - width / 2 : artwork.width - width,
-        top: narrow ? artwork.height * .554 - height / 2 : artwork.height * (620 / 2200),
+        left: artwork.width * .79868 - width / 2,
+        top: artwork.height * .529 - height / 2,
       });
-      centered = true;
     }
 
     function filterMarkers() {

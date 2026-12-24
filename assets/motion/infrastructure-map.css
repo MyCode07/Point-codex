@@ -1,3 +1,28 @@
+#allrecords #rec6581430401 :is([data-elem-id="1796562491928"], [data-elem-id="1796562491472"]) .tn-atom {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+#allrecords #rec6581430401 .tn-atom img.point-map-preview {
+  position: absolute;
+  max-width: none !important;
+  width: max(255%, 1900px, 160svh) !important;
+  height: auto !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-79.868%, -52.9%) !important;
+}
+
+@media (max-width: 767px) {
+  #allrecords #rec6581430401 [data-elem-id="1796562491928"] {
+    left: 100vw !important;
+    width: 100vw !important;
+  }
+  #allrecords #rec6581430401 [data-elem-id="1796562491472"] { display: none !important; }
+  #allrecords #rec6581430401 [data-elem-id="1796562496696"] { max-width: calc(100vw - 32px) !important; }
+}
+
 html.point-map-open {
   overflow: hidden;
   overscroll-behavior: none;
@@ -36,9 +61,9 @@ html.point-map-open {
   cursor: grabbing;
 }
 
-#point-infrastructure-map .point-map-image {
+#point-infrastructure-map .point-map-view .point-map-image {
   display: block;
-  width: max(125.885vw, 110dvh);
+  width: max(255vw, 2150px, 160dvh);
   max-width: none;
   height: auto;
   user-select: none;
@@ -135,10 +160,6 @@ html.point-map-open {
 }
 
 @media (max-width: 1023px) {
-  #point-infrastructure-map .point-map-image {
-    width: max(427.222vw, 150dvh);
-  }
-
   #point-infrastructure-map .point-map-close {
     top: max(16px, env(safe-area-inset-top));
     width: 40px;
