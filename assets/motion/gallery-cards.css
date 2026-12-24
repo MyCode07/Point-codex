@@ -1,3 +1,12 @@
+/* Smooth the hard alpha edges of the animated GIF export on Retina screens. */
+@media (min-resolution: 1.5dppx) {
+  #allrecords [data-elem-id="1796578105520"] img { filter: blur(.24px); }
+}
+
+@media (min-resolution: 2.5dppx) {
+  #allrecords [data-elem-id="1796578105520"] img { filter: blur(.16px); }
+}
+
 #rec6583464201 .point-comfort-source {
   visibility: hidden;
 }

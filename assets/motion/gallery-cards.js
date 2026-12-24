@@ -27,11 +27,11 @@
       'https://static.tildacdn.com/tila6564-6433-4938-b561-643665313565/yard-area-2.png',
     ],
     rec6585118001: [
-      'https://static.tildacdn.com/tila3531-3936-4937-b331-623762646166/finish-stage-1.jpg',
-      'https://static.tildacdn.com/tila3439-3762-4936-b931-336561353730/finish-stage-2.jpg',
+      'https://static.tildacdn.com/tila3164-3837-4064-b164-636534363465/point42-finish-1.jpg',
+      'https://static.tildacdn.com/tila6435-3462-4665-b732-633337656164/point42-finish-2.jpg',
       null,
-      null,
-      'https://static.tildacdn.com/tila6366-6338-4062-b264-326137653138/finish-stage-5.jpg',
+      'https://static.tildacdn.com/tila3166-6535-4061-a531-393962633730/point42-finish-4.jpg',
+      'https://static.tildacdn.com/tila6134-3736-4434-a537-336564363230/point42-finish-5.jpg',
     ],
   };
 
@@ -179,6 +179,10 @@
     viewport.inert = true;
     const images = slides.map((slide, index) => {
       const image = slide.querySelector('[data-elem-type="image"] img');
+      if (image && urls[index]?.includes('/point42-finish-')) {
+        image.dataset.original = urls[index];
+        if (index === 0) image.src = mobilePhoto(urls[index]);
+      }
       return urls[index] || image?.dataset.original || image?.src;
     });
     const sourceAtom = firstImage.querySelector('.tn-atom');
