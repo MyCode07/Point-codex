@@ -193,21 +193,37 @@
       });
     }
 
+    function stopDrag() {
+      if (!drag) return;
+      const { id } = drag;
+      drag = null;
+      viewport.classList.remove('point-map-dragging');
+      if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+    }
+    viewport.addEventListener('wheel', (event) => {
+      if (!event.ctrlKey) event.preventDefault();
+    }, { passive: false });
     viewport.addEventListener('pointerdown', (event) => {
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
-      drag = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+      if (event.pointerType !== 'mouse' || event.button !== 0 || drag) return;
+      event.preventDefault();
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY,
+        left: viewport.scrollLeft, top: viewport.scrollTop };
       viewport.setPointerCapture(event.pointerId);
-      viewport.classList.add('point-map-dragging');
     });
     viewport.addEventListener('pointermove', (event) => {
-      if (!drag) return;
+      if (!drag || drag.id !== event.pointerId) return;
+      if (!(event.buttons & 1)) return stopDrag();
+      viewport.classList.add('point-map-dragging');
       viewport.scrollLeft = drag.left + drag.x - event.clientX;
       viewport.scrollTop = drag.top + drag.y - event.clientY;
     });
-    viewport.addEventListener('lostpointercapture', () => {
-      drag = null;
-      viewport.classList.remove('point-map-dragging');
-    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      viewport.addEventListener(type, (event) => {
+        if (drag?.id === event.pointerId) stopDrag();
+      });
+    }
+    window.addEventListener('blur', stopDrag);
+    dialog.addEventListener('close', stopDrag);
   }
 
   if (document.readyState === 'loading') {
